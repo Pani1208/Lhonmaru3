@@ -44,12 +44,14 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .mini{filter:saturate(.2) brightness(.45);transform-box:fill-box;transform-origin:50% 0;transition:filter .15s}
 .mini.on{filter:drop-shadow(0 0 6px #fffbe0) saturate(1.1)}
 .lan{position:relative;width:min(62vw,290px);opacity:0}
+.lan svg.body,.lan .str{visibility:hidden}
+.lan-sw{animation:none!important}
 .lan-sw{transform-origin:50% -60vh;animation:lsw 3.2s ease-in-out infinite}
 @keyframes lsw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 .lan-in{position:relative}
 .lan svg.body{display:block;width:100%;height:auto;overflow:visible;filter:saturate(.25) brightness(.32)}
 .lan .str{position:absolute;left:50%;bottom:100%;width:3px;height:100vh;margin-left:-1.5px;background:linear-gradient(#3a2a5a,#8a5bd6)}
-.ltxt{position:absolute;left:0;right:0;top:13%;bottom:27%;display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;text-orientation:upright;font:800 clamp(3.4rem,16vw,7.6rem)/1 "Shippori Mincho B1",serif;color:var(--pink);text-shadow:0 0 .12em #fff,0 .04em 0 #b8283a44}
+.ltxt{position:absolute;left:0;right:0;top:13%;bottom:27%;display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;text-orientation:upright;font:800 clamp(3.4rem,16vw,7.6rem)/1 "Shippori Mincho B1",serif;color:var(--pink);text-shadow:0 0 .18em #fff,0 0 .5em #fff8,0 .04em 0 #b8283a44}
 .lmark{position:absolute;width:38%;right:-16%;top:-4%;opacity:0}
 .when{position:relative;display:inline-block;margin-top:14px;padding:6px 16px 8px;border:2.5px solid #fff;color:#fff;background:#b8283acc;font:700 clamp(.82rem,3.7vw,1.35rem)/1.5 "Shippori Mincho B1",serif;letter-spacing:.06em;white-space:nowrap;clip-path:inset(0 100% 0 0)}
 .bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
@@ -211,7 +213,6 @@ footer img{width:44px;display:block}
  <div class="lit" id="lit"></div>
  <canvas id="bk"></canvas>
  <div class="glow" id="glow"></div>
- <div class="row" id="row"><svg viewBox="0 0 700 150" preserveAspectRatio="xMidYMin meet"><defs><radialGradient id="msh" cx="45%" cy="42%" r="58%"><stop offset="0" stop-color="#fffbe6" stop-opacity=".7"/><stop offset=".45" stop-color="#fffbe6" stop-opacity="0"/><stop offset="1" stop-color="#2a1450" stop-opacity=".55"/></radialGradient></defs><path id="rope" d="M-20 10Q350 70 720 10" pathLength="1" fill="none" stroke="#8a5bd6" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="1"/><g id="minis"></g></svg></div>
  <div class="stage" id="stage"><div class="s1" id="s1"><span class="ln"><span class="k">本丸3</span></span><span class="ln"><span>ご来場いただき</span></span><span class="ln"><span>ありがとう</span></span><span class="ln"><span>ございました！！</span></span></div></div>
  <div class="stage" id="stage2">
   <div class="lan" id="lan"><div class="lan-sw"><div class="lan-in" id="lanin"><span class="str"></span>
@@ -380,8 +381,6 @@ try{
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const c2=(el=>{el.innerHTML=[..."本丸3"].map(ch=>`<span class="c">${ch}</span>`).join("");return [...el.querySelectorAll(".c")]})($("ltxt"));
 const lines=[...document.querySelectorAll(".s1 .ln>span")];
-const N=7;$("minis").innerHTML=[...Array(N)].map((_,i)=>{const x=50+i*100,y=10+60*(1-((x-350)/370)**2);return `<g class="mini" transform="translate(${x-22} ${y})"><line x1="22" y1="-6" x2="22" y2="4" stroke="#8a5bd6" stroke-width="2"/><rect x="10" y="2" width="24" height="7" rx="2" fill="#4a2a8a"/><ellipse cx="22" cy="30" rx="22" ry="24" fill="${["#e2477c","#8fd6d3","#e8df7c","#f39ab8","#6fb6dc","#e2477c","#8fd6d3"][i]}"/><ellipse cx="22" cy="30" rx="22" ry="24" fill="url(#msh)"/><path d="M3 18Q22 13 41 18M1 26Q22 23 43 26M1 34Q22 37 43 34M3 42Q22 47 41 42" stroke="#2a1450" stroke-opacity=".25" fill="none"/><rect x="10" y="52" width="24" height="7" rx="2" fill="#4a2a8a"/><path d="M22 59v6" stroke="#c9306a" stroke-width="1.6"/></g>`}).join("");
-const minis=[...document.querySelectorAll(".mini")];
 /* 2回目以降は短縮版(全体を0.6倍速) */
 let K=1;try{if(localStorage.getItem("h3op"))K=.6}catch(_){}
 /* イージングの統一: 出現=expo-out / マスク / 突き抜け・突っ込み=ease-in */
@@ -415,6 +414,7 @@ const burst=(x,y,n,kind)=>{for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=kind=
 /* 判子のあとに残る墨の痕跡と、立ちのぼる火の粉 */
 const marks=(x,y,n)=>{for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=rnd(3,13);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:0,dr:.8,r:rnd(1.5,5),rot:0,vr:0,life:9999,t:0,kind:"ink",keep:1,col:"#b8283a"})}};
 const embers=(x,y,n)=>{for(let i=0;i<n;i++)P.push({x:x+rnd(-70,70),y:y+rnd(-50,50),vx:rnd(-.6,.6),vy:rnd(-2.2,-.6),g:-.008,dr:.99,r:rnd(1.2,2.8),rot:rnd(0,6),vr:0,life:rnd(90,170),t:0,kind:"spark",flick:1,col:i%3?"#ffd9a0":"#fffbe0"})};
+const gather=(x,y,n,life)=>{const R=Math.hypot(W(),H())*.55;for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),r=R*rnd(.6,1);P.push({sx:x+Math.cos(a)*r,sy:y+Math.sin(a)*r,tx:x,ty:y,x:0,y:0,vx:0,vy:0,g:0,dr:1,r:rnd(1.4,3.2),rot:rnd(0,6),vr:0,life:life/16.667*rnd(.85,1.1),t:0,kind:"gath",col:i%3?"#fffbe0":"#f7c8d8"})}};
 const rain=n=>{for(let i=0;i<n;i++){const z=rnd(0,1);P.push({x:rnd(0,W()),y:rnd(-120,-10),vx:rnd(-1,1),vy:1+z*4,g:.01,dr:.997,r:4+z*z*22,blur:z>.8,rot:rnd(0,6),vr:rnd(-.08,.08),life:rnd(170,260),t:0,kind:Math.random()<.3?"mimosa":"petal",col:Math.random()<.5?"#e2477c":"#f39ab8",sw:rnd(0,6)})}};
 const t0=performance.now();let last=t0,hold=0;
 const frame=now=>{if(!fxOn)return;const dt=Math.min(50,Math.max(0,now-last));last=now;const k=dt/16.667,fz=now<hold,t=now-t0,w=W(),h=H();
@@ -427,9 +427,10 @@ const frame=now=>{if(!fxOn)return;const dt=Math.min(50,Math.max(0,now-last));las
  if(speed>0){if(!RM)SP();if(!fz)speed=Math.max(0,speed-.045*k)}
  cx.clearRect(0,0,w,h);
  P=P.filter(p=>p.t<p.life&&p.y<h+80&&p.y>-200);
- for(const p of P){if(!fz){const d=Math.pow(p.dr,k);p.t+=k;p.vx*=d;p.vy=p.vy*d+p.g*k;p.x+=(p.vx+(p.sw!==undefined?Math.sin(p.t/18+p.sw)*.8:0))*k;p.y+=p.vy*k;p.rot+=p.vr*k}
+ for(const p of P){if(p.kind==="gath"){if(!fz)p.t+=k;const e=Math.pow(Math.min(1,p.t/p.life),3);p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e}else if(!fz){const d=Math.pow(p.dr,k);p.t+=k;p.vx*=d;p.vy=p.vy*d+p.g*k;p.x+=(p.vx+(p.sw!==undefined?Math.sin(p.t/18+p.sw)*.8:0))*k;p.y+=p.vy*k;p.rot+=p.vr*k}
   cx.globalAlpha=Math.min(1,(p.life-p.t)/25)*(p.flick?.6+.4*Math.sin(p.t*.5+p.rot):1)*(p.keep?.85:1);cx.fillStyle=p.col;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
-  if(p.kind==="ink"||p.kind==="spark"){cx.beginPath();cx.arc(0,0,p.r*(p.kind==="ink"&&!p.keep?1+p.t/p.life:1),0,7);cx.fill()}
+  if(p.kind==="gath"||(p.kind==="spark")){cx.globalCompositeOperation="lighter";cx.beginPath();cx.arc(0,0,p.r,0,7);cx.fill();cx.globalAlpha*=.25;cx.beginPath();cx.arc(0,0,p.r*3,0,7);cx.fill();cx.globalCompositeOperation="source-over"}
+  else if(p.kind==="ink"){cx.beginPath();cx.arc(0,0,p.r*(p.kind==="ink"&&!p.keep?1+p.t/p.life:1),0,7);cx.fill()}
   else if(p.kind==="petal"){if(p.blur)cx.drawImage(SPR[p.col],-p.r*1.5,-p.r,p.r*3,p.r*2);else{cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill()}}
   else if(p.kind==="mimosa"){const q=p.r/7;if(p.blur){for(let j=0;j<3;j++)cx.drawImage(SPR.mimosa,(j*5-5)*q-6*q,(j%2)*4*q-6*q,12*q,12*q)}else{cx.fillStyle="#e8df7c";for(let j=0;j<3;j++){cx.beginPath();cx.arc((j*5-5)*q,(j%2)*4*q,3.4*q,0,7);cx.fill()}}}
   else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);
@@ -455,31 +456,25 @@ const setCam=el=>{const [x,y]=cxy(el);cam=[x/W(),y/H()]};
  A($("stage"),[{transform:"translateZ(-160px)"},{transform:"none"}],{duration:1500});
  /* 1: 文字が下からマスクで現れる。着地は軽く(山にしない) */
  lines.forEach((l,i)=>A(l,[{transform:"translateY(110%)"},{transform:"none"}],{duration:600,delay:150+i*170,easing:MK}));
- at(1250,()=>{speed=.45;pop($("s1"),1.04,260);const [x,y]=cxy($("s1"));burst(x,y+40,36,"conf");bokehA=.5});
+ at(1250,()=>{speed=.45;pop($("s1"),1.04,260);const [x,y]=cxy($("s1"));burst(x,y+40,26,"spark");bokehA=.5});
  /* 2: カメラを突き抜けて抜ける(ease-in) */
  at(1500,()=>{A($("stage"),[{transform:"none",opacity:1},{transform:"translateZ(600px)",opacity:0}],{duration:320,easing:EI});bokehA=.3});
- /* 3: 暗い提灯が紐ごと降り、上端を支点に減衰する振り子で揺れて止まる */
- at(1700,()=>{$("lan").style.transformOrigin="50% -40vh";
-  A($("lan"),[{opacity:1,transform:"translateY(-110vh)",easing:"cubic-bezier(.3,0,.25,1)"},{opacity:1,transform:"rotate(7deg)",offset:.32,easing:"ease-in-out"},{opacity:1,transform:"rotate(-4.4deg)",offset:.48,easing:"ease-in-out"},{opacity:1,transform:"rotate(2.6deg)",offset:.63,easing:"ease-in-out"},{opacity:1,transform:"rotate(-1.4deg)",offset:.77,easing:"ease-in-out"},{opacity:1,transform:"rotate(.6deg)",offset:.89,easing:"ease-in-out"},{opacity:1,transform:"none"}],{duration:1300,easing:"linear"});
-  A($("row"),[{opacity:0,transform:"translateY(-100%)"},{opacity:1,transform:"none"}],{duration:500})});
- /* 4: 小提灯の列を一筆書きで連鎖点灯。間隔を詰めて溜める(320→250→…→125ms) */
- A($("rope"),[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1250,delay:1850,easing:"cubic-bezier(.5,0,.75,0)"});
- [0,320,570,770,935,1075,1200].forEach((d,i)=>at(1850+d,()=>{minis[i].classList.add("on");const r=minis[i].getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8+i*2,"spark");bokehA=.3+i*.04}));
+ /* 3〜4: 光の粒が四方から中心へ吸い込まれていく。波ごとに数を増やし、間隔を詰めて溜める */
+ [0,320,570,770,935,1075,1200].forEach((d,i)=>at(1700+d,()=>{const [x,y]=cxy($("lanin"));gather(x,y,6+i*4,900-i*60);bokehA=.3+i*.04}));
  /* 5: 間。ボケを落として静かにする */
  at(3050,()=>{bokehA=.12});
- at(3250,()=>A(body,[{filter:"saturate(.25) brightness(.32)"},{filter:"saturate(1.2) brightness(1.2)",offset:.3},{filter:"saturate(.3) brightness(.35)",offset:.6},{filter:"saturate(.25) brightness(.32)"}],{duration:150,easing:"steps(1,end)",fill:"none"}));
+ at(3250,()=>A($("glow"),[{opacity:0,transform:"scale(.12)"},{opacity:.7,transform:"scale(.16)",offset:.3},{opacity:0,transform:"scale(.12)",offset:.6},{opacity:.5,transform:"scale(.14)"}],{duration:150,easing:"steps(1,end)",fill:"none"}));
  /* 6: 光の山。大提灯が点灯して世界がピンクに染まる。揺れなし、暖かい白の閃光は全体でこの1回だけ */
  at(3400,()=>{setCam($("lanin"));godOn=1;bokehA=1;speed=.6;
-  A(body,[{filter:"saturate(1.5) brightness(1.6)"},{filter:"none"}],{duration:800,easing:"ease-out"});
   A($("lit"),[{opacity:0},{opacity:1}],{duration:600,easing:"ease-out"});
   A($("glow"),[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1.25)",offset:.45},{opacity:.95,transform:"none"}],{duration:900});
   if(!RM)A($("flash"),[{opacity:.85},{opacity:0}],{duration:460,easing:"ease-out",fill:"none"});
-  pop($("lanin"),1.05,500);
+  A($("lan"),[{opacity:0},{opacity:1}],{duration:10});
   const [x,y]=cxy($("lanin"));burst(x,y,70,"spark")});
  /* 7: 提灯に本・丸・3。強さは小・小・中 */
  c2.forEach((c,i)=>{const d=3800+i*200,big=i===2;
   A(c,[{opacity:0,transform:`scale(${big?3:2})`},{opacity:1,transform:"scale(.92)",offset:.8},{opacity:1,transform:"none"}],{duration:big?240:200,delay:d,easing:EI});
-  at(d+(big?190:160),()=>{const [x,y]=cxy(c);if(big){shake($("stage2"),4,200);speed=.5;burst(x,y,50,"conf")}else burst(x,y,8,"spark")})});
+  at(d+(big?190:160),()=>{const [x,y]=cxy(c);if(big){shake($("stage2"),4,200);speed=.5;burst(x,y,40,"spark")}else burst(x,y,8,"spark")})});
  /* 8: 力の山。判子が突っ込む → ヒットストップ → 唯一の大きな揺れ、色ずれ1〜2px、墨の痕跡と火の粉 */
  A($("lmark"),[{opacity:0,transform:"scale(4.5) rotate(-24deg)"},{opacity:1,transform:"scale(.9) rotate(8deg)"}],{duration:220,delay:4380,easing:EI});
  at(4600,()=>{hitstop(80);const [x,y]=cxy($("lmark"));marks(x,y,26);burst(x,y,24,"ink");speed=1;
@@ -487,13 +482,12 @@ const setCam=el=>{const [x,y]=cxy(el);cam=[x/W(),y/H()]};
    A($("lmark"),[{transform:"scale(.9) rotate(8deg)"},{transform:"rotate(8deg)"}],{duration:160});embers(x,y,28)},80*K)});
  /* 9: 静止して見せる。日時の判子、花びらとミモザ(手前の大きいものはぼけて速い) */
  A($("when"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:420,delay:4800,easing:MK});
- at(4850,()=>rain(45));
- at(5350,()=>rain(20));
+ at(4850,()=>rain(14));
  /* 10: 光のディゾルブ。最後は紙の色になり、そのままサイトの最初の画面につながる */
  at(5800,()=>{speed=.35;
   A($("glow"),[{transform:"none",opacity:.95},{transform:"scale(5)",opacity:1}],{duration:700,easing:EI});
   A($("lan"),[{transform:"none",opacity:1},{transform:"scale(2.2)",opacity:0}],{duration:600,easing:EI});
-  A($("when"),[{opacity:1},{opacity:0}],{duration:250});A($("row"),[{opacity:1},{opacity:0}],{duration:350});
+  A($("when"),[{opacity:1},{opacity:0}],{duration:250});
   A($("bars"),[{opacity:1},{opacity:0}],{duration:500,easing:EI});
   A($("veil"),[{opacity:0},{opacity:1}],{duration:600,delay:100,easing:"ease-in"})});
  at(6500,()=>{godOn=0;const a=A(intro,[{opacity:1},{opacity:0}],{duration:200});if(a)a.onfinish=endIntro;else endIntro()});
