@@ -424,7 +424,7 @@ const frame=now=>{if(!fxOn)return;const dt=Math.min(50,Math.max(0,now-last));las
   const g=bx.createRadialGradient(px,py,0,px,py,r);const al=bokehV*(.35+.65*(1-b.z))*(.7+.3*Math.sin(t/700+b.ph));
   g.addColorStop(0,`rgba(${b.c},${al})`);g.addColorStop(.55,`rgba(${b.c},${al*.55})`);g.addColorStop(1,`rgba(${b.c},0)`);bx.fillStyle=g;bx.beginPath();bx.arc(px,py,r,0,7);bx.fill()}
  if(godOn>0)GOD(t);
- if(speed>0){SP();if(!fz)speed=Math.max(0,speed-.045*k)}
+ if(speed>0){if(!RM)SP();if(!fz)speed=Math.max(0,speed-.045*k)}
  cx.clearRect(0,0,w,h);
  P=P.filter(p=>p.t<p.life&&p.y<h+80&&p.y>-200);
  for(const p of P){if(!fz){const d=Math.pow(p.dr,k);p.t+=k;p.vx*=d;p.vy=p.vy*d+p.g*k;p.x+=(p.vx+(p.sw!==undefined?Math.sin(p.t/18+p.sw)*.8:0))*k;p.y+=p.vy*k;p.rot+=p.vr*k}
@@ -439,7 +439,7 @@ requestAnimationFrame(frame);
 /* ---- helpers ---- */
 const at=(ms,f)=>setTimeout(()=>{if(intro.isConnected)try{f()}catch(_){}},ms*K);
 /* 揺れ: 回転なし・平行移動だけで減衰 */
-const shake=(el,amp,dur)=>A(el,[...Array(7)].map((_,i)=>{const q=1-i/6;return {transform:i===6?"none":`translate(${rnd(-amp,amp)*q}px,${rnd(-amp,amp)*q}px)`}}),{duration:dur,easing:"linear",fill:"none"});
+const shake=(el,amp,dur)=>RM?null:A(el,[...Array(7)].map((_,i)=>{const q=1-i/6;return {transform:i===6?"none":`translate(${rnd(-amp,amp)*q}px,${rnd(-amp,amp)*q}px)`}}),{duration:dur,easing:"linear",fill:"none"});
 const pop=(el,sc,d)=>A(el,[{transform:"none"},{transform:`scale(${sc})`,offset:.3},{transform:"none"}],{duration:d,fill:"none"});
 const rgb=(el,px,d)=>A(el,[{filter:`drop-shadow(${px}px 0 0 #00e5ffcc) drop-shadow(${-px}px 0 0 #ff2a6dcc)`},{filter:"drop-shadow(0 0 0 #00e5ff00) drop-shadow(0 0 0 #ff2a6d00)"}],{duration:d,fill:"none"});
 /* ヒットストップ: 判子の瞬間だけ全部を一瞬止める */
@@ -447,8 +447,8 @@ const hitstop=ms=>{hold=performance.now()+ms*K;let as=[];try{as=intro.getAnimati
 const cxy=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
 const body=document.querySelector(".lan svg.body");
 const setCam=el=>{const [x,y]=cxy(el);cam=[x/W(),y/H()]};
-if(RM){$("stage").style.display="none";["lan","row"].forEach(id=>$(id).style.opacity=1);$("rope").style.strokeDashoffset=0;$("when").style.clipPath="none";c2.forEach(e=>e.style.opacity=1);body.style.filter="none";minis.forEach(m=>m.classList.add("on"));$("lit").style.opacity=1;$("glow").style.opacity=.9;$("lmark").style.opacity=1;at(3500,endIntro)}
-else{
+{
+ /* 「視差効果を減らす」がオンでも演出は流す。その場合は画面の揺れ・全画面の閃光・集中線だけ止める */
  /* 構成(約6.5秒): 0〜1.5 文字 → 1.7〜3.05 小提灯が加速しながら連鎖点灯 → 3.05〜3.4 間 → 3.4 大提灯点灯(光の山) → 3.8〜4.4 本丸3 → 4.6 判子(力の山) → 4.8〜5.8 静止して見せる → 5.8〜6.5 光のディゾルブでサイトへ */
  /* 0: 暗闇に黒帯、ボケがゆっくり浮かぶ */
  A($("bars"),[{opacity:0},{opacity:1}],{duration:500});
@@ -473,7 +473,7 @@ else{
   A(body,[{filter:"saturate(1.5) brightness(1.6)"},{filter:"none"}],{duration:800,easing:"ease-out"});
   A($("lit"),[{opacity:0},{opacity:1}],{duration:600,easing:"ease-out"});
   A($("glow"),[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1.25)",offset:.45},{opacity:.95,transform:"none"}],{duration:900});
-  A($("flash"),[{opacity:.85},{opacity:0}],{duration:460,easing:"ease-out",fill:"none"});
+  if(!RM)A($("flash"),[{opacity:.85},{opacity:0}],{duration:460,easing:"ease-out",fill:"none"});
   pop($("lanin"),1.05,500);
   const [x,y]=cxy($("lanin"));burst(x,y,70,"spark")});
  /* 7: 提灯に本・丸・3。強さは小・小・中 */
