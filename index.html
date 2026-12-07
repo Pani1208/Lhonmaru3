@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#e2477c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Yuji+Syuku&display=block&text=%E6%9C%AC%E4%B8%B83%E3%81%AB%E3%81%94%E6%9D%A5%E5%A0%B4%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=block&text=%E6%9C%AC%E4%B8%B83%E3%81%AB%E3%81%94%E6%9D%A5%E5%A0%B4%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F">
 <style>
 /* VOICE: 本丸3のフライヤー。ざらついたピンクの縁、ぼんやり光る提灯、朱のはんこ
    IDEA: 夜店の提灯。ページの縁はフライヤーと同じピンクのにじみ、情報は朱の判子枠に入れる
@@ -38,7 +38,8 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .i-thx{position:relative;writing-mode:vertical-rl;font:400 clamp(1.5rem,6.4vw,2.6rem)/1.9 "Yuji Syuku","Shippori Mincho B1","Hiragino Mincho ProN",serif;color:var(--ink);letter-spacing:.2em}
 .i-thx p{margin:0 0 0 .35em}
 .i-thx .s{color:var(--pink)}
-.i-thx .ch,.i-title .ch{display:inline-block;opacity:0}
+.i-thx .ch{display:inline-block;opacity:0}
+.i-title .ch{opacity:0}
 .intro .tcy{writing-mode:horizontal-tb;text-orientation:mixed}
 /* 襖: 金の霞と金砂子を散らした唐紙(青海波の雲母摺り)、漆の縁、金の引手。上に鴨居、下に敷居。開く直前に合わせ目から光が漏れる */
 .fusuma{position:absolute;inset:0;z-index:6;display:flex;pointer-events:none}
@@ -56,8 +57,10 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .fr::after{bottom:0;background:linear-gradient(#7a5a40,#523b2a 40%,#2e2017);box-shadow:0 -2px 6px #0004,inset 0 1px 0 #b08a6066}
 .seam{position:absolute;left:50%;top:max(3.4vh,22px);bottom:max(3.4vh,22px);width:2px;margin-left:-1px;z-index:7;background:linear-gradient(#fff6dc00,#fff6dc 18%,#fff6dc 82%,#fff6dc00);box-shadow:0 0 14px 4px #ffe6aa99,0 0 40px 10px #ffd9a044;opacity:0;pointer-events:none}
 .i-main{position:relative;display:grid;justify-items:center;gap:22px}
-.i-title{position:relative;display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;text-orientation:upright;font:400 clamp(4.8rem,23vw,9.6rem)/1.02 "Yuji Boku","Shippori Mincho B1","Hiragino Mincho ProN",serif;color:var(--pink);text-shadow:0 0 .3em #fffef4}
-.i-mark,.i-ink{position:absolute;left:100%;top:4%;width:clamp(56px,15vw,92px);margin-left:6px}
+/* 本丸3はフライヤーの文字をそのまま切り抜いた画像(本・丸・ろ の3枚を縦に重ねる) */
+.i-title{position:relative;display:flex;flex-direction:column;width:min(54vw,300px)}
+.i-title img.ch{display:block;width:100%;height:auto}
+.i-mark,.i-ink{position:absolute;right:-16%;top:-3%;width:clamp(54px,14vw,88px)}
 .i-mark{opacity:0;transform:rotate(-8deg)}
 .i-ink{aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#b8283a40,#b8283a00);opacity:0}
 .i-when{margin:0;padding:6px 16px 8px;border:2px solid var(--red);color:var(--red);font:700 clamp(.8rem,3.4vw,1rem)/1.6 "Shippori Mincho B1",serif;letter-spacing:.14em;text-align:center;opacity:0}
@@ -217,7 +220,7 @@ footer img{width:44px;display:block}
  <div class="fr" id="fr"></div>
  <div class="i-thx" id="ithx"><p><span class="s">本丸3</span>に</p><p>ご来場いただき</p><p>ありがとうございました</p></div>
  <div class="i-main" id="imain">
-  <div class="i-title" id="ititle">本丸3<span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
+  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.png" alt="" width="379" height="259"><img class="ch" src="h3_2.png" alt="" width="379" height="248"><img class="ch" src="h3_3.png" alt="" width="379" height="310"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
   <p class="i-when" id="iwhen">2027.1.14<br>早稲田クローバースタジオ</p>
  </div>
 </div>
@@ -360,7 +363,7 @@ const at=(ms,f)=>setTimeout(()=>{if(intro.isConnected)try{f()}catch(_){}},ms*K);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 /* 文字を1字ずつに分ける(子要素はそのまま) */
 const split=el=>{for(const n of [...el.childNodes]){if(n.nodeType===3){const f=document.createDocumentFragment();for(const ch of n.textContent){const s=document.createElement("span");s.className=/[0-9A-Za-z]/.test(ch)?"ch tcy":"ch";s.textContent=ch;f.appendChild(s)}n.replaceWith(f)}else if(n.classList&&n.classList.contains("s"))split(n)}};
-document.querySelectorAll("#ithx p").forEach(split);split($("ititle"));
+document.querySelectorAll("#ithx p").forEach(split);
 const thx=[...document.querySelectorAll("#ithx .ch")],ttl=[...document.querySelectorAll("#ititle .ch")];
 /* ---- canvas: 光の粒・花びら・ミモザ・葉が、ゆっくりだけ漂う ---- */
 const cv=$("fx"),cx=cv.getContext("2d");
@@ -410,7 +413,7 @@ door(false,4500,1100);
 A($("ilight"),[{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"none"}],{duration:900,delay:5600,easing:SN});
 /* 5.3〜6.6秒: もう一度開くと、灯りの中で 本・丸・3 が筆の運びで上から書かれていく */
 door(true,6100,1400);
-ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)",filter:"blur(3px)"},{opacity:1,clipPath:"inset(0 0 0 0)",filter:"blur(0)"}],{duration:800,delay:6700+i*380,easing:MK}));
+ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)",filter:"blur(3px)"},{opacity:1,clipPath:"inset(0 0 0 0)",filter:"blur(0)"}],{duration:i===2?1000:800,delay:6700+i*380,easing:MK}));
 A($("imain"),[{transform:"scale(.97)"},{transform:"scale(1.02)"}],{duration:3600,delay:6100,easing:"linear"});
 [["mimosa",6800],["petal",7300],["mimosa",7800],["petal",8300]].forEach(([k,d])=>at(d,()=>add(k)));
 /* 7.4秒: 判子を静かに押す。墨が紙に少しにじむ */
