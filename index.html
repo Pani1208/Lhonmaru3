@@ -26,42 +26,25 @@ body::after{content:"";position:fixed;inset:0;z-index:31;pointer-events:none;opa
 .wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,22px)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-/* intro: 夜祭りの映画風の開幕(約6.5秒、2回目以降は短縮版)。山は2つ:大提灯の点灯=光の山(揺れなし・閃光1回)、判子=力の山(ヒットストップ+唯一の大きな揺れ)。点灯の前に間を置く。集中線・光の筋・ボケ・ぼけた花びらはcanvasで描き、ctx.filterやCSSの大きなblurは使わない(iPhoneで確実に出すため) */
+/* intro:「和」。紙の余白に縦書きの言葉が墨のようににじんで現れ、静かに消える(間)。提灯の灯りがふわりと点り、本丸3が筆の運びで上から書かれ、判子を静かに押す。光の粒・花びら・ミモザ・葉が少しだけ漂い、紙の色のままサイトへ溶ける */
 html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
-.intro{position:fixed;inset:0;z-index:20;background:#140b16;display:grid;place-items:center;text-align:center;cursor:pointer;touch-action:none;overscroll-behavior:contain;overflow:hidden;perspective:900px}
+.intro{position:fixed;inset:0;z-index:20;background:var(--paper);display:grid;place-items:center;cursor:pointer;touch-action:none;overscroll-behavior:contain;overflow:hidden}
 .intro>*{grid-area:1/1}
-.lit{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 46%,#fff4f7 0,#f7a9c4 22%,#e2477c 48%,#7a2056 76%,#2a0f24 100%);opacity:0}
-#bk,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.glow{position:absolute;width:min(130vw,820px);aspect-ratio:.82;border-radius:46%;background:radial-gradient(closest-side,#fff 0,#fffbe0 18%,#bfe9e2 36%,#8fd6d3 56%,#6fb6dc 74%,#8a5bd666 92%,transparent);opacity:0}
-.stage{position:relative;padding:24px;transform-style:preserve-3d;will-change:transform,opacity}
-.s1{font:800 clamp(1.8rem,7vw,3.2rem)/1.45 "Shippori Mincho B1",serif;color:#fff;letter-spacing:.04em}
-.s1 .ln{display:block;overflow:hidden;padding:0 .1em}
-.s1 .ln>span{display:block;transform:translateY(110%)}
-.s1 .k{font-size:.6em;color:#f39ab8;letter-spacing:.4em}
-.c{display:inline-block;opacity:0}
-.row{position:absolute;left:0;right:0;top:9vh;height:min(30vw,150px);pointer-events:none;opacity:0}
-.row svg{width:100%;height:100%;overflow:visible}
-.mini{filter:saturate(.2) brightness(.45);transform-box:fill-box;transform-origin:50% 0;transition:filter .15s}
-.mini.on{filter:drop-shadow(0 0 6px #fffbe0) saturate(1.1)}
-.lan{position:relative;width:min(62vw,290px);margin-inline:auto;opacity:0;will-change:transform,opacity}
-.lan svg.body,.lan .str{visibility:hidden}
-.lan-sw{animation:none!important}
-.lan-sw{transform-origin:50% -60vh;animation:lsw 3.2s ease-in-out infinite}
-@keyframes lsw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-.lan-in{position:relative}
-.lan svg.body{display:block;width:100%;height:auto;overflow:visible;filter:saturate(.25) brightness(.32)}
-.lan .str{position:absolute;left:50%;bottom:100%;width:3px;height:100vh;margin-left:-1.5px;background:linear-gradient(#3a2a5a,#8a5bd6)}
-.ltxt{position:absolute;left:0;right:0;top:13%;bottom:27%;display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;text-orientation:upright;font:800 clamp(3.4rem,16vw,7.6rem)/1 "Shippori Mincho B1",serif;color:var(--pink);text-shadow:0 0 .18em #fff,0 0 .5em #fff8,0 .04em 0 #b8283a44}
-.lmark{position:absolute;width:38%;right:-16%;top:-4%;opacity:0}
-.when{position:relative;display:inline-block;margin-top:14px;padding:6px 16px 8px;border:2.5px solid #fff;color:#fff;background:#b8283acc;font:700 clamp(.82rem,3.7vw,1.35rem)/1.5 "Shippori Mincho B1",serif;letter-spacing:.06em;white-space:nowrap;clip-path:inset(0 100% 0 0)}
-.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
-.bars::before{top:0}.bars::after{bottom:0}
-.bars{position:absolute;inset:0;pointer-events:none;z-index:3}
-.flash{position:absolute;inset:0;background:#fff6e4;opacity:0;pointer-events:none;z-index:4}
-.veil{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 46%,#fffaf0 0,#f8f3f1 70%);opacity:0;pointer-events:none;z-index:5}
-/* リソ印刷風のざらつき(全画面、動かさない) */
-.grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media(prefers-reduced-motion:reduce){.lan-sw{animation:none}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.i-light{position:absolute;left:calc(50% - min(59vw,380px));top:calc(50% - min(69.4vw,447px));width:min(118vw,760px);height:min(138.8vw,894px);opacity:0}
+.i-light>i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#fffef4 0,#e8f7f0 20%,#b2e2dd 40%,#86c3e1 60%,#8a5bd62e 84%,#8a5bd600);animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.045);opacity:1}}
+.i-thx{position:relative;writing-mode:vertical-rl;font:600 clamp(1.45rem,6.2vw,2.5rem)/1.9 "Shippori Mincho B1","Hiragino Mincho ProN",serif;color:var(--ink);letter-spacing:.2em}
+.i-thx p{margin:0 0 0 .35em}
+.i-thx .s{color:var(--pink)}
+.i-thx .ch,.i-title .ch{display:inline-block;opacity:0}
+.i-main{position:relative;display:grid;justify-items:center;gap:22px}
+.i-title{position:relative;display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;text-orientation:upright;font:800 clamp(4.2rem,20vw,8.4rem)/1.04 "Shippori Mincho B1","Hiragino Mincho ProN",serif;color:var(--pink);text-shadow:0 0 .3em #fffef4}
+.i-mark,.i-ink{position:absolute;left:100%;top:4%;width:clamp(56px,15vw,92px);margin-left:6px}
+.i-mark{opacity:0;transform:rotate(-8deg)}
+.i-ink{aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#b8283a40,#b8283a00);opacity:0}
+.i-when{margin:0;padding:6px 16px 8px;border:2px solid var(--red);color:var(--red);font:700 clamp(.8rem,3.4vw,1rem)/1.6 "Shippori Mincho B1",serif;letter-spacing:.14em;text-align:center;opacity:0}
+@media(prefers-reduced-motion:reduce){.i-light>i{animation:none}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,72px) clamp(28px,5vw,56px)}
 .h-mark{display:block;width:clamp(64px,9vw,96px);margin-bottom:14px}
@@ -210,43 +193,13 @@ footer img{width:44px;display:block}
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
- <div class="lit" id="lit"></div>
- <canvas id="bk"></canvas>
- <div class="glow" id="glow"></div>
- <div class="stage" id="stage"><div class="s1" id="s1"><span class="ln"><span class="k">本丸3</span></span><span class="ln"><span>ご来場いただき</span></span><span class="ln"><span>ありがとう</span></span><span class="ln"><span>ございました！！</span></span></div></div>
- <div class="stage" id="stage2">
-  <div class="lan" id="lan"><div class="lan-sw"><div class="lan-in" id="lanin"><span class="str"></span>
-  <svg class="body" viewBox="0 0 200 290" aria-hidden="true"><defs>
-   <radialGradient id="lg" cx="50%" cy="48%" r="60%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".25" stop-color="#e4f6ee"/><stop offset=".5" stop-color="#9fdcd8"/><stop offset=".78" stop-color="#74b9de"/><stop offset="1" stop-color="#7a55c8"/></radialGradient>
-   <linearGradient id="lsh" x1="0" x2="1"><stop offset="0" stop-color="#2a1450" stop-opacity=".48"/><stop offset=".2" stop-color="#2a1450" stop-opacity=".1"/><stop offset=".42" stop-color="#2a1450" stop-opacity="0"/><stop offset=".62" stop-color="#2a1450" stop-opacity="0"/><stop offset=".84" stop-color="#2a1450" stop-opacity=".14"/><stop offset="1" stop-color="#2a1450" stop-opacity=".5"/></linearGradient>
-   <linearGradient id="lvs" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a1450" stop-opacity=".45"/><stop offset=".16" stop-color="#2a1450" stop-opacity="0"/><stop offset=".84" stop-color="#2a1450" stop-opacity="0"/><stop offset="1" stop-color="#2a1450" stop-opacity=".5"/></linearGradient>
-   <radialGradient id="lhot" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe6" stop-opacity="1"/><stop offset=".5" stop-color="#fff6dc" stop-opacity=".5"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
-   <linearGradient id="lsp" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-   <linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#22103f"/><stop offset=".22" stop-color="#5a36a8"/><stop offset=".42" stop-color="#c6aef5"/><stop offset=".55" stop-color="#7b55cc"/><stop offset="1" stop-color="#22103f"/></linearGradient>
-   <linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2477c"/><stop offset="1" stop-color="#e2477c" stop-opacity="0"/></linearGradient>
-   <clipPath id="bc"><path d="M144.0 30.0 159.0 34.8 164.9 39.5 169.3 44.2 172.8 49.0 175.7 53.8 178.3 58.5 180.5 63.2 182.4 68.0 184.1 72.8 185.6 77.5 186.9 82.2 188.0 87.0 189.0 91.8 189.8 96.5 190.5 101.2 191.0 106.0 191.5 110.8 191.8 115.5 191.9 120.2 192.0 125.0 191.9 129.8 191.8 134.5 191.5 139.2 191.0 144.0 190.5 148.8 189.8 153.5 189.0 158.2 188.0 163.0 186.9 167.8 185.6 172.5 184.1 177.2 182.4 182.0 180.5 186.8 178.3 191.5 175.7 196.2 172.8 201.0 169.3 205.8 164.9 210.5 159.0 215.2 144.0 220.0 L56.0 220.0 41.0 215.2 35.1 210.5 30.7 205.8 27.2 201.0 24.3 196.2 21.7 191.5 19.5 186.8 17.6 182.0 15.9 177.2 14.4 172.5 13.1 167.8 12.0 163.0 11.0 158.2 10.2 153.5 9.5 148.8 9.0 144.0 8.5 139.2 8.2 134.5 8.1 129.8 8.0 125.0 8.1 120.2 8.2 115.5 8.5 110.8 9.0 106.0 9.5 101.2 10.2 96.5 11.0 91.8 12.0 87.0 13.1 82.2 14.4 77.5 15.9 72.8 17.6 68.0 19.5 63.2 21.7 58.5 24.3 53.8 27.2 49.0 30.7 44.2 35.1 39.5 41.0 34.8 56.0 30.0Z"/></clipPath></defs>
-  <circle cx="100" cy="8" r="5" fill="none" stroke="#c6aef5" stroke-width="2.4"/>
-  <path d="M144.0 30.0 159.0 34.8 164.9 39.5 169.3 44.2 172.8 49.0 175.7 53.8 178.3 58.5 180.5 63.2 182.4 68.0 184.1 72.8 185.6 77.5 186.9 82.2 188.0 87.0 189.0 91.8 189.8 96.5 190.5 101.2 191.0 106.0 191.5 110.8 191.8 115.5 191.9 120.2 192.0 125.0 191.9 129.8 191.8 134.5 191.5 139.2 191.0 144.0 190.5 148.8 189.8 153.5 189.0 158.2 188.0 163.0 186.9 167.8 185.6 172.5 184.1 177.2 182.4 182.0 180.5 186.8 178.3 191.5 175.7 196.2 172.8 201.0 169.3 205.8 164.9 210.5 159.0 215.2 144.0 220.0 L56.0 220.0 41.0 215.2 35.1 210.5 30.7 205.8 27.2 201.0 24.3 196.2 21.7 191.5 19.5 186.8 17.6 182.0 15.9 177.2 14.4 172.5 13.1 167.8 12.0 163.0 11.0 158.2 10.2 153.5 9.5 148.8 9.0 144.0 8.5 139.2 8.2 134.5 8.1 129.8 8.0 125.0 8.1 120.2 8.2 115.5 8.5 110.8 9.0 106.0 9.5 101.2 10.2 96.5 11.0 91.8 12.0 87.0 13.1 82.2 14.4 77.5 15.9 72.8 17.6 68.0 19.5 63.2 21.7 58.5 24.3 53.8 27.2 49.0 30.7 44.2 35.1 39.5 41.0 34.8 56.0 30.0Z" fill="url(#lg)"/>
-  <g clip-path="url(#bc)">
-   <ellipse cx="100" cy="126" rx="84" ry="92" fill="url(#lhot)"/>
-   <rect x="0" y="0" width="200" height="290" fill="url(#lsh)"/><rect x="0" y="30" width="200" height="190" fill="url(#lvs)"/>
-   <rect x="52" y="30" width="22" height="190" fill="url(#lsp)"/>
-   <path d="M44.0 32.1Q100 17.2 156.0 32.1M35.1 37.6Q100 23.7 164.9 37.6M27.0 46.5Q100 33.9 173.0 46.5M19.8 58.3Q100 47.7 180.2 58.3M13.9 72.7Q100 64.3 186.1 72.7M9.6 89.0Q100 83.2 190.4 89.0M6.9 106.6Q100 103.7 193.1 106.6M6.0 125.0Q100 125.0 194.0 125.0M6.9 143.4Q100 146.3 193.1 143.4M9.6 161.0Q100 166.8 190.4 161.0M13.9 177.3Q100 185.7 186.1 177.3M19.8 191.7Q100 202.3 180.2 191.7M27.0 203.5Q100 216.1 173.0 203.5M35.1 212.4Q100 226.3 164.9 212.4M44.0 217.9Q100 232.8 156.0 217.9" fill="none" stroke="#3a2470" stroke-opacity=".32" stroke-width="1.1"/>
-   <path d="M44.0 33.4Q100 18.5 156.0 33.4M35.1 38.9Q100 25.0 164.9 38.9M27.0 47.8Q100 35.2 173.0 47.8M19.8 59.6Q100 49.0 180.2 59.6M13.9 74.0Q100 65.6 186.1 74.0M9.6 90.3Q100 84.5 190.4 90.3M6.9 107.9Q100 105.0 193.1 107.9M6.0 126.3Q100 126.3 194.0 126.3M6.9 144.7Q100 147.6 193.1 144.7M9.6 162.3Q100 168.1 190.4 162.3M13.9 178.6Q100 187.0 186.1 178.6M19.8 193.0Q100 203.6 180.2 193.0M27.0 204.8Q100 217.4 173.0 204.8M35.1 213.7Q100 227.6 164.9 213.7M44.0 219.2Q100 234.1 156.0 219.2" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width=".8"/>
-  </g>
-  <path d="M144.0 30.0 159.0 34.8 164.9 39.5 169.3 44.2 172.8 49.0 175.7 53.8 178.3 58.5 180.5 63.2 182.4 68.0 184.1 72.8 185.6 77.5 186.9 82.2 188.0 87.0 189.0 91.8 189.8 96.5 190.5 101.2 191.0 106.0 191.5 110.8 191.8 115.5 191.9 120.2 192.0 125.0 191.9 129.8 191.8 134.5 191.5 139.2 191.0 144.0 190.5 148.8 189.8 153.5 189.0 158.2 188.0 163.0 186.9 167.8 185.6 172.5 184.1 177.2 182.4 182.0 180.5 186.8 178.3 191.5 175.7 196.2 172.8 201.0 169.3 205.8 164.9 210.5 159.0 215.2 144.0 220.0 L56.0 220.0 41.0 215.2 35.1 210.5 30.7 205.8 27.2 201.0 24.3 196.2 21.7 191.5 19.5 186.8 17.6 182.0 15.9 177.2 14.4 172.5 13.1 167.8 12.0 163.0 11.0 158.2 10.2 153.5 9.5 148.8 9.0 144.0 8.5 139.2 8.2 134.5 8.1 129.8 8.0 125.0 8.1 120.2 8.2 115.5 8.5 110.8 9.0 106.0 9.5 101.2 10.2 96.5 11.0 91.8 12.0 87.0 13.1 82.2 14.4 77.5 15.9 72.8 17.6 68.0 19.5 63.2 21.7 58.5 24.3 53.8 27.2 49.0 30.7 44.2 35.1 39.5 41.0 34.8 56.0 30.0Z" fill="none" stroke="#3a2470" stroke-opacity=".35" stroke-width="1"/>
-  <rect x="50" y="14" width="100" height="20" rx="3" fill="url(#cg)"/><rect x="50" y="14" width="100" height="2.4" fill="#e8d08a" opacity=".85"/><rect x="50" y="30" width="100" height="1.6" fill="#e8d08a" opacity=".7"/>
-  <rect x="50" y="216" width="100" height="20" rx="3" fill="url(#cg)"/><rect x="50" y="216" width="100" height="1.6" fill="#e8d08a" opacity=".7"/><rect x="50" y="233.6" width="100" height="2.4" fill="#e8d08a" opacity=".85"/>
-  <path d="M100 236v12" stroke="#c9306a" stroke-width="2"/><circle cx="100" cy="251" r="4" fill="#c9306a"/><rect x="95" y="254" width="10" height="4" rx="1.5" fill="#e8d08a"/>
-  <path d="M95 258L91 288M97 258L95.5 289M99 258L99 290M101 258L102.5 289M103 258L105 289M105 258L109 288" stroke="url(#tg)" stroke-width="2" stroke-linecap="round"/></svg>
-  <div class="ltxt" id="ltxt"></div><img class="lmark" id="lmark" src="mark.png" alt="" width="400" height="400"></div></div></div>
-  <p class="when" id="when">2027.1.14 早稲田クローバースタジオ</p>
- </div>
+ <div class="i-light" id="ilight"><i></i></div>
  <canvas id="fx"></canvas>
- <div class="bars" id="bars"></div>
- <div class="grain"></div>
- <div class="flash" id="flash"></div>
- <div class="veil" id="veil"></div>
+ <div class="i-thx" id="ithx"><p><span class="s">本丸3</span>に</p><p>ご来場いただき</p><p>ありがとうございました</p></div>
+ <div class="i-main" id="imain">
+  <div class="i-title" id="ititle">本丸3<span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
+  <p class="i-when" id="iwhen">2027.1.14<br>早稲田クローバースタジオ</p>
+ </div>
 </div>
 
 <header class="wrap hero">
@@ -376,133 +329,66 @@ scrollTo(0,0);
 let fxOn=true;
 const endIntro=()=>{if(!intro.isConnected)return;fxOn=false;try{localStorage.setItem("h3op","1")}catch(_){}intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
 intro.addEventListener("click",endIntro);
-setTimeout(endIntro,9500); /* 何があっても9.5秒で終わる */
+setTimeout(endIntro,10000); /* 何があっても10秒で終わる */
 try{
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const c2=(el=>{el.innerHTML=[..."本丸3"].map(ch=>`<span class="c">${ch}</span>`).join("");return [...el.querySelectorAll(".c")]})($("ltxt"));
-const lines=[...document.querySelectorAll(".s1 .ln>span")];
-/* 2回目以降は短縮版(全体を0.6倍速) */
+/* 2回目以降は短縮版(全体を0.6倍の時間で) */
 let K=1;try{if(localStorage.getItem("h3op"))K=.6}catch(_){}
-/* イージングの統一: 出現=expo-out / マスク / 突き抜け・突っ込み=ease-in */
-const EO="cubic-bezier(.16,1,.3,1)",MK="cubic-bezier(.77,0,.175,1)",EI="cubic-bezier(.55,0,1,.45)";
+/* イージング: 現れる=expo-out、筆のマスク、消える=なめらかなsine */
+const EO="cubic-bezier(.16,1,.3,1)",MK="cubic-bezier(.77,0,.175,1)",SN="cubic-bezier(.45,0,.55,1)";
 const A=(el,k,o)=>{o={fill:"both",easing:EO,...o};if(o.duration)o.duration*=K;if(o.delay)o.delay*=K;try{return el.animate(k,o)}catch(_){const last=k[k.length-1];for(const p in last)if(p!=="offset"&&p!=="easing")el.style[p]=last[p];return null}};
+const at=(ms,f)=>setTimeout(()=>{if(intro.isConnected)try{f()}catch(_){}},ms*K);
 const rnd=(a,b)=>a+Math.random()*(b-a);
-/* ---- canvas ---- */
-const bk=$("bk"),bx=bk.getContext("2d"),cv=$("fx"),cx=cv.getContext("2d");
-const fit=()=>{const d=Math.min(devicePixelRatio||1,2);for(const [c,x] of [[bk,bx],[cv,cx]]){c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}};fit();addEventListener("resize",fit);
+/* 文字を1字ずつに分ける(子要素はそのまま) */
+const split=el=>{for(const n of [...el.childNodes]){if(n.nodeType===3){const f=document.createDocumentFragment();for(const ch of n.textContent){const s=document.createElement("span");s.className="ch";s.textContent=ch;f.appendChild(s)}n.replaceWith(f)}else if(n.classList&&n.classList.contains("s"))split(n)}};
+document.querySelectorAll("#ithx p").forEach(split);split($("ititle"));
+const thx=[...document.querySelectorAll("#ithx .ch")],ttl=[...document.querySelectorAll("#ititle .ch")];
+/* ---- canvas: 光の粒・花びら・ミモザ・葉が、ゆっくりだけ漂う ---- */
+const cv=$("fx"),cx=cv.getContext("2d");
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};fit();addEventListener("resize",fit);
 const W=()=>innerWidth,H=()=>innerHeight;
-/* ボケ(奥ほど小さく遅く、手前ほど大きくぼける) */
-const BC=["255,251,224","226,71,124","143,214,211","138,91,214","232,223,124","243,154,184"];
-const bokeh=[...Array(46)].map(()=>({x:rnd(0,1),y:rnd(0,1),z:rnd(0,1),c:BC[Math.floor(rnd(0,BC.length))],ph:rnd(0,6)}));
-let bokehA=.35,bokehV=0,godOn=0,cam=[.5,.45];
-let speed=0; /* 集中線の強さ(0〜1) */
-/* 集中線は毎フレーム作り直さず、同じ線をゆっくり回して強さだけ滑らかに変える(ちらつき防止) */
-const SPL=[...Array(110)].map(()=>({a:rnd(0,Math.PI*2),r0:rnd(.16,.34),wd:rnd(.003,.012)}));
-const SP=t=>{const w=W(),h=H(),X=w*cam[0],Y=h*cam[1],R=Math.hypot(w,h);bx.save();bx.fillStyle=`rgba(255,255,255,${.85*speed})`;
- for(const s of SPL){const a=s.a+t/5000;bx.beginPath();bx.moveTo(X+Math.cos(a)*R*s.r0,Y+Math.sin(a)*R*s.r0);bx.lineTo(X+Math.cos(a-s.wd)*R,Y+Math.sin(a-s.wd)*R);bx.lineTo(X+Math.cos(a+s.wd)*R,Y+Math.sin(a+s.wd)*R);bx.fill()}
- bx.restore()};
-const GOD=t=>{const w=W(),h=H(),X=w*.5,Y=h*cam[1],R=Math.hypot(w,h);bx.save();bx.globalCompositeOperation="lighter";
- for(let i=0;i<16;i++){const a=t/2400+i*Math.PI/8,wd=.09+.05*Math.sin(t/500+i);const g=bx.createRadialGradient(X,Y,0,X,Y,R*.8);g.addColorStop(0,`rgba(255,246,224,${.32*godOn})`);g.addColorStop(1,"rgba(255,246,224,0)");bx.fillStyle=g;
-  bx.beginPath();bx.moveTo(X,Y);bx.arc(X,Y,R,a-wd,a+wd);bx.fill()}
- bx.restore()};
-/* 手前のぼけた花びら・ミモザは、事前にぼかした画像(ctx.filterはiPhoneのSafariで効かないため) */
-const soft=rgb=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${rgb},.95)`);g.addColorStop(.4,`rgba(${rgb},.8)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);return c};
-const SPR={"#e2477c":soft("226,71,124"),"#f39ab8":soft("243,154,184"),mimosa:soft("232,223,124")};
-/* 手前の粒子(フレーム数ではなく経過時間で動かす。低電力モードの30fpsでも同じ速さ) */
+const soft=rgb=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${rgb},.95)`);g.addColorStop(.35,`rgba(${rgb},.55)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);return c};
+const SPR={warm:soft("255,236,190"),aqua:soft("143,214,211"),pink:soft("243,154,184"),yel:soft("232,223,124")};
 let P=[];
-const COL=["#e2477c","#f39ab8","#8fd6d3","#6fb6dc","#8a5bd6","#e8df7c","#ffffff"]; /* 朱は判子だけに使う */
-const burst=(x,y,n,kind)=>{for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=kind==="ink"?rnd(4,16):kind==="spark"?rnd(3,10):rnd(5,15);
- P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(kind==="conf"?4:0),g:kind==="conf"?.28:.06,dr:kind==="conf"?.965:.92,r:kind==="ink"?rnd(2,6.5):kind==="spark"?rnd(1.5,3.5):rnd(5,10),rot:rnd(0,6),vr:rnd(-.3,.3),life:kind==="conf"?rnd(80,140):rnd(26,50),t:0,kind,col:kind==="ink"?"#b8283a":kind==="spark"?(i%2?"#fffbe0":"#e8df7c"):COL[i%COL.length]})}};
-/* 判子のあとに残る墨の痕跡と、立ちのぼる火の粉 */
-const marks=(x,y,n)=>{for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=rnd(3,13);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:0,dr:.8,r:rnd(1.5,5),rot:0,vr:0,life:9999,t:0,kind:"ink",keep:1,col:"#b8283a"})}};
-const embers=(x,y,n)=>{for(let i=0;i<n;i++)P.push({x:x+rnd(-70,70),y:y+rnd(-50,50),vx:rnd(-.6,.6),vy:rnd(-2.2,-.6),g:-.008,dr:.99,r:rnd(1.2,2.8),rot:rnd(0,6),vr:0,life:rnd(90,170),t:0,kind:"spark",flick:1,col:i%3?"#ffd9a0":"#fffbe0"})};
-const gather=(x,y,n,life)=>{const R=Math.hypot(W(),H())*.55;for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),r=R*rnd(.6,1);P.push({sx:x+Math.cos(a)*r,sy:y+Math.sin(a)*r,tx:x,ty:y,x:0,y:0,vx:0,vy:0,g:0,dr:1,r:rnd(1.4,3.2),rot:rnd(0,6),vr:0,life:life/16.667*rnd(.85,1.1),t:0,kind:"gath",col:i%3?"#fffbe0":"#f7c8d8"})}};
-const rain=n=>{for(let i=0;i<n;i++){const z=rnd(0,1);P.push({x:rnd(0,W()),y:rnd(-120,-10),vx:rnd(-1,1),vy:1+z*4,g:.01,dr:.997,r:4+z*z*22,blur:z>.8,rot:rnd(0,6),vr:rnd(-.08,.08),life:rnd(170,260),t:0,kind:Math.random()<.3?"mimosa":"petal",col:Math.random()<.5?"#e2477c":"#f39ab8",sw:rnd(0,6)})}};
-const t0=performance.now();let last=t0,hold=0;
-const frame=now=>{if(!fxOn)return;const dt=Math.min(50,Math.max(0,now-last));last=now;const k=dt/16.667,fz=now<hold,t=now-t0,w=W(),h=H();
- bx.clearRect(0,0,w,h);
- bokehV+=(bokehA-bokehV)*(1-Math.pow(.92,k));
- /* カメラがずっと前へ進む(ドリー)。手前のボケほど速く外へ流れて大きくなり、奥へ入っていく感覚を出す */
- for(const b of bokeh){const Z=1+Math.min(t,6500)/6500*(.12+b.z*.8);const r=(6+b.z*b.z*70)*(1+(Z-1)*.7);let px=((b.x+t*.00002*(.3+b.z)+(cam[0]-.5)*b.z*.3)%1+1)%1*w,py=(b.y+Math.sin(t/1800+b.ph)*.01*(1+b.z))*h;px=w/2+(px-w/2)*Z;py=h*.46+(py-h*.46)*Z;
-  const g=bx.createRadialGradient(px,py,0,px,py,r);const al=bokehV*(.35+.65*(1-b.z))*(.7+.3*Math.sin(t/700+b.ph));
-  g.addColorStop(0,`rgba(${b.c},${al})`);g.addColorStop(.55,`rgba(${b.c},${al*.55})`);g.addColorStop(1,`rgba(${b.c},0)`);bx.fillStyle=g;bx.beginPath();bx.arc(px,py,r,0,7);bx.fill()}
- /* ゆっくり漂う光漏れ(ピンクと提灯色) */
- bx.save();bx.globalCompositeOperation="lighter";for(const [c,ph] of [["226,71,124",0],["255,214,150",2.4]]){const lx=w*(.5+.42*Math.sin(t/2600+ph)),ly=h*(.45+.3*Math.cos(t/3300+ph)),lr=Math.max(w,h)*.55,g=bx.createRadialGradient(lx,ly,0,lx,ly,lr);g.addColorStop(0,`rgba(${c},${.13*bokehV})`);g.addColorStop(1,`rgba(${c},0)`);bx.fillStyle=g;bx.fillRect(0,0,w,h)}bx.restore();
- if(godOn>0)GOD(t);
- if(speed>0){if(!RM)SP(t);if(!fz)speed=Math.max(0,speed-.045*k)}
+const add=kind=>{const w=W(),h=H(),z=rnd(0,1);
+ if(kind==="mote")P.push({kind,x:rnd(.15,.85)*w,y:h*rnd(.55,1.05),vx:0,vy:-rnd(.25,.6),r:rnd(5,13),life:rnd(260,380),t:0,sw:rnd(0,6),spr:Math.random()<.6?"warm":"aqua",a:rnd(.45,.8)});
+ else P.push({kind,x:rnd(-.05,1.05)*w,y:-rnd(10,60),vx:rnd(-.25,.25),vy:rnd(.45,.9)+z*.5,r:(kind==="leaf"?7:5)+z*z*9,blur:z>.82,life:rnd(300,420),t:0,sw:rnd(0,6),rot:rnd(0,6),vr:rnd(-.02,.02),a:kind==="mimosa"?.9:.75})};
+let last=performance.now();
+const frame=now=>{if(!fxOn)return;const k=Math.min(50,Math.max(0,now-last))/16.667;last=now;const w=W(),h=H();
  cx.clearRect(0,0,w,h);
- P=P.filter(p=>p.t<p.life&&p.y<h+80&&p.y>-200);
- for(const p of P){if(p.kind==="gath"){p.px=p.x;p.py=p.y;if(!fz)p.t+=k;const e=Math.pow(Math.min(1,p.t/p.life),3);p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e}else if(!fz){const d=Math.pow(p.dr,k);p.t+=k;p.vx*=d;p.vy=p.vy*d+p.g*k;p.x+=(p.vx+(p.sw!==undefined?Math.sin(p.t/18+p.sw)*.8:0))*k;p.y+=p.vy*k;p.rot+=p.vr*k}
-  cx.globalAlpha=Math.min(1,(p.life-p.t)/25)*(p.flick?.6+.4*Math.sin(p.t*.5+p.rot):1)*(p.keep?.85:1);cx.fillStyle=p.col;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
-  if(p.kind==="gath"||(p.kind==="spark")){cx.globalCompositeOperation="lighter";cx.rotate(-p.rot);
-   /* 光の粒は進む向きに尾を引かせる(モーションブラー) */
-   const g=p.kind==="gath"&&p.px!==undefined&&p.t>1,dx=g?(p.px-p.x)*2.5:p.kind==="gath"?0:-p.vx*2.2,dy=g?(p.py-p.y)*2.5:p.kind==="gath"?0:-p.vy*2.2;if(dx||dy){cx.strokeStyle=p.col;cx.lineWidth=p.r*1.3;cx.lineCap="round";cx.beginPath();cx.moveTo(0,0);cx.lineTo(dx,dy);cx.stroke()}cx.beginPath();cx.arc(0,0,p.r,0,7);cx.fill();cx.globalAlpha*=.25;cx.beginPath();cx.arc(0,0,p.r*3,0,7);cx.fill();cx.globalCompositeOperation="source-over"}
-  else if(p.kind==="ink"){cx.beginPath();cx.arc(0,0,p.r*(p.kind==="ink"&&!p.keep?1+p.t/p.life:1),0,7);cx.fill()}
-  else if(p.kind==="petal"){if(p.blur)cx.drawImage(SPR[p.col],-p.r*1.5,-p.r,p.r*3,p.r*2);else{cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill()}}
-  else if(p.kind==="mimosa"){const q=p.r/7;if(p.blur){for(let j=0;j<3;j++)cx.drawImage(SPR.mimosa,(j*5-5)*q-6*q,(j%2)*4*q-6*q,12*q,12*q)}else{cx.fillStyle="#e8df7c";for(let j=0;j<3;j++){cx.beginPath();cx.arc((j*5-5)*q,(j%2)*4*q,3.4*q,0,7);cx.fill()}}}
-  else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);
+ P=P.filter(p=>p.t<p.life&&p.y<h+60&&p.y>-120);
+ for(const p of P){p.t+=k;p.x+=(p.vx+Math.sin(p.t/40+p.sw)*.35)*k;p.y+=p.vy*k;if(p.rot!==undefined)p.rot+=p.vr*k;
+  const al=Math.sin(Math.PI*Math.min(1,p.t/p.life))*p.a;if(al<=0)continue;cx.globalAlpha=al;cx.save();cx.translate(p.x,p.y);
+  if(p.kind==="mote"){cx.globalCompositeOperation="lighter";cx.drawImage(SPR[p.spr],-p.r,-p.r,p.r*2,p.r*2);cx.globalCompositeOperation="source-over"}
+  else{cx.rotate(p.rot);
+   if(p.blur){const s=p.kind==="leaf"?SPR.aqua:p.kind==="mimosa"?SPR.yel:SPR.pink;cx.drawImage(s,-p.r*1.6,-p.r,p.r*3.2,p.r*2)}
+   else if(p.kind==="petal"){cx.fillStyle="#f39ab8";cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill()}
+   else if(p.kind==="leaf"){cx.fillStyle="#3f9c7c";cx.beginPath();cx.ellipse(0,0,p.r*1.3,p.r*.38,0,0,7);cx.fill()}
+   else{cx.fillStyle="#e8df7c";const q=p.r/7;for(let j=0;j<3;j++){cx.beginPath();cx.arc((j*5-5)*q,(j%2)*4*q,3*q,0,7);cx.fill()}}}
   cx.restore()}
  cx.globalAlpha=1;requestAnimationFrame(frame)};
 requestAnimationFrame(frame);
-/* ---- helpers ---- */
-const at=(ms,f)=>setTimeout(()=>{if(intro.isConnected)try{f()}catch(_){}},ms*K);
-/* 揺れ: 回転なし・平行移動だけで減衰 */
-/* 揺れはランダムなガタつきではなく、滑らかに減衰する正弦波 */
-const shake=(el,amp,dur)=>RM?null:A(el,[...Array(13)].map((_,i)=>{const q=Math.pow(1-i/12,2),ph=i*1.9;return {transform:i===12?"none":`translate(${(Math.sin(ph)*amp*q).toFixed(2)}px,${(Math.cos(ph*1.3)*amp*q*.6).toFixed(2)}px)`}}),{duration:dur,easing:"linear",fill:"none"});
-const pop=(el,sc,d)=>A(el,[{transform:"none"},{transform:`scale(${sc})`,offset:.3},{transform:"none"}],{duration:d,fill:"none"});
-const rgb=(el,px,d)=>A(el,[{filter:`drop-shadow(${px}px 0 0 #00e5ffcc) drop-shadow(${-px}px 0 0 #ff2a6dcc)`},{filter:"drop-shadow(0 0 0 #00e5ff00) drop-shadow(0 0 0 #ff2a6d00)"}],{duration:d,fill:"none"});
-/* ヒットストップ: 判子の瞬間だけ全部を一瞬止める */
-const hitstop=ms=>{hold=performance.now()+ms*K;let as=[];try{as=intro.getAnimations({subtree:true}).filter(a=>a.playState==="running")}catch(_){}as.forEach(a=>{try{a.pause()}catch(_){}});setTimeout(()=>as.forEach(a=>{try{a.play()}catch(_){}}),ms*K)};
-const cxy=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
-const body=document.querySelector(".lan svg.body");
-const setCam=el=>{const [x,y]=cxy(el);cam=[x/W(),y/H()]};
-{
- /* 「視差効果を減らす」がオンでも演出は流す。その場合は画面の揺れ・全画面の閃光・集中線だけ止める */
- /* 構成(約6.5秒): 0〜1.5 文字 → 1.7〜3.05 小提灯が加速しながら連鎖点灯 → 3.05〜3.4 間 → 3.4 大提灯点灯(光の山) → 3.8〜4.4 本丸3 → 4.6 判子(力の山) → 4.8〜5.8 静止して見せる → 5.8〜6.5 光のディゾルブでサイトへ */
- /* 0: 暗闇に黒帯、ボケがゆっくり浮かぶ */
- A($("bars"),[{opacity:0},{opacity:1}],{duration:500});
- A($("stage"),[{transform:"translateZ(-160px)"},{transform:"none"}],{duration:1500});
- /* 1: 文字が下からマスクで現れる。着地は軽く(山にしない) */
- lines.forEach((l,i)=>A(l,[{transform:"translateY(110%)"},{transform:"none"}],{duration:600,delay:150+i*170,easing:MK}));
- at(1250,()=>{speed=.45;pop($("s1"),1.04,260);const [x,y]=cxy($("s1"));burst(x,y+40,26,"spark");bokehA=.5});
- /* 2: カメラを突き抜けて抜ける(ease-in) */
- at(1500,()=>{A($("stage"),[{transform:"none",opacity:1},{transform:"translateZ(600px)",opacity:0}],{duration:320,easing:EI});bokehA=.3});
- /* 3〜4: 光の粒が四方から中心へ吸い込まれていく。波ごとに数を増やし、間隔を詰めて溜める */
- [0,320,570,770,935,1075,1200].forEach((d,i)=>at(1700+d,()=>{const [x,y]=cxy($("lanin"));gather(x,y,6+i*4,900-i*60);bokehA=.3+i*.04}));
- /* 5: 間。ボケを落として静かにする */
- at(3050,()=>{bokehA=.12});
- at(3250,()=>A($("glow"),[{opacity:0,transform:"scale(.12)"},{opacity:.7,transform:"scale(.16)",offset:.3},{opacity:0,transform:"scale(.12)",offset:.6},{opacity:.5,transform:"scale(.14)"}],{duration:150,easing:"steps(1,end)",fill:"none"}));
- /* 6: 光の山。大提灯が点灯して世界がピンクに染まる。揺れなし、暖かい白の閃光は全体でこの1回だけ */
- at(3400,()=>{setCam($("lanin"));godOn=1;bokehA=1;speed=.6;
-  A($("lit"),[{opacity:0},{opacity:1}],{duration:600,easing:"ease-out"});
-  A($("glow"),[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1.25)",offset:.45},{opacity:.95,transform:"none"}],{duration:900});
-  if(!RM)A($("flash"),[{opacity:.85},{opacity:0}],{duration:460,easing:"ease-out",fill:"none"});
-  A($("lan"),[{opacity:0},{opacity:1}],{duration:10});
-  /* 光が開いてからディゾルブまで、文字と判子にゆっくり寄り続ける */
-  A($("lanin"),[{transform:"scale(.96)"},{transform:"scale(1.06)"}],{duration:2400,easing:"linear"});
-  const [x,y]=cxy($("lanin"));burst(x,y,70,"spark")});
- /* 7: 提灯に本・丸・3。強さは小・小・中 */
- c2.forEach((c,i)=>{const d=3800+i*200,big=i===2;
-  A(c,[{opacity:0,transform:`scale(${big?3:2})`},{opacity:1,transform:"scale(.92)",offset:.8},{opacity:1,transform:"none"}],{duration:big?240:200,delay:d,easing:EI});
-  at(d+(big?190:160),()=>{const [x,y]=cxy(c);if(big){shake($("stage2"),4,200);speed=.5;burst(x,y,40,"spark")}else burst(x,y,8,"spark")})});
- /* 8: 力の山。判子が突っ込む → ヒットストップ → 唯一の大きな揺れ、色ずれ1〜2px、墨の痕跡と火の粉 */
- A($("lmark"),[{opacity:0,transform:"scale(4.5) rotate(-24deg)"},{opacity:1,transform:"scale(.9) rotate(8deg)"}],{duration:220,delay:4380,easing:EI});
- at(4600,()=>{hitstop(80);const [x,y]=cxy($("lmark"));marks(x,y,26);burst(x,y,24,"ink");speed=1;
-  setTimeout(()=>{if(!intro.isConnected)return;shake($("stage2"),8,300);rgb($("lmark"),2,220);rgb($("ltxt"),1.5,220);
-   A($("lmark"),[{transform:"scale(.9) rotate(8deg)"},{transform:"rotate(8deg)"}],{duration:160});embers(x,y,28)},80*K)});
- /* 9: 静止して見せる。日時の判子、花びらとミモザ(手前の大きいものはぼけて速い) */
- A($("when"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:420,delay:4800,easing:MK});
- at(4850,()=>rain(14));
- /* 10: 光のディゾルブ。最後は紙の色になり、そのままサイトの最初の画面につながる */
- at(5800,()=>{speed=.35;
-  A($("glow"),[{transform:"none",opacity:.95},{transform:"scale(5)",opacity:1}],{duration:700,easing:EI});
-  A($("lan"),[{transform:"none",opacity:1},{transform:"scale(2.2)",opacity:0}],{duration:600,easing:EI});
-  A($("when"),[{opacity:1},{opacity:0}],{duration:250});
-  A($("bars"),[{opacity:1},{opacity:0}],{duration:500,easing:EI});
-  A($("veil"),[{opacity:0},{opacity:1}],{duration:600,delay:100,easing:"ease-in"})});
- at(6500,()=>{godOn=0;const a=A(intro,[{opacity:1},{opacity:0}],{duration:200});if(a)a.onfinish=endIntro;else endIntro()});
- at(7200,endIntro);
-}
+/* ---- 流れ(約7秒) ---- */
+/* 0.4〜2.2秒: 縦書きの言葉が、右の行から1字ずつ墨がにじむように現れる */
+thx.forEach((c,i)=>A(c,[{opacity:0,transform:"translateY(-.3em)",textShadow:"0 0 .45em rgba(59,37,48,.55)"},{opacity:1,transform:"none",textShadow:"0 0 0 rgba(59,37,48,0)"}],{duration:1000,delay:400+i*62}));
+for(let i=0;i<14;i++)at(200+i*430,()=>add("mote"));
+/* 3.0秒: 間。言葉が静かに薄れて消える */
+A($("ithx"),[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-10px)"}],{duration:900,delay:3000,easing:SN});
+/* 3.5秒: 提灯の灯りがふわりと点る */
+A($("ilight"),[{opacity:0,transform:"scale(.82)"},{opacity:1,transform:"none"}],{duration:1800,delay:3500,easing:SN});
+/* 4.0秒〜: 本・丸・3 を筆の運びで上から書く。書いている間もゆっくり寄っていく */
+ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)"},{opacity:1,clipPath:"inset(0 0 0 0)"}],{duration:720,delay:4000+i*320,easing:MK}));
+A($("imain"),[{transform:"scale(.97)"},{transform:"scale(1.02)"}],{duration:3400,delay:3800,easing:"linear"});
+[["petal",4100],["leaf",4400],["mimosa",4700],["petal",5000],["petal",5400],["leaf",5700],["mimosa",6000]].forEach(([k,d])=>at(d,()=>add(k)));
+/* 5.1秒: 判子を静かに押す。墨が紙に少しにじむ */
+A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:480,delay:5100});
+A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",offset:.25},{opacity:0,transform:"scale(1.7)"}],{duration:1100,delay:5250,easing:SN});
+/* 5.5秒: 日時 */
+A($("iwhen"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:900,delay:5500});
+/* 6.6秒: 紙の色のまま、サイトへ溶ける */
+A($("imain"),[{opacity:1},{opacity:0}],{duration:800,delay:6500,easing:SN});
+A($("ilight"),[{opacity:1},{opacity:0}],{duration:900,delay:6500,easing:SN});
+at(7300,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
+at(8400,endIntro);
 }catch(_){endIntro()}
 
 /* index */
