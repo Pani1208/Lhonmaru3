@@ -26,13 +26,13 @@ body::after{content:"";position:fixed;inset:0;z-index:31;pointer-events:none;opa
 .wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,22px)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-/* intro: 映画のような開幕(約7秒)。夜祭りの暗闇+上下の黒帯+手前と奥のボケ(被写界深度)→文字がマスクで現れ、衝撃で集中線と色ずれ→暗い提灯が降りてくる→点灯で世界がピンクに染まり光の筋と集中線→本丸3を縦に押す→判子→提灯の列が灯る→提灯がカメラに突っ込んで光に包まれサイトへ。集中線・光の筋・ボケはcanvasで描く(iPhoneで確実に出すため) */
+/* intro: 夜祭りの映画風の開幕(約6.5秒、2回目以降は短縮版)。山は2つ:大提灯の点灯=光の山(揺れなし・閃光1回)、判子=力の山(ヒットストップ+唯一の大きな揺れ)。点灯の前に間を置く。集中線・光の筋・ボケ・ぼけた花びらはcanvasで描き、ctx.filterやCSSの大きなblurは使わない(iPhoneで確実に出すため) */
 html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .intro{position:fixed;inset:0;z-index:20;background:#140b16;display:grid;place-items:center;text-align:center;cursor:pointer;touch-action:none;overscroll-behavior:contain;overflow:hidden;perspective:900px}
 .intro>*{grid-area:1/1}
 .lit{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 46%,#fff4f7 0,#f7a9c4 22%,#e2477c 48%,#7a2056 76%,#2a0f24 100%);opacity:0}
 #bk,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.glow{position:absolute;width:min(130vw,820px);aspect-ratio:.82;border-radius:46%;background:radial-gradient(closest-side,#fff 0,#fffbe0 18%,#bfe9e2 36%,#8fd6d3 56%,#6fb6dc 74%,#8a5bd666 92%,transparent);filter:blur(22px);opacity:0}
+.glow{position:absolute;width:min(130vw,820px);aspect-ratio:.82;border-radius:46%;background:radial-gradient(closest-side,#fff 0,#fffbe0 18%,#bfe9e2 36%,#8fd6d3 56%,#6fb6dc 74%,#8a5bd666 92%,transparent);opacity:0}
 .stage{position:relative;padding:24px;transform-style:preserve-3d}
 .s1{font:800 clamp(1.8rem,7vw,3.2rem)/1.45 "Shippori Mincho B1",serif;color:#fff;letter-spacing:.04em}
 .s1 .ln{display:block;overflow:hidden;padding:0 .1em}
@@ -55,7 +55,10 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
 .bars::before{top:0}.bars::after{bottom:0}
 .bars{position:absolute;inset:0;pointer-events:none;z-index:3}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.flash{position:absolute;inset:0;background:#fff6e4;opacity:0;pointer-events:none;z-index:4}
+.veil{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 46%,#fffaf0 0,#f8f3f1 70%);opacity:0;pointer-events:none;z-index:5}
+/* リソ印刷風のざらつき(全画面、動かさない) */
+.grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:reduce){.lan-sw{animation:none}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,72px) clamp(28px,5vw,56px)}
@@ -208,7 +211,7 @@ footer img{width:44px;display:block}
  <div class="lit" id="lit"></div>
  <canvas id="bk"></canvas>
  <div class="glow" id="glow"></div>
- <div class="row" id="row"><svg viewBox="0 0 700 150" preserveAspectRatio="xMidYMin meet"><path d="M-20 10Q350 70 720 10" fill="none" stroke="#8a5bd6" stroke-width="2"/><g id="minis"></g></svg></div>
+ <div class="row" id="row"><svg viewBox="0 0 700 150" preserveAspectRatio="xMidYMin meet"><path id="rope" d="M-20 10Q350 70 720 10" pathLength="1" fill="none" stroke="#8a5bd6" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="1"/><g id="minis"></g></svg></div>
  <div class="stage" id="stage"><div class="s1" id="s1"><span class="ln"><span class="k">本丸3</span></span><span class="ln"><span>ご来場いただき</span></span><span class="ln"><span>ありがとう</span></span><span class="ln"><span>ございました！！</span></span></div></div>
  <div class="stage" id="stage2">
   <div class="lan" id="lan"><div class="lan-sw"><div class="lan-in" id="lanin"><span class="str"></span>
@@ -225,7 +228,9 @@ footer img{width:44px;display:block}
  </div>
  <canvas id="fx"></canvas>
  <div class="bars" id="bars"></div>
+ <div class="grain"></div>
  <div class="flash" id="flash"></div>
+ <div class="veil" id="veil"></div>
 </div>
 
 <header class="wrap hero">
@@ -353,7 +358,7 @@ addEventListener("keydown",keys);
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 scrollTo(0,0);
 let fxOn=true;
-const endIntro=()=>{if(!intro.isConnected)return;fxOn=false;intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
+const endIntro=()=>{if(!intro.isConnected)return;fxOn=false;try{localStorage.setItem("h3op","1")}catch(_){}intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
 intro.addEventListener("click",endIntro);
 setTimeout(endIntro,9500); /* 何があっても9.5秒で終わる */
 try{
@@ -362,9 +367,12 @@ const c2=(el=>{el.innerHTML=[..."本丸3"].map(ch=>`<span class="c">${ch}</span>
 const lines=[...document.querySelectorAll(".s1 .ln>span")];
 const N=7;$("minis").innerHTML=[...Array(N)].map((_,i)=>{const x=50+i*100,y=10+60*(1-((x-350)/370)**2);return `<g class="mini" transform="translate(${x-22} ${y})"><line x1="22" y1="-6" x2="22" y2="4" stroke="#8a5bd6" stroke-width="2"/><rect x="10" y="2" width="24" height="7" rx="2" fill="#8a5bd6"/><ellipse cx="22" cy="30" rx="22" ry="24" fill="${["#e2477c","#8fd6d3","#e8df7c","#f39ab8","#6fb6dc","#e2477c","#8fd6d3"][i]}"/><path d="M4 22Q22 26 40 22M2 32Q22 36 42 32M4 42Q22 45 40 42" stroke="#fff" stroke-opacity=".5" fill="none"/><rect x="10" y="52" width="24" height="7" rx="2" fill="#8a5bd6"/></g>`}).join("");
 const minis=[...document.querySelectorAll(".mini")];
-const A=(el,k,o)=>{try{return el.animate(k,{fill:"both",easing:"cubic-bezier(.2,.8,.2,1)",...o})}catch(_){const last=k[k.length-1];for(const p in last)if(p!=="offset")el.style[p]=last[p];return null}};
+/* 2回目以降は短縮版(全体を0.6倍速) */
+let K=1;try{if(localStorage.getItem("h3op"))K=.6}catch(_){}
+/* イージングの統一: 出現=expo-out / マスク / 突き抜け・突っ込み=ease-in */
+const EO="cubic-bezier(.16,1,.3,1)",MK="cubic-bezier(.77,0,.175,1)",EI="cubic-bezier(.55,0,1,.45)";
+const A=(el,k,o)=>{o={fill:"both",easing:EO,...o};if(o.duration)o.duration*=K;if(o.delay)o.delay*=K;try{return el.animate(k,o)}catch(_){const last=k[k.length-1];for(const p in last)if(p!=="offset"&&p!=="easing")el.style[p]=last[p];return null}};
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const buzz=()=>{};
 /* ---- canvas ---- */
 const bk=$("bk"),bx=bk.getContext("2d"),cv=$("fx"),cx=cv.getContext("2d");
 const fit=()=>{const d=Math.min(devicePixelRatio||1,2);for(const [c,x] of [[bk,bx],[cv,cx]]){c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}};fit();addEventListener("resize",fit);
@@ -372,99 +380,109 @@ const W=()=>innerWidth,H=()=>innerHeight;
 /* ボケ(奥ほど小さく遅く、手前ほど大きくぼける) */
 const BC=["255,251,224","226,71,124","143,214,211","138,91,214","232,223,124","243,154,184"];
 const bokeh=[...Array(46)].map(()=>({x:rnd(0,1),y:rnd(0,1),z:rnd(0,1),c:BC[Math.floor(rnd(0,BC.length))],ph:rnd(0,6)}));
-let bokehA=.35,bokehV=0,raysOn=0,godOn=0,god=0,cam=[.5,.45];
+let bokehA=.35,bokehV=0,godOn=0,cam=[.5,.45];
 let speed=0; /* 集中線の強さ(0〜1) */
 const SP=()=>{const w=W(),h=H(),X=w*cam[0],Y=h*cam[1],R=Math.hypot(w,h);bx.save();bx.fillStyle=`rgba(255,255,255,${.85*speed})`;
  for(let i=0;i<110;i++){const a=rnd(0,Math.PI*2),r0=R*rnd(.16,.34),wd=rnd(.003,.012);bx.beginPath();bx.moveTo(X+Math.cos(a)*r0,Y+Math.sin(a)*r0);bx.lineTo(X+Math.cos(a-wd)*R,Y+Math.sin(a-wd)*R);bx.lineTo(X+Math.cos(a+wd)*R,Y+Math.sin(a+wd)*R);bx.fill()}
  bx.restore()};
 const GOD=t=>{const w=W(),h=H(),X=w*.5,Y=h*cam[1],R=Math.hypot(w,h);bx.save();bx.globalCompositeOperation="lighter";
- for(let i=0;i<16;i++){const a=t/2400+i*Math.PI/8,wd=.09+.05*Math.sin(t/500+i);const g=bx.createRadialGradient(X,Y,0,X,Y,R*.8);g.addColorStop(0,`rgba(255,250,225,${.32*godOn})`);g.addColorStop(1,"rgba(255,250,225,0)");bx.fillStyle=g;
+ for(let i=0;i<16;i++){const a=t/2400+i*Math.PI/8,wd=.09+.05*Math.sin(t/500+i);const g=bx.createRadialGradient(X,Y,0,X,Y,R*.8);g.addColorStop(0,`rgba(255,246,224,${.32*godOn})`);g.addColorStop(1,"rgba(255,246,224,0)");bx.fillStyle=g;
   bx.beginPath();bx.moveTo(X,Y);bx.arc(X,Y,R,a-wd,a+wd);bx.fill()}
  bx.restore()};
-/* 手前の粒子 */
+/* 手前のぼけた花びら・ミモザは、事前にぼかした画像(ctx.filterはiPhoneのSafariで効かないため) */
+const soft=rgb=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${rgb},.95)`);g.addColorStop(.4,`rgba(${rgb},.8)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);return c};
+const SPR={"#e2477c":soft("226,71,124"),"#f39ab8":soft("243,154,184"),mimosa:soft("232,223,124")};
+/* 手前の粒子(フレーム数ではなく経過時間で動かす。低電力モードの30fpsでも同じ速さ) */
 let P=[];
-const COL=["#e2477c","#b8283a","#8fd6d3","#6fb6dc","#8a5bd6","#3f9c7c","#e8df7c","#ffffff"];
+const COL=["#e2477c","#f39ab8","#8fd6d3","#6fb6dc","#8a5bd6","#e8df7c","#ffffff"]; /* 朱は判子だけに使う */
 const burst=(x,y,n,kind)=>{for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=kind==="ink"?rnd(4,16):kind==="spark"?rnd(3,10):rnd(5,15);
  P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(kind==="conf"?4:0),g:kind==="conf"?.28:.06,dr:kind==="conf"?.965:.92,r:kind==="ink"?rnd(2,6.5):kind==="spark"?rnd(1.5,3.5):rnd(5,10),rot:rnd(0,6),vr:rnd(-.3,.3),life:kind==="conf"?rnd(80,140):rnd(26,50),t:0,kind,col:kind==="ink"?"#b8283a":kind==="spark"?(i%2?"#fffbe0":"#e8df7c"):COL[i%COL.length]})}};
+/* 判子のあとに残る墨の痕跡と、立ちのぼる火の粉 */
+const marks=(x,y,n)=>{for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=rnd(3,13);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:0,dr:.8,r:rnd(1.5,5),rot:0,vr:0,life:9999,t:0,kind:"ink",keep:1,col:"#b8283a"})}};
+const embers=(x,y,n)=>{for(let i=0;i<n;i++)P.push({x:x+rnd(-70,70),y:y+rnd(-50,50),vx:rnd(-.6,.6),vy:rnd(-2.2,-.6),g:-.008,dr:.99,r:rnd(1.2,2.8),rot:rnd(0,6),vr:0,life:rnd(90,170),t:0,kind:"spark",flick:1,col:i%3?"#ffd9a0":"#fffbe0"})};
 const rain=n=>{for(let i=0;i<n;i++){const z=rnd(0,1);P.push({x:rnd(0,W()),y:rnd(-120,-10),vx:rnd(-1,1),vy:1+z*4,g:.01,dr:.997,r:4+z*z*22,blur:z>.8,rot:rnd(0,6),vr:rnd(-.08,.08),life:rnd(170,260),t:0,kind:Math.random()<.3?"mimosa":"petal",col:Math.random()<.5?"#e2477c":"#f39ab8",sw:rnd(0,6)})}};
-const t0=performance.now();
-const frame=now=>{if(!fxOn)return;const t=now-t0,w=W(),h=H();
+const t0=performance.now();let last=t0,hold=0;
+const frame=now=>{if(!fxOn)return;const dt=Math.min(50,Math.max(0,now-last));last=now;const k=dt/16.667,fz=now<hold,t=now-t0,w=W(),h=H();
  bx.clearRect(0,0,w,h);
- bokehV+=(bokehA-bokehV)*.08;
+ bokehV+=(bokehA-bokehV)*(1-Math.pow(.92,k));
  for(const b of bokeh){const r=6+b.z*b.z*70,px=((b.x+t*.00002*(.3+b.z)+(cam[0]-.5)*b.z*.3)%1+1)%1*w,py=(b.y+Math.sin(t/1800+b.ph)*.01*(1+b.z))*h;
   const g=bx.createRadialGradient(px,py,0,px,py,r);const al=bokehV*(.35+.65*(1-b.z))*(.7+.3*Math.sin(t/700+b.ph));
   g.addColorStop(0,`rgba(${b.c},${al})`);g.addColorStop(.55,`rgba(${b.c},${al*.55})`);g.addColorStop(1,`rgba(${b.c},0)`);bx.fillStyle=g;bx.beginPath();bx.arc(px,py,r,0,7);bx.fill()}
  if(godOn>0)GOD(t);
- if(speed>0){SP();speed=Math.max(0,speed-.045)}
+ if(speed>0){SP();if(!fz)speed=Math.max(0,speed-.045*k)}
  cx.clearRect(0,0,w,h);
- P=P.filter(p=>p.t<p.life&&p.y<h+80);
- for(const p of P){p.t++;p.vx*=p.dr;p.vy=p.vy*p.dr+p.g;p.x+=p.vx+(p.sw!==undefined?Math.sin(p.t/18+p.sw)*.8:0);p.y+=p.vy;p.rot+=p.vr;
-  cx.globalAlpha=Math.min(1,(p.life-p.t)/25)*(p.blur?.55:1);cx.fillStyle=p.col;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
-  if(p.kind==="ink"||p.kind==="spark"){cx.beginPath();cx.arc(0,0,p.r*(p.kind==="ink"?1+p.t/p.life:1),0,7);cx.fill()}
-  else if(p.kind==="petal"){if(p.blur)cx.filter="blur(4px)";cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill();cx.filter="none"}
-  else if(p.kind==="mimosa"){cx.fillStyle="#e8df7c";if(p.blur)cx.filter="blur(3px)";const k=p.r/7;for(let j=0;j<3;j++){cx.beginPath();cx.arc((j*5-5)*k,(j%2)*4*k,3.4*k,0,7);cx.fill()}cx.filter="none"}
+ P=P.filter(p=>p.t<p.life&&p.y<h+80&&p.y>-200);
+ for(const p of P){if(!fz){const d=Math.pow(p.dr,k);p.t+=k;p.vx*=d;p.vy=p.vy*d+p.g*k;p.x+=(p.vx+(p.sw!==undefined?Math.sin(p.t/18+p.sw)*.8:0))*k;p.y+=p.vy*k;p.rot+=p.vr*k}
+  cx.globalAlpha=Math.min(1,(p.life-p.t)/25)*(p.flick?.6+.4*Math.sin(p.t*.5+p.rot):1)*(p.keep?.85:1);cx.fillStyle=p.col;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+  if(p.kind==="ink"||p.kind==="spark"){cx.beginPath();cx.arc(0,0,p.r*(p.kind==="ink"&&!p.keep?1+p.t/p.life:1),0,7);cx.fill()}
+  else if(p.kind==="petal"){if(p.blur)cx.drawImage(SPR[p.col],-p.r*1.5,-p.r,p.r*3,p.r*2);else{cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill()}}
+  else if(p.kind==="mimosa"){const q=p.r/7;if(p.blur){for(let j=0;j<3;j++)cx.drawImage(SPR.mimosa,(j*5-5)*q-6*q,(j%2)*4*q-6*q,12*q,12*q)}else{cx.fillStyle="#e8df7c";for(let j=0;j<3;j++){cx.beginPath();cx.arc((j*5-5)*q,(j%2)*4*q,3.4*q,0,7);cx.fill()}}}
   else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);
   cx.restore()}
  cx.globalAlpha=1;requestAnimationFrame(frame)};
 requestAnimationFrame(frame);
 /* ---- helpers ---- */
-const at=(ms,f)=>setTimeout(()=>{if(intro.isConnected)try{f()}catch(_){}},ms);
-const shake=(el,amp,dur)=>A(el,[...Array(9)].map((_,i)=>{const k=1-i/8;return {transform:i===8?"none":`translate(${rnd(-amp,amp)*k}px,${rnd(-amp,amp)*k}px) rotate(${rnd(-1.2,1.2)*k}deg)`}}),{duration:dur,easing:"linear",fill:"none"});
-const punch=(el,sc)=>A(el,[{scale:"1"},{scale:String(sc)},{scale:"1"}],{duration:260,fill:"none",easing:"cubic-bezier(.2,1.6,.4,1)"});
-const flash=(o,d)=>A($("flash"),[{opacity:o},{opacity:0}],{duration:d,fill:"none"});
+const at=(ms,f)=>setTimeout(()=>{if(intro.isConnected)try{f()}catch(_){}},ms*K);
+/* 揺れ: 回転なし・平行移動だけで減衰 */
+const shake=(el,amp,dur)=>A(el,[...Array(7)].map((_,i)=>{const q=1-i/6;return {transform:i===6?"none":`translate(${rnd(-amp,amp)*q}px,${rnd(-amp,amp)*q}px)`}}),{duration:dur,easing:"linear",fill:"none"});
+const pop=(el,sc,d)=>A(el,[{transform:"none"},{transform:`scale(${sc})`,offset:.3},{transform:"none"}],{duration:d,fill:"none"});
 const rgb=(el,px,d)=>A(el,[{filter:`drop-shadow(${px}px 0 0 #00e5ffcc) drop-shadow(${-px}px 0 0 #ff2a6dcc)`},{filter:"drop-shadow(0 0 0 #00e5ff00) drop-shadow(0 0 0 #ff2a6d00)"}],{duration:d,fill:"none"});
+/* ヒットストップ: 判子の瞬間だけ全部を一瞬止める */
+const hitstop=ms=>{hold=performance.now()+ms*K;let as=[];try{as=intro.getAnimations({subtree:true}).filter(a=>a.playState==="running")}catch(_){}as.forEach(a=>{try{a.pause()}catch(_){}});setTimeout(()=>as.forEach(a=>{try{a.play()}catch(_){}}),ms*K)};
 const cxy=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
 const body=document.querySelector(".lan svg.body");
 const setCam=el=>{const [x,y]=cxy(el);cam=[x/W(),y/H()]};
-if(RM){$("stage").style.display="none";["lan","row"].forEach(id=>$(id).style.opacity=1);$("when").style.clipPath="none";c2.forEach(e=>e.style.opacity=1);body.style.filter="none";minis.forEach(m=>m.classList.add("on"));$("lit").style.opacity=1;$("glow").style.opacity=.9;$("lmark").style.opacity=1;at(3500,endIntro)}
+if(RM){$("stage").style.display="none";["lan","row"].forEach(id=>$(id).style.opacity=1);$("rope").style.strokeDashoffset=0;$("when").style.clipPath="none";c2.forEach(e=>e.style.opacity=1);body.style.filter="none";minis.forEach(m=>m.classList.add("on"));$("lit").style.opacity=1;$("glow").style.opacity=.9;$("lmark").style.opacity=1;at(3500,endIntro)}
 else{
+ /* 構成(約6.5秒): 0〜1.5 文字 → 1.7〜3.05 小提灯が加速しながら連鎖点灯 → 3.05〜3.4 間 → 3.4 大提灯点灯(光の山) → 3.8〜4.4 本丸3 → 4.6 判子(力の山) → 4.8〜5.8 静止して見せる → 5.8〜6.5 光のディゾルブでサイトへ */
  /* 0: 暗闇に黒帯、ボケがゆっくり浮かぶ */
  A($("bars"),[{opacity:0},{opacity:1}],{duration:500});
- A($("stage"),[{transform:"translateZ(-200px)"},{transform:"translateZ(0)"}],{duration:1900,easing:"cubic-bezier(.2,.7,.3,1)"});
- /* 1: 文字が下からマスクで現れる */
- lines.forEach((l,i)=>A(l,[{transform:"translateY(110%)"},{transform:"none"}],{duration:620,delay:200+i*190,easing:"cubic-bezier(.2,.9,.2,1)"}));
- const t1=200+lines.length*190+450;
- at(t1,()=>{speed=1;flash(.35,180);punch($("stage"),1.08);rgb($("s1"),6,420);shake($("stage"),12,380);const [x,y]=cxy($("s1"));burst(x,y+40,60,"conf");bokehA=.6;buzz(30)});
- /* 2: カメラを突き抜けて抜ける */
- at(t1+520,()=>{A($("stage"),[{transform:"none",opacity:1,filter:"blur(0)"},{transform:"translateZ(700px)",opacity:0,filter:"blur(10px)"}],{duration:420,easing:"cubic-bezier(.6,0,.9,.4)"});bokehA=.3});
- /* 3: 暗い提灯が紐ごと降りてくる */
- const t2=t1+760;
- at(t2,()=>{$("lan").style.transformOrigin="50% -40vh";A($("lan"),[{opacity:1,transform:"translateY(-110vh) rotate(0)"},{opacity:1,transform:"translateY(4%) rotate(9deg)",offset:.45},{opacity:1,transform:"translateY(-2%) rotate(-7deg)",offset:.65},{opacity:1,transform:"translateY(0) rotate(4deg)",offset:.82},{opacity:1,transform:"none"}],{duration:1000,easing:"ease-out"});
-  A($("row"),[{opacity:0,transform:"translateY(-100%)"},{opacity:1,transform:"none"}],{duration:700,delay:150,easing:"cubic-bezier(.2,1.3,.4,1)"})});
- /* 4: 瞬いて点灯 → 世界がピンクに染まる */
- const t3=t2+950;
- at(t3,()=>{A(body,[{filter:"saturate(.25) brightness(.32)"},{filter:"saturate(1.2) brightness(1.2)",offset:.15},{filter:"saturate(.3) brightness(.35)",offset:.3},{filter:"saturate(1.3) brightness(1.3)",offset:.5},{filter:"saturate(.4) brightness(.5)",offset:.68},{filter:"none"}],{duration:440,easing:"steps(1,end)"})});
- at(t3+440,()=>{setCam($("lanin"));speed=1;godOn=1;bokehA=1;buzz([40,30,60]);
-  A($("lit"),[{opacity:0},{opacity:1}],{duration:500,easing:"ease-out"});
-  A($("glow"),[{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(1.4)",offset:.4},{opacity:.95,transform:"scale(1)"}],{duration:720,easing:"ease-out"});
-  flash(1,360);shake($("stage2"),24,520);punch($("stage2"),1.1);
-  const [x,y]=cxy($("lanin"));burst(x,y,70,"spark");burst(x,y,120,"conf");
-  A(body,[{filter:"brightness(1) drop-shadow(0 0 0 #fffbe0)"},{filter:"brightness(1.12) drop-shadow(0 0 30px #fffbe0)"}],{duration:900,iterations:4,direction:"alternate",fill:"none",delay:250})});
- at(t3+700,()=>{speed=.6});
- /* 5: 提灯に本・丸・3 */
- const t4=t3+760;
- c2.forEach((c,i)=>{const d=t4+i*170;
-  A(c,[{opacity:0,transform:"scale(3) rotate(-12deg)"},{opacity:1,transform:"scale(.88)",offset:.7},{opacity:1,transform:"none"}],{duration:250,delay:d,easing:"cubic-bezier(.7,0,.9,.5)"});
-  at(d+190,()=>{shake($("stage2"),i===2?16:7,240);rgb(c,i===2?7:4,300);if(i===2){speed=.8;flash(.45,180);punch($("stage2"),1.06);const [x,y]=cxy(c);burst(x,y,90,"conf");buzz(25)}})});
- /* 6: 判子ドン */
- const t5=t4+3*170+180;
- A($("lmark"),[{opacity:0,transform:"scale(4.5) rotate(-30deg)"},{opacity:1,transform:"scale(.85) rotate(6deg)",offset:.75},{opacity:1,transform:"rotate(8deg)"}],{duration:290,delay:t5,easing:"cubic-bezier(.7,0,.9,.5)"});
- at(t5+220,()=>{shake($("stage2"),14,300);speed=.5;const [x,y]=cxy($("lmark"));burst(x,y,40,"ink");buzz(20)});
- /* 7: 日時、提灯の列が灯る、花びら(手前の大きいものはぼけて速い) */
- const t6=t5+360;
- A($("when"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:420,delay:t6,easing:"cubic-bezier(.6,0,.2,1)"});
- minis.forEach((m,i)=>at(t6+60+i*85,()=>{m.classList.add("on");const r=m.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14,"spark")}));
- at(t6+100,()=>rain(50));
- at(t6+700,()=>rain(25));
- /* 8: 提灯がカメラに突っ込み、光に包まれる */
- const t7=t6+1350;
- at(t7,()=>{speed=1;A($("lan"),[{transform:"none",filter:"blur(0)"},{transform:"scale(8)",filter:"blur(6px)"}],{duration:620,easing:"cubic-bezier(.6,0,.9,.4)"});
-  A($("when"),[{opacity:1},{opacity:0}],{duration:200});A($("row"),[{opacity:1},{opacity:0,transform:"translateY(-60%) scale(1.3)"}],{duration:400});
-  A($("glow"),[{transform:"scale(1)"},{transform:"scale(4)"}],{duration:620,easing:"cubic-bezier(.6,0,.9,.4)"});
-  A($("bars"),[{opacity:1},{opacity:0}],{duration:450,easing:"ease-in"});
-  A($("flash"),[{opacity:0},{opacity:1}],{duration:480,delay:140,easing:"ease-in"})});
- at(t7+640,()=>{godOn=0;const a=A(intro,[{opacity:1},{opacity:0}],{duration:420});if(a)a.onfinish=endIntro;else endIntro()});
- at(t7+1300,endIntro);
+ A($("stage"),[{transform:"translateZ(-160px)"},{transform:"none"}],{duration:1500});
+ /* 1: 文字が下からマスクで現れる。着地は軽く(山にしない) */
+ lines.forEach((l,i)=>A(l,[{transform:"translateY(110%)"},{transform:"none"}],{duration:600,delay:150+i*170,easing:MK}));
+ at(1250,()=>{speed=.45;pop($("s1"),1.04,260);const [x,y]=cxy($("s1"));burst(x,y+40,36,"conf");bokehA=.5});
+ /* 2: カメラを突き抜けて抜ける(ease-in) */
+ at(1500,()=>{A($("stage"),[{transform:"none",opacity:1},{transform:"translateZ(600px)",opacity:0}],{duration:320,easing:EI});bokehA=.3});
+ /* 3: 暗い提灯が紐ごと降り、上端を支点に減衰する振り子で揺れて止まる */
+ at(1700,()=>{$("lan").style.transformOrigin="50% -40vh";
+  A($("lan"),[{opacity:1,transform:"translateY(-110vh)",easing:"cubic-bezier(.3,0,.25,1)"},{opacity:1,transform:"rotate(7deg)",offset:.32,easing:"ease-in-out"},{opacity:1,transform:"rotate(-4.4deg)",offset:.48,easing:"ease-in-out"},{opacity:1,transform:"rotate(2.6deg)",offset:.63,easing:"ease-in-out"},{opacity:1,transform:"rotate(-1.4deg)",offset:.77,easing:"ease-in-out"},{opacity:1,transform:"rotate(.6deg)",offset:.89,easing:"ease-in-out"},{opacity:1,transform:"none"}],{duration:1300,easing:"linear"});
+  A($("row"),[{opacity:0,transform:"translateY(-100%)"},{opacity:1,transform:"none"}],{duration:500})});
+ /* 4: 小提灯の列を一筆書きで連鎖点灯。間隔を詰めて溜める(320→250→…→125ms) */
+ A($("rope"),[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1250,delay:1850,easing:"cubic-bezier(.5,0,.75,0)"});
+ [0,320,570,770,935,1075,1200].forEach((d,i)=>at(1850+d,()=>{minis[i].classList.add("on");const r=minis[i].getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8+i*2,"spark");bokehA=.3+i*.04}));
+ /* 5: 間。ボケを落として静かにする */
+ at(3050,()=>{bokehA=.12});
+ at(3250,()=>A(body,[{filter:"saturate(.25) brightness(.32)"},{filter:"saturate(1.2) brightness(1.2)",offset:.3},{filter:"saturate(.3) brightness(.35)",offset:.6},{filter:"saturate(.25) brightness(.32)"}],{duration:150,easing:"steps(1,end)",fill:"none"}));
+ /* 6: 光の山。大提灯が点灯して世界がピンクに染まる。揺れなし、暖かい白の閃光は全体でこの1回だけ */
+ at(3400,()=>{setCam($("lanin"));godOn=1;bokehA=1;speed=.6;
+  A(body,[{filter:"saturate(1.5) brightness(1.6)"},{filter:"none"}],{duration:800,easing:"ease-out"});
+  A($("lit"),[{opacity:0},{opacity:1}],{duration:600,easing:"ease-out"});
+  A($("glow"),[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1.25)",offset:.45},{opacity:.95,transform:"none"}],{duration:900});
+  A($("flash"),[{opacity:.85},{opacity:0}],{duration:460,easing:"ease-out",fill:"none"});
+  pop($("lanin"),1.05,500);
+  const [x,y]=cxy($("lanin"));burst(x,y,70,"spark")});
+ /* 7: 提灯に本・丸・3。強さは小・小・中 */
+ c2.forEach((c,i)=>{const d=3800+i*200,big=i===2;
+  A(c,[{opacity:0,transform:`scale(${big?3:2})`},{opacity:1,transform:"scale(.92)",offset:.8},{opacity:1,transform:"none"}],{duration:big?240:200,delay:d,easing:EI});
+  at(d+(big?190:160),()=>{const [x,y]=cxy(c);if(big){shake($("stage2"),4,200);speed=.5;burst(x,y,50,"conf")}else burst(x,y,8,"spark")})});
+ /* 8: 力の山。判子が突っ込む → ヒットストップ → 唯一の大きな揺れ、色ずれ1〜2px、墨の痕跡と火の粉 */
+ A($("lmark"),[{opacity:0,transform:"scale(4.5) rotate(-24deg)"},{opacity:1,transform:"scale(.9) rotate(8deg)"}],{duration:220,delay:4380,easing:EI});
+ at(4600,()=>{hitstop(80);const [x,y]=cxy($("lmark"));marks(x,y,26);burst(x,y,24,"ink");speed=1;
+  setTimeout(()=>{if(!intro.isConnected)return;shake($("stage2"),8,300);rgb($("lmark"),2,220);rgb($("ltxt"),1.5,220);
+   A($("lmark"),[{transform:"scale(.9) rotate(8deg)"},{transform:"rotate(8deg)"}],{duration:160});embers(x,y,28)},80*K)});
+ /* 9: 静止して見せる。日時の判子、花びらとミモザ(手前の大きいものはぼけて速い) */
+ A($("when"),[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:420,delay:4800,easing:MK});
+ at(4850,()=>rain(45));
+ at(5350,()=>rain(20));
+ /* 10: 光のディゾルブ。最後は紙の色になり、そのままサイトの最初の画面につながる */
+ at(5800,()=>{speed=.35;
+  A($("glow"),[{transform:"none",opacity:.95},{transform:"scale(5)",opacity:1}],{duration:700,easing:EI});
+  A($("lan"),[{transform:"none",opacity:1},{transform:"scale(2.2)",opacity:0}],{duration:600,easing:EI});
+  A($("when"),[{opacity:1},{opacity:0}],{duration:250});A($("row"),[{opacity:1},{opacity:0}],{duration:350});
+  A($("bars"),[{opacity:1},{opacity:0}],{duration:500,easing:EI});
+  A($("veil"),[{opacity:0},{opacity:1}],{duration:600,delay:100,easing:"ease-in"})});
+ at(6500,()=>{godOn=0;const a=A(intro,[{opacity:1},{opacity:0}],{duration:200});if(a)a.onfinish=endIntro;else endIntro()});
+ at(7200,endIntro);
 }
 }catch(_){endIntro()}
 
