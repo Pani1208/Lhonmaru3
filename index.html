@@ -28,7 +28,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 /* intro */
 html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
-.intro{position:fixed;inset:0;z-index:20;background:var(--paper);display:grid;place-items:center;text-align:center;padding:24px;animation:iout .7s ease 5.6s forwards;cursor:pointer;touch-action:none;overscroll-behavior:contain;overflow:hidden}
+.intro{position:fixed;inset:0;z-index:20;background:var(--paper);display:grid;place-items:center;text-align:center;padding:24px;animation:iout 1.8s ease 7.8s forwards;cursor:pointer;touch-action:none;overscroll-behavior:contain;overflow:hidden}
 .intro::before{content:"";position:absolute;width:min(110vw,720px);aspect-ratio:.8;border-radius:46%;background:radial-gradient(closest-side,#fff8 0,#bfe9e2 30%,#8fd6d3 52%,#6fb6dc 72%,#8a5bd655 92%,transparent);filter:blur(18px);opacity:0;animation:glow 1.6s ease 2.2s forwards}
 .intro>div{grid-area:1/1;position:relative}
 .i1{font:800 clamp(1.4rem,5vw,2.4rem)/1.7 "Shippori Mincho B1",serif;color:var(--ink);opacity:0;animation:fin .7s ease .2s forwards,fout .5s ease 1.9s forwards}
@@ -37,7 +37,6 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .i2 img{display:block;width:min(46vw,220px);margin:0 auto 10px;opacity:0;transform:scale(1.5) rotate(-8deg);animation:stamp .45s cubic-bezier(.3,1.4,.5,1) 2.5s forwards}
 .i2 h2{font:800 clamp(4.6rem,22vw,9rem)/1 "Shippori Mincho B1",serif;color:var(--pink);margin:0;letter-spacing:.06em;opacity:0;transform:translateY(16px);animation:hin .9s cubic-bezier(.2,.7,.2,1) 3.1s forwards}
 .i2 p{font:700 clamp(1rem,4vw,1.3rem)/1.6 "Shippori Mincho B1",serif;color:var(--red);margin:8px 0 0;opacity:0;animation:fin .6s ease 3.6s forwards}
-.skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));min-height:44px;padding:0 16px;background:none;border:1.5px solid var(--hair);color:var(--sub);font:700 .9rem system-ui,sans-serif;cursor:pointer}
 @keyframes fin{to{opacity:1}}@keyframes fout{to{opacity:0}}
 @keyframes hin{to{opacity:1;transform:none}}
 @keyframes stamp{to{opacity:1;transform:none}}
@@ -194,7 +193,6 @@ footer img{width:44px;display:block}
 <div class="intro" id="intro" aria-hidden="true">
  <div class="i1"><span>本丸3</span><br>ご来場いただき<br>ありがとうございました！！</div>
  <div class="i2"><img src="mark.png" alt="" width="400" height="400"><h2>本丸3</h2><p>2027.1.14 早稲田クローバースタジオ</p></div>
- <button class="skip" type="button" tabindex="-1">スキップ</button>
 </div>
 
 <header class="wrap hero">
@@ -324,7 +322,7 @@ scrollTo(0,0);
 const endIntro=()=>{if(!intro.isConnected)return;intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
 intro.addEventListener("animationend",e=>{if(e.target===intro)endIntro()});
 intro.addEventListener("click",endIntro);
-setTimeout(endIntro,6600);
+setTimeout(endIntro,9900);
 
 /* index */
 $("idx").innerHTML=up.length?up.map(r=>`<li${r.featured?' class="hl"':""}><a href="#${esc(r.id)}"><span class="d">${r.m}/${r.d}<small>(${r.wd})</small></span><span class="t">${esc(r.full)}<small>${esc(r.venue)}</small></span><span class="c">${until(r.diff).replace(/日$/,"")}${r.diff>1?"日後":""}</span></a></li>`).join(""):`<li class="empty">掲載中の公演は準備中です</li>`;
