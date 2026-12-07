@@ -58,7 +58,7 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .seam{position:absolute;left:50%;top:max(3.4vh,22px);bottom:max(3.4vh,22px);width:2px;margin-left:-1px;z-index:7;background:linear-gradient(#fff6dc00,#fff6dc 18%,#fff6dc 82%,#fff6dc00);box-shadow:0 0 14px 4px #ffe6aa99,0 0 40px 10px #ffd9a044;opacity:0;pointer-events:none}
 .i-main{position:relative;display:grid;justify-items:center;gap:22px}
 /* 本丸3はフライヤーの文字をそのまま切り抜いた画像(本・丸・ろ の3枚を縦に重ねる) */
-.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(50vw,280px)}
+.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(50vw,280px,calc((100svh - 200px)/2.6))}
 .i-title img.ch{display:block;height:auto}
 .i-mark,.i-ink{position:absolute;right:-16%;top:-3%;width:clamp(54px,14vw,88px)}
 .i-mark{opacity:0;transform:rotate(-8deg)}
@@ -220,7 +220,7 @@ footer img{width:44px;display:block}
  <div class="fr" id="fr"></div>
  <div class="i-thx" id="ithx"><p><span class="s">本丸3</span>に</p><p>ご来場いただき</p><p>ありがとうございました</p></div>
  <div class="i-main" id="imain">
-  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.png" alt="" width="332" height="259" style="width:97.1%"><img class="ch" src="h3_2.png" alt="" width="342" height="248" style="width:100.0%"><img class="ch" src="h3_3.png" alt="" width="230" height="310" style="width:67.3%"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
+  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.png" alt="" width="548" height="454" style="width:100%"><img class="ch" src="h3_2.png" alt="" width="538" height="443" style="width:98.2%"><img class="ch" src="h3_3.png" alt="" width="283" height="508" style="width:51.6%"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
   <p class="i-when" id="iwhen">2027.1.14<br>早稲田クローバースタジオ</p>
  </div>
 </div>
