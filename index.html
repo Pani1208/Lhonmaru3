@@ -329,7 +329,7 @@ scrollTo(0,0);
 let fxOn=true;
 const endIntro=()=>{if(!intro.isConnected)return;fxOn=false;try{localStorage.setItem("h3op","1")}catch(_){}intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
 intro.addEventListener("click",endIntro);
-setTimeout(endIntro,10000); /* 何があっても10秒で終わる */
+setTimeout(endIntro,11500); /* 何があっても11.5秒で終わる */
 try{
 /* 2回目以降は短縮版(全体を0.6倍の時間で) */
 let K=1;try{if(localStorage.getItem("h3op"))K=.6}catch(_){}
@@ -367,28 +367,28 @@ const frame=now=>{if(!fxOn)return;const k=Math.min(50,Math.max(0,now-last))/16.6
   cx.restore()}
  cx.globalAlpha=1;requestAnimationFrame(frame)};
 requestAnimationFrame(frame);
-/* ---- 流れ(約7秒) ---- */
+/* ---- 流れ(約9秒)。間を長めに取る ---- */
 /* 0.4〜2.2秒: 縦書きの言葉が、右の行から1字ずつ墨がにじむように現れる */
-thx.forEach((c,i)=>A(c,[{opacity:0,transform:"translateY(-.3em)",textShadow:"0 0 .45em rgba(59,37,48,.55)"},{opacity:1,transform:"none",textShadow:"0 0 0 rgba(59,37,48,0)"}],{duration:1000,delay:400+i*62}));
-for(let i=0;i<14;i++)at(200+i*430,()=>add("mote"));
+let dl=500;thx.forEach((c,i)=>{A(c,[{opacity:0,filter:"blur(5px)",transform:"translateY(-.2em)",textShadow:"0 0 .5em rgba(59,37,48,.5)"},{opacity:.6,filter:"blur(1.5px)",offset:.4},{opacity:1,filter:"blur(0)",transform:"none",textShadow:"0 0 0 rgba(59,37,48,0)"}],{duration:1300,delay:dl,easing:SN});dl+=rnd(48,82)+(c.textContent==="に"||c.textContent==="き"?220:0)});
+for(let i=0;i<12;i++)at(300+i*650,()=>add("mote"));
 /* 3.0秒: 間。言葉が静かに薄れて消える */
-A($("ithx"),[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-10px)"}],{duration:900,delay:3000,easing:SN});
+A($("ithx"),[{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(4px)"}],{duration:1000,delay:3300,easing:SN,fill:"forwards"});
 /* 3.5秒: 提灯の灯りがふわりと点る */
-A($("ilight"),[{opacity:0,transform:"scale(.82)"},{opacity:1,transform:"none"}],{duration:1800,delay:3500,easing:SN});
+A($("ilight"),[{opacity:0,transform:"scale(.82)"},{opacity:1,transform:"none"}],{duration:2000,delay:4700,easing:SN});
 /* 4.0秒〜: 本・丸・3 を筆の運びで上から書く。書いている間もゆっくり寄っていく */
-ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)"},{opacity:1,clipPath:"inset(0 0 0 0)"}],{duration:720,delay:4000+i*320,easing:MK}));
-A($("imain"),[{transform:"scale(.97)"},{transform:"scale(1.02)"}],{duration:3400,delay:3800,easing:"linear"});
-[["petal",4100],["leaf",4400],["mimosa",4700],["petal",5000],["petal",5400],["leaf",5700],["mimosa",6000]].forEach(([k,d])=>at(d,()=>add(k)));
+ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)",filter:"blur(3px)"},{opacity:1,clipPath:"inset(0 0 0 0)",filter:"blur(0)"}],{duration:800,delay:5200+i*360,easing:MK}));
+A($("imain"),[{transform:"scale(.97)"},{transform:"scale(1.02)"}],{duration:3400,delay:5000,easing:"linear"});
+[["mimosa",5300],["petal",5800],["mimosa",6300],["petal",6800]].forEach(([k,d])=>at(d,()=>add(k)));
 /* 5.1秒: 判子を静かに押す。墨が紙に少しにじむ */
-A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:480,delay:5100});
-A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",offset:.25},{opacity:0,transform:"scale(1.7)"}],{duration:1100,delay:5250,easing:SN});
+A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:520,delay:6400});
+A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",offset:.25},{opacity:0,transform:"scale(1.7)"}],{duration:1300,delay:6550,easing:SN});
 /* 5.5秒: 日時 */
-A($("iwhen"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:900,delay:5500});
+A($("iwhen"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:900,delay:6800});
 /* 6.6秒: 紙の色のまま、サイトへ溶ける */
-A($("imain"),[{opacity:1},{opacity:0}],{duration:800,delay:6500,easing:SN});
-A($("ilight"),[{opacity:1},{opacity:0}],{duration:900,delay:6500,easing:SN});
-at(7300,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
-at(8400,endIntro);
+A($("imain"),[{opacity:1},{opacity:0}],{duration:900,delay:7900,easing:SN,fill:"forwards"});
+A($("ilight"),[{opacity:1},{opacity:0}],{duration:1000,delay:7900,easing:SN,fill:"forwards"});
+at(8800,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
+at(9800,endIntro);
 }catch(_){endIntro()}
 
 /* index */
