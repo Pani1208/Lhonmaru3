@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#e2477c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=block&text=%E6%9C%AC%E4%B8%B83%E3%81%AB%E3%81%94%E6%9D%A5%E5%A0%B4%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=block&text=%E6%9C%AC%E4%B8%B83%E3%81%AB%E3%81%94%E6%9D%A5%E5%A0%B4%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F">
 <style>
 /* VOICE: 本丸3のフライヤー。ざらついたピンクの縁、ぼんやり光る提灯、朱のはんこ
    IDEA: 夜店の提灯。ページの縁はフライヤーと同じピンクのにじみ、情報は朱の判子枠に入れる
@@ -35,7 +35,7 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .i-light{position:absolute;left:calc(50% - min(59vw,380px));top:calc(50% - min(69.4vw,447px));width:min(118vw,760px);height:min(138.8vw,894px);opacity:0}
 .i-light>i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#fffef4 0,#e8f7f0 20%,#b2e2dd 40%,#86c3e1 60%,#8a5bd62e 84%,#8a5bd600);animation:breathe 4.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.045);opacity:1}}
-.i-thx{position:relative;writing-mode:vertical-rl;font:400 clamp(1.5rem,6.4vw,2.6rem)/1.9 "Yuji Syuku","Shippori Mincho B1","Hiragino Mincho ProN",serif;color:var(--ink);letter-spacing:.2em}
+.i-thx{position:relative;writing-mode:vertical-rl;font:400 clamp(1.7rem,7.2vw,2.8rem)/1.85 "Yuji Boku","Shippori Mincho B1","Hiragino Mincho ProN",serif;color:var(--ink);letter-spacing:.2em}
 .i-thx p{margin:0 0 0 .35em}
 .i-thx .s{color:var(--pink)}
 .i-thx .ch{display:inline-block;opacity:0}
@@ -58,8 +58,8 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .seam{position:absolute;left:50%;top:max(3.4vh,22px);bottom:max(3.4vh,22px);width:2px;margin-left:-1px;z-index:7;background:linear-gradient(#fff6dc00,#fff6dc 18%,#fff6dc 82%,#fff6dc00);box-shadow:0 0 14px 4px #ffe6aa99,0 0 40px 10px #ffd9a044;opacity:0;pointer-events:none}
 .i-main{position:relative;display:grid;justify-items:center;gap:22px}
 /* 本丸3はフライヤーの文字をそのまま切り抜いた画像(本・丸・ろ の3枚を縦に重ねる) */
-.i-title{position:relative;display:flex;flex-direction:column;width:min(54vw,300px)}
-.i-title img.ch{display:block;width:100%;height:auto}
+.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(50vw,280px)}
+.i-title img.ch{display:block;height:auto}
 .i-mark,.i-ink{position:absolute;right:-16%;top:-3%;width:clamp(54px,14vw,88px)}
 .i-mark{opacity:0;transform:rotate(-8deg)}
 .i-ink{aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#b8283a40,#b8283a00);opacity:0}
@@ -220,7 +220,7 @@ footer img{width:44px;display:block}
  <div class="fr" id="fr"></div>
  <div class="i-thx" id="ithx"><p><span class="s">本丸3</span>に</p><p>ご来場いただき</p><p>ありがとうございました</p></div>
  <div class="i-main" id="imain">
-  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.png" alt="" width="379" height="259"><img class="ch" src="h3_2.png" alt="" width="379" height="248"><img class="ch" src="h3_3.png" alt="" width="379" height="310"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
+  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.png" alt="" width="332" height="259" style="width:97.1%"><img class="ch" src="h3_2.png" alt="" width="342" height="248" style="width:100.0%"><img class="ch" src="h3_3.png" alt="" width="230" height="310" style="width:67.3%"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
   <p class="i-when" id="iwhen">2027.1.14<br>早稲田クローバースタジオ</p>
  </div>
 </div>
@@ -352,7 +352,7 @@ scrollTo(0,0);
 let fxOn=true;
 const endIntro=()=>{if(!intro.isConnected)return;fxOn=false;try{localStorage.setItem("h3op","1")}catch(_){}intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
 intro.addEventListener("click",endIntro);
-setTimeout(endIntro,13500); /* 何があっても13.5秒で終わる */
+setTimeout(endIntro,15500); /* 何があっても15.5秒で終わる */
 try{
 /* 2回目以降は短縮版(全体を0.6倍の時間で) */
 let K=1;try{if(localStorage.getItem("h3op"))K=.6}catch(_){}
@@ -390,7 +390,7 @@ const frame=now=>{if(!fxOn)return;const k=Math.min(50,Math.max(0,now-last))/16.6
   cx.restore()}
  cx.globalAlpha=1;requestAnimationFrame(frame)};
 requestAnimationFrame(frame);
-/* ---- 流れ(約11秒)。襖が開いて招き入れ、閉じて間を置き、もう一度開くと灯りの中に本丸3 ---- */
+/* ---- 流れ(約13秒)。襖が開いて招き入れ、閉じて間を置き、もう一度開くと灯りの中に本丸3 ---- */
 const FU="cubic-bezier(.65,0,.35,1)"; /* 襖がすべるような、ゆっくり出てゆっくり止まる動き */
 const sheens=[...document.querySelectorAll(".fu .sheen")];
 const door=(open,delay,dur)=>{const Lo={transform:"translateX(-101%)"},Ro={transform:"translateX(101%)"},N={transform:"none"};
@@ -404,28 +404,28 @@ const door=(open,delay,dur)=>{const Lo={transform:"translateX(-101%)"},Ro={trans
 /* 0.2〜1.5秒: 襖が開く */
 door(true,700,1400);
 /* 0.9〜2.8秒: 縦書きの言葉が、右の行から1字ずつ墨がにじむように現れる */
-let dl=1500;thx.forEach((c,i)=>{A(c,[{opacity:0,filter:"blur(5px)",transform:"translateY(-.2em)",textShadow:"0 0 .5em rgba(59,37,48,.5)"},{opacity:.6,filter:"blur(1.5px)",offset:.4},{opacity:1,filter:"blur(0)",transform:"none",textShadow:"0 0 0 rgba(59,37,48,0)"}],{duration:1300,delay:dl,easing:SN});dl+=rnd(45,75)+(c.textContent==="に"||c.textContent==="き"?200:0)});
-for(let i=0;i<12;i++)at(1100+i*700,()=>add("mote"));
+let dl=1500;thx.forEach((c,i)=>{A(c,[{opacity:0,filter:"blur(2px)",transform:"translateY(-.12em)"},{opacity:1,filter:"blur(0)",transform:"none"}],{duration:650,delay:dl,easing:EO});dl+=rnd(95,120)+(c.textContent==="に"||c.textContent==="き"?260:0)});
+for(let i=0;i<16;i++)at(1100+i*700,()=>add("mote"));
 /* 3.4秒: 言葉が霞んで消え、襖が静かに閉じる(間) */
-A($("ithx"),[{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(4px)"}],{duration:900,delay:4000,easing:SN,fill:"forwards"});
-door(false,4500,1100);
+A($("ithx"),[{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(4px)"}],{duration:900,delay:5900,easing:SN,fill:"forwards"});
+door(false,6400,1100);
 /* 閉じている間に、奥で提灯の灯りを点しておく */
-A($("ilight"),[{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"none"}],{duration:900,delay:5600,easing:SN});
+A($("ilight"),[{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"none"}],{duration:900,delay:7500,easing:SN});
 /* 5.3〜6.6秒: もう一度開くと、灯りの中で 本・丸・3 が筆の運びで上から書かれていく */
-door(true,6100,1400);
-ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)",filter:"blur(3px)"},{opacity:1,clipPath:"inset(0 0 0 0)",filter:"blur(0)"}],{duration:i===2?1000:800,delay:6700+i*380,easing:MK}));
-A($("imain"),[{transform:"scale(.97)"},{transform:"scale(1.02)"}],{duration:3600,delay:6100,easing:"linear"});
-[["mimosa",6800],["petal",7300],["mimosa",7800],["petal",8300]].forEach(([k,d])=>at(d,()=>add(k)));
+door(true,8000,1400);
+ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)",filter:"blur(3px)"},{opacity:1,clipPath:"inset(0 0 0 0)",filter:"blur(0)"}],{duration:i===2?1000:800,delay:8600+i*380,easing:MK}));
+A($("imain"),[{transform:"scale(.97)"},{transform:"scale(1.02)"}],{duration:3600,delay:8000,easing:"linear"});
+[["mimosa",8700],["petal",9200],["mimosa",9700],["petal",10200]].forEach(([k,d])=>at(d,()=>add(k)));
 /* 7.4秒: 判子を静かに押す。墨が紙に少しにじむ */
-A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:520,delay:8300});
-A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",offset:.25},{opacity:0,transform:"scale(1.7)"}],{duration:1300,delay:8450,easing:SN});
+A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:520,delay:10200});
+A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",offset:.25},{opacity:0,transform:"scale(1.7)"}],{duration:1300,delay:10350,easing:SN});
 /* 7.8秒: 日時 */
-A($("iwhen"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:900,delay:8700});
+A($("iwhen"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:900,delay:10600});
 /* 8.9秒: 紙の色のまま、サイトへ溶ける */
-A($("imain"),[{opacity:1},{opacity:0}],{duration:900,delay:9800,easing:SN,fill:"forwards"});
-A($("ilight"),[{opacity:1},{opacity:0}],{duration:1000,delay:9800,easing:SN,fill:"forwards"});
-at(10700,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
-at(11700,endIntro);
+A($("imain"),[{opacity:1},{opacity:0}],{duration:900,delay:11700,easing:SN,fill:"forwards"});
+A($("ilight"),[{opacity:1},{opacity:0}],{duration:1000,delay:11700,easing:SN,fill:"forwards"});
+at(12600,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
+at(13600,endIntro);
 }catch(_){endIntro()}
 
 /* index */
