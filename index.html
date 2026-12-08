@@ -2,7 +2,7 @@
 <html lang="ja" class="lock">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>本丸3 ご来場ありがとうございました</title>
 <meta name="theme-color" content="#e2477c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,8 @@
 :root{color-scheme:light;--paper:#f8f3f1;--card:#fffdfc;--ink:#3b2530;--sub:#7a6470;--pink:#e2477c;--pink2:#c9306a;--red:#b8283a;--aqua:#8fd6d3;--blue:#6fb6dc;--purple:#8a5bd6;--green:#3f9c7c;--yellow:#e8df7c;--hair:#b8283a33}
 *{box-sizing:border-box;min-width:0}
 img{height:auto}
-html{overflow-x:clip;scroll-padding-top:16px;background:var(--paper)}
+/* ピンチやダブルタップで拡大・縮小させない(縦横のスクロールだけ許す) */
+html{touch-action:pan-x pan-y;overflow-x:clip;scroll-padding-top:16px;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 /* フライヤーと同じ、ざらついたピンクの縁 */
 /* 縁は固定(fixed)ではなく貼り付き(sticky)にする。iPhoneのSafariは固定した飾りを時計やアドレスバーの裏まで伸ばさないが、流れる中身は裏まで描くため */
@@ -354,6 +355,8 @@ if(F){feat.innerHTML=`<div class="wrap f-in">
  $("bar").innerHTML=`<a href="#featured"><img src="t_${esc(F.flyer)}" alt="" loading="lazy"><span class="bt"><b>次回の本丸 ― ${esc(F.full)}</b><span>${F.m}/${F.d}(${F.wd}) ${esc(F.venue)}</span></span><span class="bc">${F.diff<=1?until(F.diff):`あと<span>${F.diff}</span>日`}${F.ticket?"<br>TIGETで予約":""}</span></a>`;
 }else{feat.remove();$("bar").remove()}
 
+/* iPhoneのSafariは user-scalable=no を無視するので、ピンチの操作そのものを止める */
+for(const ev of ["gesturestart","gesturechange","gestureend"])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 /* intro */
 const intro=$("intro");
 const stop=e=>e.preventDefault();
