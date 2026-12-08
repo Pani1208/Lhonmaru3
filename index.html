@@ -68,7 +68,8 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .seam{position:absolute;left:50%;top:max(3.4vh,22px);bottom:max(3.4vh,22px);width:2px;margin-left:-1px;z-index:7;background:linear-gradient(#fff6dc00,#fff6dc 18%,#fff6dc 82%,#fff6dc00);box-shadow:0 0 14px 4px #ffe6aa99,0 0 40px 10px #ffd9a044;opacity:0;pointer-events:none}
 .i-main{position:relative;display:grid;justify-items:center;gap:22px}
 /* 本丸3はフライヤーの文字をそのまま切り抜いた画像(本・丸・ろ の3枚を縦に重ねる) */
-.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(50vw,280px,calc((100svh - 200px)/2.6))}
+/* 堂々と: 大きく、紙色の後光と少しの影で、まわりの草花や灯りから浮かせる */
+.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(64vw,340px,calc((100svh - 190px)/2.45));filter:drop-shadow(0 0 14px #fffaf4e6) drop-shadow(0 0 4px #fffaf4) drop-shadow(0 3px 6px #6b1a3a40)}
 .i-title img.ch{display:block;height:auto}
 .i-mark,.i-ink{position:absolute;right:-16%;top:-3%;width:clamp(54px,14vw,88px)}
 .i-mark{opacity:0;transform:rotate(-8deg)}
@@ -442,13 +443,14 @@ const side=(W,H,dir,tall,K)=>{const u=Math.min(W*1.3,H)/800,ps=[],ex=f=>dir>0?f*
  /* 奥の草: 薄く大きく、空気の厚み */
  for(let i=0;i<10;i++){const f=Math.random()*(tall?.3:.4),h=(tall?rnd(220,420):rnd(140,280))*u*(1-f),n=9;ps.push(plant({kind:"blade",al:.38,x:ex(f),a:lean(rnd(-.2,.35)),cv:dir*rnd(-.01,.03),n,sl:h/n,w:rnd(9,15)*u,c0:"#7cc7a4",c1:"#c4ead6",amp:rnd(.8,1.3),dl:rnd(0,500)*K,du:rnd(1600,2200)*K}))}
  /* 手前の草 */
- const bladeN=tall?26:32;for(let i=0;i<bladeN;i++){const f=Math.pow(Math.random(),1.5)*(tall?.26:.36),h=(tall?rnd(150,360):rnd(90,250))*u*(1-f*1.5),n=10;
+ const bladeN=tall?26:32;for(let i=0;i<bladeN;i++){const f=Math.pow(Math.random(),1.5)*(tall?.2:.36),h=(tall?rnd(150,360):rnd(90,250))*u*(1-f*1.5),n=10;
   ps.push(plant({kind:"blade",x:ex(f),a:lean(rnd(-.15,.38)),cv:dir*rnd(-.015,.04),n,sl:h/n,w:rnd(6,11)*u,c0:G[i%4],c1:LG[i%3],amp:rnd(1.1,2),dl:rnd(0,800)*K,du:rnd(1100,1800)*K}))}
  const fern=(f,h,a,c,d)=>ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:16,sl:h*u/16,w:7*u,c0:"#2a7f63",lv:62*u,lw:12*u,la:.7,amp:.9,dl:d*K,du:2000*K}));
  const mimo=(f,h,a,c,d)=>{const mm=[];for(let i=0;i<110;i++){const ni=Math.round(rnd(8,15));mm.push({i:ni,a:(Math.random()<.5?-1:1)*rnd(.5,1.9),r:rnd(6,42)*u*(1-(ni-8)/14),s:rnd(4.5,8.5)*u,d:rnd(0,.5)})}ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:15,sl:h*u/15,w:5*u,c0:"#3f7f5c",lv:30*u,lw:6*u,la:1,lv0:4,amp:1.1,top:"mimosa",mm,dl:d*K,du:1900*K}))};
  const fl=(f,h,a,c,d,col,s)=>ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:10,sl:h*u/10,w:4*u,c0:"#3f9c7c",lv:26*u,lw:7*u,la:.9,lv0:3,amp:1.3,top:"flower",fc:col,fs:s*u,dl:d*K,du:1500*K}));
  const ca=(f,h,a,c,d)=>ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:12,sl:h*u/12,w:7*u,c0:"#3f9c7c",lv:70*u,lw:14*u,la:.45,lv0:8,amp:.9,top:"calla",fs:46*u,dl:d*K,du:1800*K}));
- if(tall){fern(.03,600,.1,-.005,0);fern(.13,440,.26,-.013,250);mimo(.08,520,.2,-.007,150);dir>0?ca(.18,350,.3,-.01,400):fl(.18,320,.27,-.006,420,"#f39ab8",22);fl(.23,220,.38,-.01,600,"#f7c6d4",15);fl(.01,250,.04,.004,700,"#fff3f0",13)}
+ /* 本丸3の場面: 文字とぶつからないようピンクの花は使わず(白・クリーム・黄)、外側に寄せて低めに、外へ反らせる */
+ if(tall){fern(.02,560,.03,-.007,0);fern(.09,400,.1,-.013,250);mimo(.05,470,.07,-.009,150);fl(.12,290,.1,-.009,420,"#fffaf2",20);fl(.16,210,.15,-.011,600,"#f4ecb4",14);fl(.01,240,.02,.004,700,"#fff3f0",13)}
  else{fern(.05,340,.1,-.007,100);mimo(.14,320,.2,-.007,0);dir>0?ca(.23,240,.28,-.01,350):fl(.23,220,.26,-.008,300,"#f39ab8",19);fl(.3,150,.34,-.012,500,"#fff3f0",14);fl(.02,180,.05,.004,550,"#f7b8cc",13)}
  return ps};
 const floraThx=Flora($("cthx"),(W,H)=>[...side(W,H,1,false,K),...side(W,H,-1,false,K)]);
@@ -483,7 +485,7 @@ ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)",filter:"blur(3px
 A($("imain"),[{transform:"scale(.97)"},{transform:"scale(1.02)"}],{duration:3600,delay:8000,easing:"linear"});
 /* 左右から葉とミモザが寄り添う */
 at(7900,()=>floraMain.start());
-[["mimosa",8700],["petal",9200],["mimosa",9700],["petal",10200]].forEach(([k,d])=>at(d,()=>add(k)));
+[["mimosa",8700],["leaf",9200],["mimosa",9700],["leaf",10200]].forEach(([k,d])=>at(d,()=>add(k)));
 /* 7.4秒: 判子を静かに押す。墨が紙に少しにじむ */
 A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:520,delay:10200});
 A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",offset:.25},{opacity:0,transform:"scale(1.7)"}],{duration:1300,delay:10350,easing:SN});
