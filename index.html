@@ -365,10 +365,12 @@ scrollTo(0,0);
 let fxOn=true;
 const endIntro=()=>{if(!intro.isConnected)return;fxOn=false;try{localStorage.setItem("h3op","1")}catch(_){}intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
 intro.addEventListener("click",endIntro);
-setTimeout(endIntro,15500); /* 何があっても15.5秒で終わる */
+setTimeout(endIntro,18500); /* 何があっても18.5秒で終わる */
 try{
 /* 2回目以降は短縮版(全体を0.6倍の時間で) */
 let K=1;try{if(localStorage.getItem("h3op"))K=.6}catch(_){}
+/* 本丸3を書き終えてから消えるまでの余韻。短縮版でも縮めない(実時間で約2.6秒長く見せる) */
+const HOLD=2600/K;
 /* イージング: 現れる=expo-out、筆のマスク、消える=なめらかなsine */
 const EO="cubic-bezier(.16,1,.3,1)",MK="cubic-bezier(.77,0,.175,1)",SN="cubic-bezier(.45,0,.55,1)";
 const A=(el,k,o)=>{o={fill:"both",easing:EO,...o};if(o.duration)o.duration*=K;if(o.delay)o.delay*=K;try{return el.animate(k,o)}catch(_){const last=k[k.length-1];for(const p in last)if(p!=="offset"&&p!=="easing")el.style[p]=last[p];return null}};
@@ -488,11 +490,11 @@ A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",o
 /* 7.8秒: 日時 */
 A($("iwhen"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:900,delay:10600});
 /* 8.9秒: 紙の色のまま、サイトへ溶ける */
-A($("imain"),[{opacity:1},{opacity:0}],{duration:900,delay:11700,easing:SN,fill:"forwards"});
-A($("ilight"),[{opacity:1},{opacity:0}],{duration:1000,delay:11700,easing:SN,fill:"forwards"});
-A($("igreen"),[{opacity:1},{opacity:0}],{duration:1000,delay:11700,easing:SN,fill:"forwards"});
-at(12600,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
-at(13600,endIntro);
+A($("imain"),[{opacity:1},{opacity:0}],{duration:900,delay:11700+HOLD,easing:SN,fill:"forwards"});
+A($("ilight"),[{opacity:1},{opacity:0}],{duration:1000,delay:11700+HOLD,easing:SN,fill:"forwards"});
+A($("igreen"),[{opacity:1},{opacity:0}],{duration:1000,delay:11700+HOLD,easing:SN,fill:"forwards"});
+at(12600+HOLD,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
+at(13600+HOLD,endIntro);
 }catch(_){endIntro()}
 
 /* index */
