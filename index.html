@@ -69,8 +69,8 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .seam{position:absolute;left:50%;top:max(3.4vh,22px);bottom:max(3.4vh,22px);width:2px;margin-left:-1px;z-index:7;background:linear-gradient(#fff6dc00,#fff6dc 18%,#fff6dc 82%,#fff6dc00);box-shadow:0 0 14px 4px #ffe6aa99,0 0 40px 10px #ffd9a044;opacity:0;pointer-events:none}
 .i-main{position:relative;display:grid;justify-items:center;gap:22px}
 /* 本丸3はフライヤーの文字をそのまま切り抜いた画像(本・丸・ろ の3枚を縦に重ねる) */
-/* 堂々と: 大きく、紙色の後光と少しの影で、まわりの草花や灯りから浮かせる */
-.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(64vw,340px,calc((100svh - 190px)/2.45));filter:drop-shadow(0 0 14px #fffaf4e6) drop-shadow(0 0 4px #fffaf4) drop-shadow(0 3px 6px #6b1a3a40)}
+/* 堂々と: 大きく。白い後光は切り抜き感が出るのでやめ、墨が紙ににじむような淡いピンクの影で浮かせる */
+.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(64vw,340px,calc((100svh - 190px)/2.45));filter:drop-shadow(0 0 18px #e2477c26) drop-shadow(0 2px 3px #7a1a4226)}
 .i-title img.ch{display:block;height:auto}
 .i-mark,.i-ink{position:absolute;right:-16%;top:-3%;width:clamp(54px,14vw,88px)}
 .i-mark{opacity:0;transform:rotate(-8deg)}
@@ -233,9 +233,9 @@ footer img{width:44px;display:block}
  <div class="fr" id="fr"></div>
  <div class="i-grass" id="igrass"><canvas id="cthx"></canvas></div>
  <div class="i-green" id="igreen"><canvas id="cmain"></canvas></div>
- <div class="i-thx" id="ithx"><p><span class="s" role="img" aria-label="本丸3"><img class="ch" src="h3_1.png" alt="" width="417" height="324" style="width:2.05em"><img class="ch" src="h3_2.png" alt="" width="406" height="287" style="width:2em"><img class="ch" src="h3_3.png" alt="" width="185" height="384" style="width:.92em"></span>に</p><p>ご来場いただき</p><p>ありがとうございました</p></div>
+ <div class="i-thx" id="ithx"><p><span class="s" role="img" aria-label="本丸3"><img class="ch" src="h3_1.webp" alt="" width="1251" height="972" style="width:2.05em"><img class="ch" src="h3_2.webp" alt="" width="1218" height="861" style="width:2em"><img class="ch" src="h3_3.webp" alt="" width="555" height="1152" style="width:.92em"></span>に</p><p>ご来場いただき</p><p>ありがとうございました</p></div>
  <div class="i-main" id="imain">
-  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.png" alt="" width="417" height="324" style="width:100%"><img class="ch" src="h3_2.png" alt="" width="406" height="287" style="width:97.4%"><img class="ch" src="h3_3.png" alt="" width="185" height="384" style="width:44.4%"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
+  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.webp" alt="" width="1251" height="972" style="width:100%"><img class="ch" src="h3_2.webp" alt="" width="1218" height="861" style="width:97.4%"><img class="ch" src="h3_3.webp" alt="" width="555" height="1152" style="width:44.4%"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
   <p class="i-when" id="iwhen">2027.1.14<br>早稲田クローバースタジオ</p>
  </div>
 </div>
