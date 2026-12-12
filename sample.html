@@ -320,10 +320,10 @@ footer img{width:44px;display:block}
    次回の本丸など目玉: featured:true(特別枠・下のバーに出る) */
 const LIVES=[
  {id:"honmaru3",title:"本丸",num:"3",date:"2027-01-14",open:"18:45",start:"19:00",end:"",
-  venue:"早稲田クローバースタジオ",price:"無料カンパ制",flyer:"honmaru3.jpg",ticket:null,cast:[],featured:true}
+  venue:"早稲田クローバースタジオ",price:"無料カンパ制",flyer:"flyer3.jpg",ticket:null,cast:["ヨタバナシ","イエローキーパー","洋服の青山テルマ","さかなの乱","風見鶏","スマートな着地","J.RYOTA","上下する","レースのコース","電気のバス","カレーのルール","うがい"],featured:true}
 ];
 /* 本丸3の出演者。ここに名前を入れると、その名前が強調され「今日の出演者から探す」に出る(空なら欄ごと隠れる) */
-const TODAY=[];
+const TODAY=["ヨタバナシ","イエローキーパー","洋服の青山テルマ","さかなの乱","風見鶏","スマートな着地","J.RYOTA","上下する","レースのコース","電気のバス","カレーのルール","うがい"];
 /* =================================== */
 const norm=s=>String(s).normalize("NFKC").replace(/[\s☆★!！・]/g,"").toLowerCase();
 const TN=new Set(TODAY.map(norm));
