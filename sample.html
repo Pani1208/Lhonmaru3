@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja" class="lock">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>本丸3 ご来場ありがとうございました</title>
+<meta name="theme-color" content="#e2477c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500&display=block&text=%E3%81%AB%E3%81%94%E6%9D%A5%E5%A0%B4%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F">
+<style>
+/* VOICE: 本丸3のフライヤー。ざらついたピンクの縁、ぼんやり光る提灯、朱のはんこ
+   IDEA: 夜店の提灯。ページの縁はフライヤーと同じピンクのにじみ、情報は朱の判子枠に入れる
+   COLOUR: 紙#f8f3f1/ピンク#e2477c/朱#b8283a/提灯の水色〜紫/葉の緑#3f9c7c/ミモザの黄
+   TYPE: 見出しShippori Mincho B1、本文はゴシック
+   LAYOUT: 開幕演出→扉(ありがとう+揺れるフライヤー)→アンケート→ライブ告知(特別枠→日程一覧→出演者で探す→各公演) */
+:root{color-scheme:light;--paper:#f8f3f1;--card:#fffdfc;--ink:#3b2530;--sub:#7a6470;--pink:#e2477c;--pink2:#c9306a;--red:#b8283a;--aqua:#8fd6d3;--blue:#6fb6dc;--purple:#8a5bd6;--green:#3f9c7c;--yellow:#e8df7c;--hair:#b8283a33}
+*{box-sizing:border-box;min-width:0}
+img{height:auto}
+/* ピンチやダブルタップで拡大・縮小させない(縦横のスクロールだけ許す) */
+html{touch-action:pan-x pan-y;overflow-x:clip;scroll-padding-top:16px;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+/* フライヤーと同じ、ざらついたピンクの縁 */
+/* 縁は固定(fixed)ではなく貼り付き(sticky)にする。iPhoneのSafariは固定した飾りを時計やアドレスバーの裏まで伸ばさないが、流れる中身は裏まで描くため */
+.edge,.grain{position:sticky;top:0;display:block;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;pointer-events:none}
+.edge{z-index:30}
+.edge::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 clamp(26px,5vw,70px) clamp(6px,1.4vw,22px) #e2477cc0}
+.grain{z-index:31;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .2 0 0 0 0 .3 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.min{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif}
+.nw{white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,22px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+/* intro:「和」。紙の余白に縦書きの言葉が墨のようににじんで現れ、静かに消える(間)。提灯の灯りがふわりと点り、本丸3が筆の運びで上から書かれ、判子を静かに押す。光の粒・花びら・ミモザ・葉が少しだけ漂い、紙の色のままサイトへ溶ける */
+html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
+.intro{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:20;background:var(--paper);display:grid;place-items:center;cursor:pointer;touch-action:none;overscroll-behavior:contain;overflow:hidden}
+.intro>*{grid-area:1/1}
+/* 確変: 襖が勝手に閉まり、赤く染まって開くと、朱と金の光の中で本丸3が本丸4に変わる */
+.i-kaku{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 70% 60% at 50% 46%,#fff7e0 0,#ffe6ad 24%,#f5a862 46%,#d8452f 70%,#8e1424 100%)}
+.fu-red{position:absolute;inset:0;background:linear-gradient(#e3362fd9,#b3122ad9);mix-blend-mode:multiply;opacity:0;pointer-events:none}
+.seam-r{background:linear-gradient(#ff5a3c00,#ffd9a8 18%,#ffd9a8 82%,#ff5a3c00);box-shadow:0 0 18px 6px #ff3b2fcc,0 0 70px 22px #ff2a2a77}
+.i-when.kaku{border-color:#b8862e;box-shadow:0 0 0 1px #f3dc9a inset,0 0 24px #ffd98a99;background:#fffaf0ee;color:#a0172c;font-size:clamp(.9rem,3.8vw,1.1rem)}
+.i-when.kaku b{display:block;font-size:1.35em;letter-spacing:.2em}
+/* 金の霞(すやり霞): 屏風のように金砂子をまぶした横長の雲。本丸3と一緒に浮かび、ゆっくり横に流れる(大きさは変えない) */
+.i-kasumi{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden}
+.i-kasumi i{position:absolute;height:clamp(40px,8.5vh,86px);animation:kasumi 10s ease-in-out infinite alternate}
+.i-kasumi svg{display:block;width:100%;height:100%;overflow:visible}
+.i-kasumi i:nth-child(1){top:13%;left:-12%;width:58%}
+.i-kasumi i:nth-child(2){top:31%;right:-14%;width:52%;animation-duration:12s;animation-direction:alternate-reverse}
+.i-kasumi i:nth-child(3){top:67%;left:-10%;width:48%;animation-duration:11s}
+.i-kasumi i:nth-child(4){top:85%;right:-12%;width:62%;animation-duration:13s;animation-direction:alternate-reverse}
+@keyframes kasumi{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.i-light{position:absolute;left:calc(50% - min(59vw,380px));top:calc(50% - min(69.4vw,447px));width:min(118vw,760px);height:min(138.8vw,894px);opacity:0}
+.i-light>i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#fffef4 0,#eaf7e2 18%,#c4e8cf 36%,#97d6c0 52%,#86c3e1 68%,#8a5bd62e 86%,#8a5bd600);animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.92}50%{opacity:1}} /* 大きさは変えず、明るさだけゆっくり */
+/* 草花: フライヤーの草花をそのまま切り抜いて使う。ありがとうの間は足元の左右から伸び、本丸3の間はフライヤーと同じく灯りの左右に寄り添う */
+.i-grass,.i-green{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.i-grass::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-14vh;height:30vh;border-radius:50%;background:radial-gradient(closest-side,#a9dcbf88,#a9dcbf00);opacity:var(--o,1)}
+.i-grass canvas,.i-green canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(.45px) saturate(.95)}
+.i-thx{position:relative;writing-mode:vertical-rl;font:500 clamp(1.15rem,4.6vw,1.75rem)/2.4 "Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;color:#4a3340;letter-spacing:.42em;font-feature-settings:"palt" 0}
+.i-thx p{margin:0 0 0 .5em}
+/* 本丸3はフライヤーの文字をそのまま小さく縦に並べる */
+.i-thx .s{writing-mode:horizontal-tb;display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin-bottom:.35em}
+.i-thx .s img{display:block;height:auto;margin-bottom:.06em}
+.i-thx .s{color:var(--pink)}
+.i-thx .ch{display:inline-block;opacity:0}
+.i-title .ch{opacity:0}
+.intro .tcy{writing-mode:horizontal-tb;text-orientation:mixed}
+/* 襖: 金の霞と金砂子を散らした唐紙(青海波の雲母摺り)、漆の縁、金の引手。上に鴨居、下に敷居。開く直前に合わせ目から光が漏れる */
+.fusuma{position:absolute;inset:0;z-index:6;display:flex;pointer-events:none}
+.fu{position:relative;flex:1;padding:max(3.4vh,22px) 7px;background:linear-gradient(90deg,#120c0e,#3b2b31 48%,#18101300 50%,#120c0e);background-color:#1a1214;will-change:transform}
+#fuL{padding-right:3px;box-shadow:10px 0 26px -8px #2a141466}#fuR{padding-left:3px;box-shadow:-10px 0 26px -8px #2a141466}
+.fu-in{position:relative;height:100%;overflow:hidden;box-shadow:inset 0 0 0 1px #c9a86a80,inset 0 0 36px #5a2a2024}
+.fu-in svg{position:absolute;top:0;height:100%;width:200%}
+#fuL svg{left:0}#fuR svg{left:-100%}
+.sheen{position:absolute;inset:-10% -60%;background:linear-gradient(105deg,#fff0 40%,#fff8 50%,#fff0 60%);mix-blend-mode:soft-light;transform:translateX(-120%)}
+.hk{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#5a4330 0,#2a1d14 34%,#6b5028 39%,#f0dca4 50%,#b8954f 64%,#7a5c2c 74%,#3b2a14 78%,#0000 81%);box-shadow:0 1px 3px #0004}
+#fuL .hk{right:9%}#fuR .hk{left:9%}
+.fr{position:absolute;inset:0;z-index:7;pointer-events:none}
+.fr::before,.fr::after{content:"";position:absolute;left:0;right:0;height:max(3.4vh,22px)}
+.fr::before{top:0;background:linear-gradient(#5a4032,#3a281e 55%,#1c120d);box-shadow:0 3px 8px #0006}
+.fr::after{bottom:0;background:linear-gradient(#7a5a40,#523b2a 40%,#2e2017);box-shadow:0 -2px 6px #0004,inset 0 1px 0 #b08a6066}
+.seam{position:absolute;left:50%;top:max(3.4vh,22px);bottom:max(3.4vh,22px);width:2px;margin-left:-1px;z-index:7;background:linear-gradient(#fff6dc00,#fff6dc 18%,#fff6dc 82%,#fff6dc00);box-shadow:0 0 14px 4px #ffe6aa99,0 0 40px 10px #ffd9a044;opacity:0;pointer-events:none}
+.i-main{position:relative;display:grid;justify-items:center;gap:22px}
+/* 本丸3はフライヤーの文字をそのまま切り抜いた画像(本・丸・ろ の3枚を縦に重ねる) */
+/* 堂々と: 大きく。白い後光は切り抜き感が出るのでやめ、墨が紙ににじむような淡いピンクの影で浮かせる */
+.i-title{position:relative;display:flex;flex-direction:column;align-items:center;width:min(64vw,340px,calc((100svh - 190px)/2.45));filter:drop-shadow(0 0 18px #e2477c26) drop-shadow(0 2px 3px #7a1a4226)}
+.i-title img.ch{display:block;height:auto}
+.i-mark,.i-ink{position:absolute;right:-16%;top:-3%;width:clamp(54px,14vw,88px)}
+.i-mark{opacity:0;transform:rotate(-8deg)}
+.i-ink{aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#b8283a40,#b8283a00);opacity:0}
+.i-when{position:relative;margin:0;padding:6px 16px 8px;border:2px solid var(--red);background:#f8f3f1e6;color:var(--red);font:700 clamp(.8rem,3.4vw,1rem)/1.6 "Shippori Mincho B1",serif;letter-spacing:.14em;text-align:center;opacity:0}
+@media(prefers-reduced-motion:reduce){.i-light>i{animation:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,72px) clamp(28px,5vw,56px)}
+.h-mark{display:block;width:clamp(64px,9vw,96px);margin-bottom:14px}
+h1{margin:0;font:800 clamp(1.9rem,4.4vw,3.6rem)/1.35 "Shippori Mincho B1",serif;color:var(--ink);letter-spacing:.02em}
+.h-thx{display:block;font-size:clamp(3.4rem,8.4vw,6.6rem);line-height:1.05;color:var(--pink);letter-spacing:.05em;margin-bottom:.25em}
+.stampbox{display:inline-block;margin-top:24px;padding:10px 18px 12px;border:2.5px solid var(--red);color:var(--red);font:700 clamp(.95rem,1.8vw,1.15rem)/1.65 "Shippori Mincho B1",serif;letter-spacing:.12em}
+.h-pic{position:relative;padding:6% 10%}
+.h-pic::before{content:"";position:absolute;inset:0;border-radius:46%;background:radial-gradient(closest-side,#fff 0,#bfe9e2 34%,#8fd6d3 56%,#6fb6dc 76%,#8a5bd644 94%,transparent);filter:blur(20px);opacity:.8}
+.h-fly{position:relative;display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;transform-origin:50% -40px;animation:sway 5.5s ease-in-out infinite;will-change:transform}
+.h-fly img{display:block;width:100%;box-shadow:0 24px 50px #8a5bd633}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.h-fly,.f-fly{animation:none}}
+/* section heads */
+.sec{display:flex;align-items:center;gap:16px;margin:0 0 6px;font:800 clamp(1.5rem,3.2vw,2.1rem) "Shippori Mincho B1",serif;color:var(--pink2)}
+.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--pink),#e2477c00)}
+.big{display:flex;align-items:center;gap:18px;margin:0 0 6px;font:800 clamp(2.4rem,7vw,4.4rem)/1.1 "Shippori Mincho B1",serif;color:var(--pink);white-space:nowrap}
+.big::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--pink),#e2477c00)}
+.lead{margin:0 0 16px;color:var(--sub);font-size:.95rem}
+/* survey */
+.survey{padding-block:0 clamp(48px,7vw,80px)}
+.sv{position:relative;border:2.5px solid var(--red);background:var(--card);padding:clamp(20px,4vw,40px);overflow:hidden}
+.sv::after{content:"";position:absolute;width:240px;aspect-ratio:1;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(closest-side,#e8df7c88,#e8df7c00);pointer-events:none}
+.sv label{position:relative;display:block;font:800 1.05rem "Shippori Mincho B1",serif;color:var(--red);margin-bottom:8px}
+.sv textarea{display:block;width:100%;min-height:160px;resize:vertical;padding:14px;background:#fff;color:var(--ink);border:1.5px solid #b8283a66;border-radius:0;font:16px/1.7 "Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif}
+.sv textarea:focus{outline:2px solid var(--pink);outline-offset:2px}
+.sv .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 18px;color:var(--sub);font-size:.85rem}
+.sv button.send{width:100%;min-height:56px;border:0;background:var(--pink);color:#fff;font:800 1.1rem "Shippori Mincho B1",serif;cursor:pointer;letter-spacing:.08em}
+.sv button.send:hover{background:var(--pink2)}
+.sv button.send:disabled{opacity:.5;cursor:default}
+.sv .msg{margin:14px 0 0;font-weight:700;min-height:1.5em}
+.sv .msg.err{color:var(--red)}
+.sv .done{text-align:center;padding:20px 0}
+.sv .done p{margin:0 0 6px;font:800 clamp(1.4rem,4vw,2rem) "Shippori Mincho B1",serif;color:var(--pink)}
+.sv .done small{color:var(--sub)}
+.sv .again{margin-top:16px;min-height:44px;padding:0 18px;background:none;border:1.5px solid var(--red);color:var(--red);font:700 .95rem system-ui,sans-serif;cursor:pointer}
+/* featured (次の目玉公演。featured:true を付けたものがここに出る) */
+.ann{padding-block:0 clamp(18px,3vw,28px)}
+.feat{position:relative;margin-block:8px clamp(8px,2vw,16px)}
+.f-in{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(28px,5vw,56px)}
+.f-stage{position:relative;padding:8%}
+.f-stage::before{content:"";position:absolute;inset:0;border-radius:46%;background:radial-gradient(closest-side,#fff,#8fd6d3 55%,#8a5bd633 92%,transparent);filter:blur(18px)}
+.f-fly{position:relative;border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%;transform-origin:50% -60px;animation:sway 5.5s ease-in-out infinite}
+.f-fly img{display:block;width:100%;box-shadow:0 22px 44px #8a5bd633}
+.f-tag{margin:0;color:var(--red);font:700 .95rem "Shippori Mincho B1",serif;letter-spacing:.1em}
+.f-title{font:800 clamp(3.4rem,9vw,7rem)/1.05 "Shippori Mincho B1",serif;color:var(--pink);margin:4px 0 8px}
+.f-count{display:inline-flex;align-items:baseline;gap:6px;margin:6px 0 18px;padding:4px 16px;border:2.5px solid var(--red);color:var(--red);font:700 1.05rem "Shippori Mincho B1",serif}
+.f-count span{font-size:2rem;line-height:1}
+/* shared detail list */
+.dl{display:grid;grid-template-columns:5.6em minmax(0,1fr);margin:0;border-top:1px solid var(--hair)}
+.dl dt,.dl dd{margin:0;padding:10px 0;border-bottom:1px solid var(--hair)}
+.dl dt{font:700 .875rem/1.9 "Shippori Mincho B1",serif;color:var(--red)}
+.dl dd{font-weight:700;font-size:1.05rem;line-height:1.6}
+.dl small{display:inline-block;color:var(--sub);font-size:.875rem;font-weight:500;margin-left:6px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;background:var(--pink);color:#fff;font:800 1.08rem "Shippori Mincho B1",serif;text-decoration:none;transition:background .15s}
+.cta:hover{background:var(--pink2)}
+.cta.off{background:transparent;border:1.5px solid var(--hair);color:var(--sub);font-size:.95rem;cursor:default}
+/* schedule index */
+.idx{padding-block:clamp(24px,4vw,40px) 0}
+.idx ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--red)}
+.idx li a{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--hair);text-decoration:none;min-height:56px}
+.idx li a:hover{background:#e2477c0d}
+.idx .d{font:700 1.25rem "Shippori Mincho B1",serif;color:var(--red);white-space:nowrap}
+.idx .d small{font-size:.8rem;margin-left:2px}
+.idx .t{font-weight:700;font-size:1.05rem;line-height:1.4}
+.idx .t small{display:block;color:var(--sub);font-weight:500;font-size:.85rem}
+.idx .c{font:700 .9rem "Shippori Mincho B1",serif;color:var(--sub);white-space:nowrap}
+.idx li.hl a{background:linear-gradient(90deg,#8fd6d355,transparent 70%)}
+.idx li.hl .t,.idx li.hl .c{color:var(--pink2)}
+/* finder */
+.finder{padding-block:clamp(40px,6vw,64px) 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:0 16px;border:1.5px solid var(--red);background:var(--card);color:var(--ink);font:700 .95rem "Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.chip span{font:700 1.1rem "Shippori Mincho B1",serif;color:var(--pink)}
+.chip[aria-pressed=true]{background:var(--red);color:#fff}
+.chip[aria-pressed=true] span{color:#fff}
+/* cards */
+main{padding-block:clamp(36px,5vw,56px) 24px;display:flex;flex-direction:column;gap:clamp(36px,5vw,60px)}
+.live{border:2.5px solid var(--red);background:var(--card)}
+.live.past{opacity:.45}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,28px) 12px;border-bottom:1.5px solid var(--red)}
+.date{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--red)}
+.date .n{font:700 clamp(2.8rem,7vw,4.2rem)/.95 "Shippori Mincho B1",serif}
+.date b{font:700 clamp(1.15rem,2.4vw,1.5rem) "Shippori Mincho B1",serif}
+.left{text-align:right;font:700 .9rem/1.2 "Shippori Mincho B1",serif;color:var(--sub);white-space:nowrap}
+.left span{display:block;font-size:clamp(2rem,4vw,2.6rem);line-height:1;color:var(--pink)}
+.body{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr)}
+.flyer{border:0;border-right:1.5px solid var(--hair);padding:18px;background:linear-gradient(160deg,#8fd6d322,#8a5bd61a);cursor:zoom-in;display:block}
+.flyer img{display:block;width:100%}
+.flyer small{display:block;margin-top:8px;color:var(--sub);font-size:.8rem;text-align:center}
+.info{padding:20px clamp(16px,3vw,28px) clamp(18px,3vw,26px);display:flex;flex-direction:column;gap:16px}
+.ttl h2{font:800 clamp(1.6rem,3.8vw,2.4rem)/1.25 "Shippori Mincho B1",serif;margin:0;color:var(--ink);text-wrap:balance}
+.ttl p{margin:4px 0 0;color:var(--sub);font-size:.95rem;line-height:1.6}
+.thumb{display:none}
+.today{margin:0;font-size:.95rem;line-height:1.7}
+.today b{color:var(--pink2);font-weight:700;border-bottom:2px solid var(--yellow);margin-right:8px;white-space:nowrap}
+.today span{color:var(--red);font:700 .85rem "Shippori Mincho B1",serif;margin-right:8px}
+details{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font:700 .95rem "Shippori Mincho B1",serif;color:var(--red)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--pink)}
+details[open] summary::after{content:"−"}
+.castlist{padding:0 0 14px;line-height:2}
+.castlist b{font-weight:500;white-space:nowrap}
+.castlist b.me{color:var(--pink2);font-weight:700;background:linear-gradient(transparent 62%,#e8df7caa 62%)}
+.castlist i{font-style:normal;color:var(--red);padding:0 6px;opacity:.4}
+.castlist .grp{margin:0 0 10px}
+.castlist .grp span{display:block;font:700 .85rem "Shippori Mincho B1",serif;color:var(--red)}
+.castlist .note{font-size:.85rem;color:var(--sub);margin:4px 0 0}
+.part{border:1px solid var(--hair);padding:16px;display:flex;flex-direction:column;gap:12px}
+.part h3{margin:0;font:800 clamp(1.15rem,2.6vw,1.4rem)/1.4 "Shippori Mincho B1",serif}
+.part h3 span{display:inline-block;margin-right:10px;padding:0 8px;border:1.5px solid var(--red);color:var(--red);font-size:.85em}
+.part .pt{margin:0;font-weight:700;font-size:1.05rem}
+.tbd{margin:0;color:var(--sub);font-size:.95rem}
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fffdfcf2;border-top:2.5px solid var(--pink);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar a{display:flex;align-items:center;gap:14px;max-width:1120px;margin:0 auto;padding:10px max(5vw,22px);text-decoration:none;min-height:64px}
+.bar img{width:36px;height:50px;object-fit:cover;flex:none}
+.bar .bt{flex:1;line-height:1.35}
+.bar .bt b{display:block;font:800 1.05rem "Shippori Mincho B1",serif;color:var(--pink2)}
+.bar .bt span{font-size:.85rem;color:var(--sub)}
+.bar .bc{font:700 .85rem "Shippori Mincho B1",serif;white-space:nowrap;text-align:right}
+.bar .bc span{font-size:1.5rem;color:var(--pink)}
+.empty{border:2px dashed var(--hair);padding:28px;text-align:center;color:var(--sub)}
+footer{border-top:2px solid var(--red);margin-top:24px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px 32px;color:var(--sub);font-size:.875rem}
+footer img{width:44px;display:block}
+.lb{position:fixed;inset:0;background:#2a1820f0;display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%}
+.x{position:absolute;top:12px;right:12px;width:52px;height:52px;border:0;background:var(--pink);color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:760px){
+.hero{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:28px}
+.h-pic{width:62%;margin:0 auto;order:2}
+.f-in{grid-template-columns:1fr}.f-stage{max-width:280px;width:100%;margin:0 auto}
+.body{grid-template-columns:1fr}
+.flyer{display:none}
+.thumb{display:block;float:right;width:92px;margin:2px 0 6px 14px;border:0;padding:0;background:none;cursor:zoom-in}
+.thumb img{display:block;width:100%;border:1px solid var(--hair)}
+.thumb small{display:block;font-size:.72rem;color:var(--sub);text-align:center;margin-top:2px}
+.idx li a{grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px}
+.idx .d{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<div class="edge" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<div class="intro" id="intro" aria-hidden="true">
+ <div class="i-kaku" id="ikaku"></div>
+ <div class="i-light" id="ilight"><i></i></div>
+ <div class="i-kasumi" id="ikasumi"><i></i><i></i><i></i><i></i></div>
+ <canvas id="fx"></canvas>
+ <div class="fusuma"><div class="fu" id="fuL"><div class="fu-in"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fw" x2="0" y2="1"><stop offset="0" stop-color="#f8f1eb"/><stop offset="1" stop-color="#f0e4dc"/></linearGradient><linearGradient id="fg" x1="0" x2="1" y2=".4"><stop offset="0" stop-color="#f3e0a6"/><stop offset=".45" stop-color="#d6b062"/><stop offset=".7" stop-color="#ecd396"/><stop offset="1" stop-color="#c79f52"/></linearGradient><pattern id="sgh" width="24" height="12" patternUnits="userSpaceOnUse"><g fill="#f5ece6" stroke="#c6a497" stroke-width=".6" stroke-opacity=".9"><circle cx="0" cy="0" r="12"/><circle cx="0" cy="0" r="9"/><circle cx="0" cy="0" r="6"/><circle cx="0" cy="0" r="3"/><circle cx="24" cy="0" r="12"/><circle cx="24" cy="0" r="9"/><circle cx="24" cy="0" r="6"/><circle cx="24" cy="0" r="3"/><circle cx="12" cy="6" r="12"/><circle cx="12" cy="6" r="9"/><circle cx="12" cy="6" r="6"/><circle cx="12" cy="6" r="3"/><circle cx="0" cy="12" r="12"/><circle cx="0" cy="12" r="9"/><circle cx="0" cy="12" r="6"/><circle cx="0" cy="12" r="3"/><circle cx="24" cy="12" r="12"/><circle cx="24" cy="12" r="9"/><circle cx="24" cy="12" r="6"/><circle cx="24" cy="12" r="3"/></g></pattern></defs><rect width="400" height="800" fill="url(#fw)"/><rect width="400" height="800" fill="url(#sgh)" opacity=".75"/><g fill="url(#fg)" stroke="#b8904a" stroke-width=".8" stroke-opacity=".6" opacity=".88"><path d="M-10 118Q30 96 78 112T170 104Q210 92 250 108T340 100Q380 92 410 104V156Q372 172 330 160T236 166Q196 178 150 164T60 168Q20 176-10 162Z"/><path d="M150 560Q190 538 236 552T322 546Q364 536 410 548V598Q366 614 322 602T232 608Q190 620 150 606Q122 596 132 578Q138 566 150 560Z"/><path d="M-10 640Q24 624 64 636T140 632Q170 626 186 640Q196 652 182 664Q164 676 132 670T54 676Q18 684-10 672Z"/></g><g fill="#d9b566"><rect x="237.1" y="543.0" width="2.2" height="2.2" opacity="0.69" transform="rotate(8 237.1 543.0)"/><rect x="363.5" y="136.9" width="1.2" height="1.2" opacity="0.46" transform="rotate(60 363.5 136.9)"/><rect x="158.9" y="688.8" width="1.2" height="1.2" opacity="0.70" transform="rotate(66 158.9 688.8)"/><rect x="296.5" y="537.1" width="0.8" height="0.8" opacity="0.44" transform="rotate(75 296.5 537.1)"/><rect x="120.5" y="93.1" width="1.6" height="1.6" opacity="0.61" transform="rotate(49 120.5 93.1)"/><rect x="158.0" y="640.7" width="2.2" height="2.2" opacity="0.88" transform="rotate(17 158.0 640.7)"/><rect x="39.0" y="622.2" width="1.2" height="1.2" opacity="0.49" transform="rotate(86 39.0 622.2)"/><rect x="311.6" y="684.2" width="2.2" height="2.2" opacity="0.63" transform="rotate(49 311.6 684.2)"/><rect x="213.6" y="646.7" width="1.2" height="1.2" opacity="0.85" transform="rotate(87 213.6 646.7)"/><rect x="342.6" y="189.1" width="1.2" height="1.2" opacity="0.73" transform="rotate(41 342.6 189.1)"/><rect x="285.5" y="111.1" width="1.6" height="1.6" opacity="0.51" transform="rotate(8 285.5 111.1)"/><rect x="341.6" y="791.8" width="0.8" height="0.8" opacity="0.54" transform="rotate(8 341.6 791.8)"/><rect x="358.8" y="16.1" width="2.2" height="2.2" opacity="0.77" transform="rotate(15 358.8 16.1)"/><rect x="242.0" y="166.2" width="2.2" height="2.2" opacity="0.75" transform="rotate(42 242.0 166.2)"/><rect x="202.2" y="699.9" width="1.6" height="1.6" opacity="0.35" transform="rotate(13 202.2 699.9)"/><rect x="379.6" y="187.1" width="1.6" height="1.6" opacity="0.69" transform="rotate(19 379.6 187.1)"/><rect x="392.0" y="124.0" width="1.6" height="1.6" opacity="0.88" transform="rotate(48 392.0 124.0)"/><rect x="184.2" y="416.1" width="0.8" height="0.8" opacity="0.69" transform="rotate(64 184.2 416.1)"/><rect x="172.5" y="674.8" width="1.2" height="1.2" opacity="0.87" transform="rotate(55 172.5 674.8)"/><rect x="208.5" y="659.4" width="0.8" height="0.8" opacity="0.78" transform="rotate(74 208.5 659.4)"/><rect x="8.0" y="665.4" width="1.2" height="1.2" opacity="0.38" transform="rotate(80 8.0 665.4)"/><rect x="186.5" y="671.1" width="1.6" height="1.6" opacity="0.68" transform="rotate(35 186.5 671.1)"/><rect x="8.9" y="48.5" width="0.8" height="0.8" opacity="0.88" transform="rotate(32 8.9 48.5)"/><rect x="119.5" y="481.2" width="1.2" height="1.2" opacity="0.55" transform="rotate(40 119.5 481.2)"/><rect x="337.5" y="633.8" width="2.2" height="2.2" opacity="0.41" transform="rotate(3 337.5 633.8)"/><rect x="124.0" y="552.3" width="1.6" height="1.6" opacity="0.48" transform="rotate(23 124.0 552.3)"/><rect x="259.8" y="77.6" width="1.6" height="1.6" opacity="0.87" transform="rotate(86 259.8 77.6)"/><rect x="175.4" y="615.6" width="1.2" height="1.2" opacity="0.39" transform="rotate(83 175.4 615.6)"/><rect x="354.0" y="575.1" width="1.2" height="1.2" opacity="0.78" transform="rotate(4 354.0 575.1)"/><rect x="126.1" y="613.6" width="1.2" height="1.2" opacity="0.83" transform="rotate(43 126.1 613.6)"/><rect x="322.5" y="124.5" width="1.2" height="1.2" opacity="0.58" transform="rotate(66 322.5 124.5)"/><rect x="185.9" y="667.1" width="1.6" height="1.6" opacity="0.58" transform="rotate(52 185.9 667.1)"/><rect x="368.2" y="105.6" width="0.8" height="0.8" opacity="0.61" transform="rotate(79 368.2 105.6)"/><rect x="223.5" y="788.6" width="1.2" height="1.2" opacity="0.37" transform="rotate(58 223.5 788.6)"/><rect x="217.5" y="690.1" width="0.8" height="0.8" opacity="0.82" transform="rotate(36 217.5 690.1)"/><rect x="324.1" y="94.5" width="1.2" height="1.2" opacity="0.84" transform="rotate(55 324.1 94.5)"/><rect x="5.3" y="164.5" width="1.2" height="1.2" opacity="0.63" transform="rotate(30 5.3 164.5)"/><rect x="210.0" y="131.4" width="0.8" height="0.8" opacity="0.54" transform="rotate(32 210.0 131.4)"/><rect x="324.6" y="49.1" width="1.2" height="1.2" opacity="0.46" transform="rotate(68 324.6 49.1)"/><rect x="68.5" y="169.2" width="1.2" height="1.2" opacity="0.80" transform="rotate(0 68.5 169.2)"/><rect x="251.4" y="690.0" width="0.8" height="0.8" opacity="0.77" transform="rotate(31 251.4 690.0)"/><rect x="247.2" y="656.8" width="0.8" height="0.8" opacity="0.61" transform="rotate(0 247.2 656.8)"/><rect x="310.1" y="94.6" width="0.8" height="0.8" opacity="0.39" transform="rotate(4 310.1 94.6)"/><rect x="206.2" y="139.0" width="1.2" height="1.2" opacity="0.52" transform="rotate(44 206.2 139.0)"/><rect x="258.8" y="469.3" width="1.6" height="1.6" opacity="0.50" transform="rotate(42 258.8 469.3)"/><rect x="49.5" y="444.4" width="2.2" height="2.2" opacity="0.79" transform="rotate(72 49.5 444.4)"/><rect x="17.2" y="576.1" width="2.2" height="2.2" opacity="0.70" transform="rotate(5 17.2 576.1)"/><rect x="21.2" y="502.0" width="1.6" height="1.6" opacity="0.58" transform="rotate(88 21.2 502.0)"/><rect x="184.3" y="196.1" width="1.6" height="1.6" opacity="0.73" transform="rotate(9 184.3 196.1)"/><rect x="89.8" y="104.3" width="0.8" height="0.8" opacity="0.87" transform="rotate(47 89.8 104.3)"/><rect x="48.6" y="672.1" width="2.2" height="2.2" opacity="0.72" transform="rotate(40 48.6 672.1)"/><rect x="324.6" y="161.7" width="2.2" height="2.2" opacity="0.43" transform="rotate(49 324.6 161.7)"/><rect x="210.9" y="146.4" width="2.2" height="2.2" opacity="0.45" transform="rotate(3 210.9 146.4)"/><rect x="336.6" y="620.9" width="0.8" height="0.8" opacity="0.72" transform="rotate(89 336.6 620.9)"/><rect x="231.6" y="681.9" width="0.8" height="0.8" opacity="0.90" transform="rotate(72 231.6 681.9)"/><rect x="42.7" y="604.9" width="0.8" height="0.8" opacity="0.65" transform="rotate(72 42.7 604.9)"/><rect x="331.2" y="554.2" width="1.2" height="1.2" opacity="0.71" transform="rotate(58 331.2 554.2)"/><rect x="101.2" y="479.6" width="1.6" height="1.6" opacity="0.66" transform="rotate(10 101.2 479.6)"/><rect x="200.1" y="778.4" width="2.2" height="2.2" opacity="0.81" transform="rotate(20 200.1 778.4)"/><rect x="276.3" y="604.9" width="2.2" height="2.2" opacity="0.44" transform="rotate(51 276.3 604.9)"/><rect x="65.0" y="579.8" width="2.2" height="2.2" opacity="0.85" transform="rotate(66 65.0 579.8)"/><rect x="234.6" y="686.5" width="1.2" height="1.2" opacity="0.50" transform="rotate(25 234.6 686.5)"/><rect x="234.2" y="561.5" width="1.2" height="1.2" opacity="0.82" transform="rotate(68 234.2 561.5)"/><rect x="268.6" y="687.0" width="1.6" height="1.6" opacity="0.84" transform="rotate(39 268.6 687.0)"/><rect x="107.2" y="170.4" width="1.2" height="1.2" opacity="0.44" transform="rotate(46 107.2 170.4)"/><rect x="128.8" y="607.4" width="1.2" height="1.2" opacity="0.58" transform="rotate(89 128.8 607.4)"/><rect x="280.6" y="164.6" width="0.8" height="0.8" opacity="0.61" transform="rotate(9 280.6 164.6)"/><rect x="313.2" y="705.5" width="0.8" height="0.8" opacity="0.61" transform="rotate(29 313.2 705.5)"/><rect x="259.3" y="607.7" width="0.8" height="0.8" opacity="0.88" transform="rotate(32 259.3 607.7)"/><rect x="356.1" y="607.6" width="1.2" height="1.2" opacity="0.45" transform="rotate(90 356.1 607.6)"/><rect x="359.9" y="115.5" width="0.8" height="0.8" opacity="0.52" transform="rotate(54 359.9 115.5)"/><rect x="291.6" y="98.6" width="0.8" height="0.8" opacity="0.50" transform="rotate(37 291.6 98.6)"/><rect x="142.7" y="148.0" width="1.6" height="1.6" opacity="0.35" transform="rotate(42 142.7 148.0)"/><rect x="174.5" y="653.7" width="1.2" height="1.2" opacity="0.70" transform="rotate(62 174.5 653.7)"/><rect x="50.2" y="255.1" width="1.6" height="1.6" opacity="0.39" transform="rotate(55 50.2 255.1)"/><rect x="175.4" y="142.7" width="1.6" height="1.6" opacity="0.40" transform="rotate(89 175.4 142.7)"/><rect x="271.4" y="643.2" width="2.2" height="2.2" opacity="0.51" transform="rotate(86 271.4 643.2)"/><rect x="42.9" y="695.0" width="1.6" height="1.6" opacity="0.72" transform="rotate(68 42.9 695.0)"/><rect x="266.8" y="140.9" width="0.8" height="0.8" opacity="0.74" transform="rotate(86 266.8 140.9)"/><rect x="258.3" y="603.0" width="1.2" height="1.2" opacity="0.45" transform="rotate(83 258.3 603.0)"/><rect x="49.3" y="745.5" width="1.2" height="1.2" opacity="0.86" transform="rotate(82 49.3 745.5)"/><rect x="222.0" y="518.0" width="2.2" height="2.2" opacity="0.62" transform="rotate(22 222.0 518.0)"/><rect x="43.0" y="108.1" width="2.2" height="2.2" opacity="0.55" transform="rotate(34 43.0 108.1)"/><rect x="153.4" y="688.5" width="0.8" height="0.8" opacity="0.61" transform="rotate(34 153.4 688.5)"/><rect x="278.2" y="581.5" width="1.6" height="1.6" opacity="0.87" transform="rotate(57 278.2 581.5)"/><rect x="141.2" y="174.7" width="0.8" height="0.8" opacity="0.43" transform="rotate(75 141.2 174.7)"/><rect x="272.6" y="146.4" width="0.8" height="0.8" opacity="0.45" transform="rotate(24 272.6 146.4)"/><rect x="268.1" y="312.9" width="1.2" height="1.2" opacity="0.68" transform="rotate(18 268.1 312.9)"/><rect x="319.3" y="435.8" width="1.2" height="1.2" opacity="0.66" transform="rotate(25 319.3 435.8)"/><rect x="147.8" y="636.4" width="2.2" height="2.2" opacity="0.84" transform="rotate(49 147.8 636.4)"/><rect x="221.0" y="662.5" width="2.2" height="2.2" opacity="0.89" transform="rotate(87 221.0 662.5)"/><rect x="358.3" y="670.1" width="0.8" height="0.8" opacity="0.68" transform="rotate(81 358.3 670.1)"/><rect x="43.0" y="165.6" width="1.2" height="1.2" opacity="0.62" transform="rotate(67 43.0 165.6)"/><rect x="79.6" y="625.7" width="1.2" height="1.2" opacity="0.37" transform="rotate(64 79.6 625.7)"/><rect x="44.6" y="226.6" width="1.2" height="1.2" opacity="0.42" transform="rotate(11 44.6 226.6)"/><rect x="10.2" y="151.8" width="0.8" height="0.8" opacity="0.62" transform="rotate(2 10.2 151.8)"/><rect x="129.2" y="688.3" width="1.2" height="1.2" opacity="0.39" transform="rotate(76 129.2 688.3)"/><rect x="286.4" y="164.0" width="1.6" height="1.6" opacity="0.90" transform="rotate(26 286.4 164.0)"/><rect x="344.6" y="133.7" width="1.2" height="1.2" opacity="0.62" transform="rotate(13 344.6 133.7)"/><rect x="163.4" y="174.5" width="1.2" height="1.2" opacity="0.57" transform="rotate(60 163.4 174.5)"/><rect x="215.0" y="132.2" width="2.2" height="2.2" opacity="0.52" transform="rotate(59 215.0 132.2)"/><rect x="302.8" y="321.2" width="1.2" height="1.2" opacity="0.60" transform="rotate(4 302.8 321.2)"/><rect x="146.8" y="643.4" width="1.6" height="1.6" opacity="0.68" transform="rotate(28 146.8 643.4)"/><rect x="321.7" y="115.9" width="1.6" height="1.6" opacity="0.43" transform="rotate(58 321.7 115.9)"/><rect x="63.6" y="532.2" width="2.2" height="2.2" opacity="0.63" transform="rotate(81 63.6 532.2)"/><rect x="55.7" y="150.9" width="2.2" height="2.2" opacity="0.62" transform="rotate(7 55.7 150.9)"/><rect x="161.2" y="121.8" width="0.8" height="0.8" opacity="0.74" transform="rotate(6 161.2 121.8)"/><rect x="161.3" y="569.7" width="0.8" height="0.8" opacity="0.85" transform="rotate(28 161.3 569.7)"/><rect x="37.7" y="577.5" width="1.2" height="1.2" opacity="0.53" transform="rotate(14 37.7 577.5)"/><rect x="365.1" y="663.5" width="1.6" height="1.6" opacity="0.50" transform="rotate(59 365.1 663.5)"/><rect x="195.4" y="660.5" width="0.8" height="0.8" opacity="0.80" transform="rotate(80 195.4 660.5)"/><rect x="126.8" y="615.1" width="2.2" height="2.2" opacity="0.88" transform="rotate(75 126.8 615.1)"/><rect x="41.9" y="158.1" width="0.8" height="0.8" opacity="0.44" transform="rotate(4 41.9 158.1)"/><rect x="21.6" y="523.4" width="1.6" height="1.6" opacity="0.46" transform="rotate(61 21.6 523.4)"/><rect x="321.4" y="692.6" width="0.8" height="0.8" opacity="0.56" transform="rotate(77 321.4 692.6)"/><rect x="35.1" y="234.7" width="2.2" height="2.2" opacity="0.41" transform="rotate(49 35.1 234.7)"/><rect x="214.6" y="680.1" width="2.2" height="2.2" opacity="0.45" transform="rotate(49 214.6 680.1)"/><rect x="369.4" y="642.7" width="2.2" height="2.2" opacity="0.59" transform="rotate(56 369.4 642.7)"/><rect x="138.1" y="656.7" width="2.2" height="2.2" opacity="0.87" transform="rotate(5 138.1 656.7)"/><rect x="68.7" y="605.2" width="2.2" height="2.2" opacity="0.40" transform="rotate(88 68.7 605.2)"/><rect x="128.0" y="150.1" width="0.8" height="0.8" opacity="0.83" transform="rotate(6 128.0 150.1)"/><rect x="186.6" y="695.0" width="1.6" height="1.6" opacity="0.90" transform="rotate(0 186.6 695.0)"/><rect x="77.9" y="168.7" width="0.8" height="0.8" opacity="0.54" transform="rotate(39 77.9 168.7)"/><rect x="180.1" y="172.2" width="1.2" height="1.2" opacity="0.48" transform="rotate(6 180.1 172.2)"/><rect x="374.2" y="544.3" width="0.8" height="0.8" opacity="0.41" transform="rotate(36 374.2 544.3)"/><rect x="88.0" y="586.2" width="2.2" height="2.2" opacity="0.63" transform="rotate(77 88.0 586.2)"/><rect x="315.5" y="658.2" width="1.2" height="1.2" opacity="0.61" transform="rotate(79 315.5 658.2)"/><rect x="16.5" y="170.6" width="0.8" height="0.8" opacity="0.82" transform="rotate(12 16.5 170.6)"/><rect x="377.3" y="555.5" width="0.8" height="0.8" opacity="0.61" transform="rotate(28 377.3 555.5)"/><rect x="256.7" y="166.1" width="1.6" height="1.6" opacity="0.57" transform="rotate(84 256.7 166.1)"/><rect x="311.1" y="233.5" width="2.2" height="2.2" opacity="0.80" transform="rotate(26 311.1 233.5)"/><rect x="215.7" y="136.4" width="0.8" height="0.8" opacity="0.54" transform="rotate(24 215.7 136.4)"/><rect x="301.4" y="739.1" width="1.6" height="1.6" opacity="0.58" transform="rotate(82 301.4 739.1)"/><rect x="242.3" y="111.4" width="1.6" height="1.6" opacity="0.81" transform="rotate(7 242.3 111.4)"/><rect x="94.5" y="649.5" width="1.6" height="1.6" opacity="0.47" transform="rotate(21 94.5 649.5)"/><rect x="290.5" y="617.5" width="2.2" height="2.2" opacity="0.86" transform="rotate(68 290.5 617.5)"/><rect x="147.1" y="152.9" width="2.2" height="2.2" opacity="0.62" transform="rotate(52 147.1 152.9)"/><rect x="398.9" y="736.2" width="1.6" height="1.6" opacity="0.88" transform="rotate(2 398.9 736.2)"/><rect x="357.0" y="532.8" width="1.2" height="1.2" opacity="0.51" transform="rotate(66 357.0 532.8)"/><rect x="255.7" y="94.1" width="1.2" height="1.2" opacity="0.50" transform="rotate(55 255.7 94.1)"/><rect x="137.9" y="164.2" width="1.6" height="1.6" opacity="0.43" transform="rotate(56 137.9 164.2)"/><rect x="363.4" y="649.9" width="1.2" height="1.2" opacity="0.43" transform="rotate(89 363.4 649.9)"/><rect x="390.6" y="698.2" width="1.6" height="1.6" opacity="0.87" transform="rotate(55 390.6 698.2)"/><rect x="376.0" y="652.7" width="1.2" height="1.2" opacity="0.55" transform="rotate(36 376.0 652.7)"/><rect x="11.8" y="643.6" width="1.6" height="1.6" opacity="0.79" transform="rotate(38 11.8 643.6)"/><rect x="372.1" y="582.0" width="0.8" height="0.8" opacity="0.42" transform="rotate(67 372.1 582.0)"/><rect x="214.3" y="546.6" width="0.8" height="0.8" opacity="0.35" transform="rotate(59 214.3 546.6)"/><rect x="391.7" y="680.7" width="0.8" height="0.8" opacity="0.62" transform="rotate(30 391.7 680.7)"/><rect x="110.7" y="180.4" width="0.8" height="0.8" opacity="0.68" transform="rotate(12 110.7 180.4)"/><rect x="124.6" y="197.8" width="2.2" height="2.2" opacity="0.58" transform="rotate(33 124.6 197.8)"/><rect x="17.6" y="648.7" width="1.2" height="1.2" opacity="0.85" transform="rotate(72 17.6 648.7)"/><rect x="381.4" y="604.4" width="2.2" height="2.2" opacity="0.63" transform="rotate(43 381.4 604.4)"/><rect x="111.8" y="546.9" width="0.8" height="0.8" opacity="0.62" transform="rotate(7 111.8 546.9)"/><rect x="187.0" y="532.4" width="2.2" height="2.2" opacity="0.55" transform="rotate(80 187.0 532.4)"/><rect x="117.5" y="537.4" width="1.2" height="1.2" opacity="0.90" transform="rotate(70 117.5 537.4)"/><rect x="163.3" y="125.2" width="2.2" height="2.2" opacity="0.50" transform="rotate(32 163.3 125.2)"/><rect x="113.2" y="423.8" width="1.6" height="1.6" opacity="0.43" transform="rotate(4 113.2 423.8)"/><rect x="194.2" y="184.4" width="2.2" height="2.2" opacity="0.86" transform="rotate(78 194.2 184.4)"/><rect x="12.2" y="661.7" width="0.8" height="0.8" opacity="0.62" transform="rotate(35 12.2 661.7)"/><rect x="41.0" y="670.2" width="1.6" height="1.6" opacity="0.37" transform="rotate(62 41.0 670.2)"/><rect x="78.0" y="736.6" width="1.2" height="1.2" opacity="0.71" transform="rotate(50 78.0 736.6)"/><rect x="19.7" y="629.3" width="0.8" height="0.8" opacity="0.87" transform="rotate(40 19.7 629.3)"/><rect x="222.1" y="28.4" width="2.2" height="2.2" opacity="0.49" transform="rotate(10 222.1 28.4)"/><rect x="91.9" y="160.0" width="0.8" height="0.8" opacity="0.73" transform="rotate(14 91.9 160.0)"/><rect x="252.4" y="171.8" width="0.8" height="0.8" opacity="0.87" transform="rotate(88 252.4 171.8)"/><rect x="172.5" y="188.4" width="2.2" height="2.2" opacity="0.50" transform="rotate(69 172.5 188.4)"/><rect x="69.9" y="138.7" width="1.2" height="1.2" opacity="0.43" transform="rotate(90 69.9 138.7)"/><rect x="276.0" y="576.7" width="2.2" height="2.2" opacity="0.71" transform="rotate(18 276.0 576.7)"/><rect x="21.8" y="607.6" width="1.2" height="1.2" opacity="0.52" transform="rotate(83 21.8 607.6)"/><rect x="349.9" y="534.9" width="1.2" height="1.2" opacity="0.64" transform="rotate(48 349.9 534.9)"/><rect x="173.3" y="108.2" width="0.8" height="0.8" opacity="0.50" transform="rotate(16 173.3 108.2)"/><rect x="58.1" y="102.7" width="1.6" height="1.6" opacity="0.87" transform="rotate(77 58.1 102.7)"/><rect x="373.8" y="90.7" width="1.6" height="1.6" opacity="0.90" transform="rotate(61 373.8 90.7)"/><rect x="25.7" y="584.6" width="2.2" height="2.2" opacity="0.41" transform="rotate(40 25.7 584.6)"/><rect x="8.5" y="276.3" width="2.2" height="2.2" opacity="0.66" transform="rotate(59 8.5 276.3)"/><rect x="176.9" y="658.1" width="2.2" height="2.2" opacity="0.46" transform="rotate(76 176.9 658.1)"/><rect x="373.1" y="686.4" width="1.2" height="1.2" opacity="0.52" transform="rotate(21 373.1 686.4)"/><rect x="106.4" y="628.2" width="0.8" height="0.8" opacity="0.68" transform="rotate(7 106.4 628.2)"/><rect x="245.8" y="142.3" width="0.8" height="0.8" opacity="0.44" transform="rotate(15 245.8 142.3)"/><rect x="396.6" y="548.4" width="1.6" height="1.6" opacity="0.40" transform="rotate(69 396.6 548.4)"/><rect x="130.3" y="472.4" width="1.2" height="1.2" opacity="0.53" transform="rotate(64 130.3 472.4)"/><rect x="254.7" y="663.2" width="1.6" height="1.6" opacity="0.82" transform="rotate(43 254.7 663.2)"/><rect x="390.4" y="636.8" width="1.2" height="1.2" opacity="0.42" transform="rotate(64 390.4 636.8)"/><rect x="292.9" y="564.1" width="1.2" height="1.2" opacity="0.51" transform="rotate(34 292.9 564.1)"/><rect x="51.9" y="267.6" width="1.2" height="1.2" opacity="0.89" transform="rotate(67 51.9 267.6)"/><rect x="397.8" y="41.3" width="2.2" height="2.2" opacity="0.58" transform="rotate(78 397.8 41.3)"/><rect x="23.7" y="686.9" width="2.2" height="2.2" opacity="0.47" transform="rotate(9 23.7 686.9)"/><rect x="205.6" y="615.0" width="2.2" height="2.2" opacity="0.84" transform="rotate(55 205.6 615.0)"/><rect x="284.5" y="289.2" width="1.6" height="1.6" opacity="0.55" transform="rotate(47 284.5 289.2)"/><rect x="175.7" y="726.3" width="0.8" height="0.8" opacity="0.67" transform="rotate(18 175.7 726.3)"/><rect x="88.0" y="643.4" width="0.8" height="0.8" opacity="0.43" transform="rotate(10 88.0 643.4)"/><rect x="128.3" y="558.3" width="0.8" height="0.8" opacity="0.37" transform="rotate(40 128.3 558.3)"/><rect x="295.0" y="662.7" width="1.2" height="1.2" opacity="0.59" transform="rotate(87 295.0 662.7)"/><rect x="203.8" y="182.8" width="1.2" height="1.2" opacity="0.61" transform="rotate(39 203.8 182.8)"/><rect x="221.1" y="620.6" width="1.2" height="1.2" opacity="0.68" transform="rotate(10 221.1 620.6)"/><rect x="11.2" y="281.0" width="0.8" height="0.8" opacity="0.62" transform="rotate(23 11.2 281.0)"/><rect x="109.7" y="311.0" width="2.2" height="2.2" opacity="0.67" transform="rotate(84 109.7 311.0)"/><rect x="174.5" y="618.7" width="0.8" height="0.8" opacity="0.39" transform="rotate(41 174.5 618.7)"/><rect x="340.0" y="122.4" width="2.2" height="2.2" opacity="0.70" transform="rotate(12 340.0 122.4)"/><rect x="257.7" y="689.3" width="1.2" height="1.2" opacity="0.84" transform="rotate(25 257.7 689.3)"/><rect x="383.2" y="41.5" width="0.8" height="0.8" opacity="0.85" transform="rotate(65 383.2 41.5)"/><rect x="229.6" y="538.5" width="1.2" height="1.2" opacity="0.80" transform="rotate(68 229.6 538.5)"/><rect x="113.8" y="785.7" width="1.2" height="1.2" opacity="0.46" transform="rotate(38 113.8 785.7)"/><rect x="359.9" y="622.0" width="1.6" height="1.6" opacity="0.69" transform="rotate(45 359.9 622.0)"/><rect x="307.5" y="691.9" width="1.2" height="1.2" opacity="0.60" transform="rotate(55 307.5 691.9)"/><rect x="251.9" y="654.4" width="1.2" height="1.2" opacity="0.45" transform="rotate(13 251.9 654.4)"/><rect x="47.9" y="730.9" width="2.2" height="2.2" opacity="0.81" transform="rotate(40 47.9 730.9)"/><rect x="301.9" y="562.7" width="1.2" height="1.2" opacity="0.56" transform="rotate(87 301.9 562.7)"/><rect x="94.7" y="126.7" width="1.2" height="1.2" opacity="0.45" transform="rotate(32 94.7 126.7)"/><rect x="105.3" y="672.5" width="1.6" height="1.6" opacity="0.75" transform="rotate(26 105.3 672.5)"/><rect x="121.5" y="547.3" width="1.2" height="1.2" opacity="0.49" transform="rotate(89 121.5 547.3)"/><rect x="86.2" y="597.1" width="1.2" height="1.2" opacity="0.45" transform="rotate(67 86.2 597.1)"/><rect x="239.4" y="339.6" width="1.2" height="1.2" opacity="0.70" transform="rotate(56 239.4 339.6)"/><rect x="22.4" y="680.8" width="2.2" height="2.2" opacity="0.62" transform="rotate(74 22.4 680.8)"/><rect x="107.4" y="619.9" width="2.2" height="2.2" opacity="0.47" transform="rotate(64 107.4 619.9)"/><rect x="138.4" y="796.4" width="2.2" height="2.2" opacity="0.77" transform="rotate(14 138.4 796.4)"/><rect x="135.5" y="585.9" width="1.6" height="1.6" opacity="0.41" transform="rotate(67 135.5 585.9)"/><rect x="340.3" y="577.8" width="1.2" height="1.2" opacity="0.82" transform="rotate(57 340.3 577.8)"/><rect x="197.1" y="662.5" width="1.2" height="1.2" opacity="0.69" transform="rotate(89 197.1 662.5)"/><rect x="233.7" y="671.0" width="1.6" height="1.6" opacity="0.65" transform="rotate(52 233.7 671.0)"/><rect x="369.5" y="648.1" width="1.6" height="1.6" opacity="0.58" transform="rotate(47 369.5 648.1)"/><rect x="99.9" y="599.8" width="2.2" height="2.2" opacity="0.74" transform="rotate(41 99.9 599.8)"/><rect x="127.9" y="602.5" width="1.2" height="1.2" opacity="0.65" transform="rotate(59 127.9 602.5)"/><rect x="363.2" y="585.3" width="1.6" height="1.6" opacity="0.41" transform="rotate(7 363.2 585.3)"/><rect x="280.7" y="132.7" width="1.2" height="1.2" opacity="0.42" transform="rotate(70 280.7 132.7)"/><rect x="369.3" y="176.9" width="1.6" height="1.6" opacity="0.57" transform="rotate(8 369.3 176.9)"/><rect x="110.5" y="251.4" width="1.6" height="1.6" opacity="0.41" transform="rotate(14 110.5 251.4)"/><rect x="148.6" y="118.0" width="1.6" height="1.6" opacity="0.88" transform="rotate(23 148.6 118.0)"/><rect x="228.5" y="656.0" width="1.2" height="1.2" opacity="0.72" transform="rotate(31 228.5 656.0)"/><rect x="316.3" y="676.0" width="0.8" height="0.8" opacity="0.40" transform="rotate(90 316.3 676.0)"/><rect x="300.2" y="552.5" width="2.2" height="2.2" opacity="0.53" transform="rotate(14 300.2 552.5)"/><rect x="331.4" y="622.8" width="0.8" height="0.8" opacity="0.72" transform="rotate(34 331.4 622.8)"/><rect x="149.0" y="617.0" width="2.2" height="2.2" opacity="0.63" transform="rotate(87 149.0 617.0)"/><rect x="391.2" y="344.0" width="1.6" height="1.6" opacity="0.65" transform="rotate(74 391.2 344.0)"/><rect x="61.5" y="25.2" width="2.2" height="2.2" opacity="0.70" transform="rotate(27 61.5 25.2)"/><rect x="202.0" y="625.3" width="1.6" height="1.6" opacity="0.49" transform="rotate(80 202.0 625.3)"/><rect x="81.1" y="624.3" width="0.8" height="0.8" opacity="0.62" transform="rotate(36 81.1 624.3)"/><rect x="46.7" y="563.7" width="1.2" height="1.2" opacity="0.49" transform="rotate(11 46.7 563.7)"/><rect x="353.7" y="103.8" width="0.8" height="0.8" opacity="0.73" transform="rotate(80 353.7 103.8)"/><rect x="283.2" y="442.3" width="2.2" height="2.2" opacity="0.49" transform="rotate(89 283.2 442.3)"/><rect x="28.0" y="158.2" width="2.2" height="2.2" opacity="0.44" transform="rotate(4 28.0 158.2)"/><rect x="207.3" y="639.5" width="1.6" height="1.6" opacity="0.41" transform="rotate(27 207.3 639.5)"/><rect x="4.6" y="428.5" width="1.6" height="1.6" opacity="0.69" transform="rotate(56 4.6 428.5)"/><rect x="94.6" y="4.6" width="1.2" height="1.2" opacity="0.48" transform="rotate(53 94.6 4.6)"/><rect x="38.4" y="252.6" width="0.8" height="0.8" opacity="0.65" transform="rotate(76 38.4 252.6)"/><rect x="116.0" y="532.5" width="0.8" height="0.8" opacity="0.67" transform="rotate(28 116.0 532.5)"/><rect x="181.6" y="581.1" width="2.2" height="2.2" opacity="0.71" transform="rotate(26 181.6 581.1)"/><rect x="254.7" y="640.0" width="1.2" height="1.2" opacity="0.79" transform="rotate(64 254.7 640.0)"/><rect x="113.6" y="183.9" width="1.2" height="1.2" opacity="0.59" transform="rotate(16 113.6 183.9)"/><rect x="399.8" y="625.1" width="1.6" height="1.6" opacity="0.64" transform="rotate(37 399.8 625.1)"/><rect x="29.3" y="96.8" width="1.2" height="1.2" opacity="0.76" transform="rotate(53 29.3 96.8)"/><rect x="4.6" y="137.4" width="0.8" height="0.8" opacity="0.38" transform="rotate(65 4.6 137.4)"/><rect x="362.3" y="38.3" width="1.6" height="1.6" opacity="0.52" transform="rotate(60 362.3 38.3)"/><rect x="120.2" y="244.0" width="1.2" height="1.2" opacity="0.52" transform="rotate(72 120.2 244.0)"/><rect x="162.3" y="155.0" width="0.8" height="0.8" opacity="0.88" transform="rotate(24 162.3 155.0)"/><rect x="33.4" y="604.5" width="1.2" height="1.2" opacity="0.70" transform="rotate(10 33.4 604.5)"/><rect x="205.0" y="696.6" width="0.8" height="0.8" opacity="0.62" transform="rotate(46 205.0 696.6)"/><rect x="370.5" y="337.4" width="1.6" height="1.6" opacity="0.66" transform="rotate(50 370.5 337.4)"/><rect x="186.2" y="481.3" width="0.8" height="0.8" opacity="0.53" transform="rotate(61 186.2 481.3)"/><rect x="314.7" y="677.3" width="1.2" height="1.2" opacity="0.55" transform="rotate(83 314.7 677.3)"/></g></svg><i class="sheen"></i><i class="hk"></i></div></div><div class="fu" id="fuR"><div class="fu-in"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fw2" x2="0" y2="1"><stop offset="0" stop-color="#f8f1eb"/><stop offset="1" stop-color="#f0e4dc"/></linearGradient><linearGradient id="fg2" x1="0" x2="1" y2=".4"><stop offset="0" stop-color="#f3e0a6"/><stop offset=".45" stop-color="#d6b062"/><stop offset=".7" stop-color="#ecd396"/><stop offset="1" stop-color="#c79f52"/></linearGradient><pattern id="sgh2" width="24" height="12" patternUnits="userSpaceOnUse"><g fill="#f5ece6" stroke="#c6a497" stroke-width=".6" stroke-opacity=".9"><circle cx="0" cy="0" r="12"/><circle cx="0" cy="0" r="9"/><circle cx="0" cy="0" r="6"/><circle cx="0" cy="0" r="3"/><circle cx="24" cy="0" r="12"/><circle cx="24" cy="0" r="9"/><circle cx="24" cy="0" r="6"/><circle cx="24" cy="0" r="3"/><circle cx="12" cy="6" r="12"/><circle cx="12" cy="6" r="9"/><circle cx="12" cy="6" r="6"/><circle cx="12" cy="6" r="3"/><circle cx="0" cy="12" r="12"/><circle cx="0" cy="12" r="9"/><circle cx="0" cy="12" r="6"/><circle cx="0" cy="12" r="3"/><circle cx="24" cy="12" r="12"/><circle cx="24" cy="12" r="9"/><circle cx="24" cy="12" r="6"/><circle cx="24" cy="12" r="3"/></g></pattern></defs><rect width="400" height="800" fill="url(#fw2)"/><rect width="400" height="800" fill="url(#sgh2)" opacity=".75"/><g fill="url(#fg2)" stroke="#b8904a" stroke-width=".8" stroke-opacity=".6" opacity=".88"><path d="M-10 118Q30 96 78 112T170 104Q210 92 250 108T340 100Q380 92 410 104V156Q372 172 330 160T236 166Q196 178 150 164T60 168Q20 176-10 162Z"/><path d="M150 560Q190 538 236 552T322 546Q364 536 410 548V598Q366 614 322 602T232 608Q190 620 150 606Q122 596 132 578Q138 566 150 560Z"/><path d="M-10 640Q24 624 64 636T140 632Q170 626 186 640Q196 652 182 664Q164 676 132 670T54 676Q18 684-10 672Z"/></g><g fill="#d9b566"><rect x="237.1" y="543.0" width="2.2" height="2.2" opacity="0.69" transform="rotate(8 237.1 543.0)"/><rect x="363.5" y="136.9" width="1.2" height="1.2" opacity="0.46" transform="rotate(60 363.5 136.9)"/><rect x="158.9" y="688.8" width="1.2" height="1.2" opacity="0.70" transform="rotate(66 158.9 688.8)"/><rect x="296.5" y="537.1" width="0.8" height="0.8" opacity="0.44" transform="rotate(75 296.5 537.1)"/><rect x="120.5" y="93.1" width="1.6" height="1.6" opacity="0.61" transform="rotate(49 120.5 93.1)"/><rect x="158.0" y="640.7" width="2.2" height="2.2" opacity="0.88" transform="rotate(17 158.0 640.7)"/><rect x="39.0" y="622.2" width="1.2" height="1.2" opacity="0.49" transform="rotate(86 39.0 622.2)"/><rect x="311.6" y="684.2" width="2.2" height="2.2" opacity="0.63" transform="rotate(49 311.6 684.2)"/><rect x="213.6" y="646.7" width="1.2" height="1.2" opacity="0.85" transform="rotate(87 213.6 646.7)"/><rect x="342.6" y="189.1" width="1.2" height="1.2" opacity="0.73" transform="rotate(41 342.6 189.1)"/><rect x="285.5" y="111.1" width="1.6" height="1.6" opacity="0.51" transform="rotate(8 285.5 111.1)"/><rect x="341.6" y="791.8" width="0.8" height="0.8" opacity="0.54" transform="rotate(8 341.6 791.8)"/><rect x="358.8" y="16.1" width="2.2" height="2.2" opacity="0.77" transform="rotate(15 358.8 16.1)"/><rect x="242.0" y="166.2" width="2.2" height="2.2" opacity="0.75" transform="rotate(42 242.0 166.2)"/><rect x="202.2" y="699.9" width="1.6" height="1.6" opacity="0.35" transform="rotate(13 202.2 699.9)"/><rect x="379.6" y="187.1" width="1.6" height="1.6" opacity="0.69" transform="rotate(19 379.6 187.1)"/><rect x="392.0" y="124.0" width="1.6" height="1.6" opacity="0.88" transform="rotate(48 392.0 124.0)"/><rect x="184.2" y="416.1" width="0.8" height="0.8" opacity="0.69" transform="rotate(64 184.2 416.1)"/><rect x="172.5" y="674.8" width="1.2" height="1.2" opacity="0.87" transform="rotate(55 172.5 674.8)"/><rect x="208.5" y="659.4" width="0.8" height="0.8" opacity="0.78" transform="rotate(74 208.5 659.4)"/><rect x="8.0" y="665.4" width="1.2" height="1.2" opacity="0.38" transform="rotate(80 8.0 665.4)"/><rect x="186.5" y="671.1" width="1.6" height="1.6" opacity="0.68" transform="rotate(35 186.5 671.1)"/><rect x="8.9" y="48.5" width="0.8" height="0.8" opacity="0.88" transform="rotate(32 8.9 48.5)"/><rect x="119.5" y="481.2" width="1.2" height="1.2" opacity="0.55" transform="rotate(40 119.5 481.2)"/><rect x="337.5" y="633.8" width="2.2" height="2.2" opacity="0.41" transform="rotate(3 337.5 633.8)"/><rect x="124.0" y="552.3" width="1.6" height="1.6" opacity="0.48" transform="rotate(23 124.0 552.3)"/><rect x="259.8" y="77.6" width="1.6" height="1.6" opacity="0.87" transform="rotate(86 259.8 77.6)"/><rect x="175.4" y="615.6" width="1.2" height="1.2" opacity="0.39" transform="rotate(83 175.4 615.6)"/><rect x="354.0" y="575.1" width="1.2" height="1.2" opacity="0.78" transform="rotate(4 354.0 575.1)"/><rect x="126.1" y="613.6" width="1.2" height="1.2" opacity="0.83" transform="rotate(43 126.1 613.6)"/><rect x="322.5" y="124.5" width="1.2" height="1.2" opacity="0.58" transform="rotate(66 322.5 124.5)"/><rect x="185.9" y="667.1" width="1.6" height="1.6" opacity="0.58" transform="rotate(52 185.9 667.1)"/><rect x="368.2" y="105.6" width="0.8" height="0.8" opacity="0.61" transform="rotate(79 368.2 105.6)"/><rect x="223.5" y="788.6" width="1.2" height="1.2" opacity="0.37" transform="rotate(58 223.5 788.6)"/><rect x="217.5" y="690.1" width="0.8" height="0.8" opacity="0.82" transform="rotate(36 217.5 690.1)"/><rect x="324.1" y="94.5" width="1.2" height="1.2" opacity="0.84" transform="rotate(55 324.1 94.5)"/><rect x="5.3" y="164.5" width="1.2" height="1.2" opacity="0.63" transform="rotate(30 5.3 164.5)"/><rect x="210.0" y="131.4" width="0.8" height="0.8" opacity="0.54" transform="rotate(32 210.0 131.4)"/><rect x="324.6" y="49.1" width="1.2" height="1.2" opacity="0.46" transform="rotate(68 324.6 49.1)"/><rect x="68.5" y="169.2" width="1.2" height="1.2" opacity="0.80" transform="rotate(0 68.5 169.2)"/><rect x="251.4" y="690.0" width="0.8" height="0.8" opacity="0.77" transform="rotate(31 251.4 690.0)"/><rect x="247.2" y="656.8" width="0.8" height="0.8" opacity="0.61" transform="rotate(0 247.2 656.8)"/><rect x="310.1" y="94.6" width="0.8" height="0.8" opacity="0.39" transform="rotate(4 310.1 94.6)"/><rect x="206.2" y="139.0" width="1.2" height="1.2" opacity="0.52" transform="rotate(44 206.2 139.0)"/><rect x="258.8" y="469.3" width="1.6" height="1.6" opacity="0.50" transform="rotate(42 258.8 469.3)"/><rect x="49.5" y="444.4" width="2.2" height="2.2" opacity="0.79" transform="rotate(72 49.5 444.4)"/><rect x="17.2" y="576.1" width="2.2" height="2.2" opacity="0.70" transform="rotate(5 17.2 576.1)"/><rect x="21.2" y="502.0" width="1.6" height="1.6" opacity="0.58" transform="rotate(88 21.2 502.0)"/><rect x="184.3" y="196.1" width="1.6" height="1.6" opacity="0.73" transform="rotate(9 184.3 196.1)"/><rect x="89.8" y="104.3" width="0.8" height="0.8" opacity="0.87" transform="rotate(47 89.8 104.3)"/><rect x="48.6" y="672.1" width="2.2" height="2.2" opacity="0.72" transform="rotate(40 48.6 672.1)"/><rect x="324.6" y="161.7" width="2.2" height="2.2" opacity="0.43" transform="rotate(49 324.6 161.7)"/><rect x="210.9" y="146.4" width="2.2" height="2.2" opacity="0.45" transform="rotate(3 210.9 146.4)"/><rect x="336.6" y="620.9" width="0.8" height="0.8" opacity="0.72" transform="rotate(89 336.6 620.9)"/><rect x="231.6" y="681.9" width="0.8" height="0.8" opacity="0.90" transform="rotate(72 231.6 681.9)"/><rect x="42.7" y="604.9" width="0.8" height="0.8" opacity="0.65" transform="rotate(72 42.7 604.9)"/><rect x="331.2" y="554.2" width="1.2" height="1.2" opacity="0.71" transform="rotate(58 331.2 554.2)"/><rect x="101.2" y="479.6" width="1.6" height="1.6" opacity="0.66" transform="rotate(10 101.2 479.6)"/><rect x="200.1" y="778.4" width="2.2" height="2.2" opacity="0.81" transform="rotate(20 200.1 778.4)"/><rect x="276.3" y="604.9" width="2.2" height="2.2" opacity="0.44" transform="rotate(51 276.3 604.9)"/><rect x="65.0" y="579.8" width="2.2" height="2.2" opacity="0.85" transform="rotate(66 65.0 579.8)"/><rect x="234.6" y="686.5" width="1.2" height="1.2" opacity="0.50" transform="rotate(25 234.6 686.5)"/><rect x="234.2" y="561.5" width="1.2" height="1.2" opacity="0.82" transform="rotate(68 234.2 561.5)"/><rect x="268.6" y="687.0" width="1.6" height="1.6" opacity="0.84" transform="rotate(39 268.6 687.0)"/><rect x="107.2" y="170.4" width="1.2" height="1.2" opacity="0.44" transform="rotate(46 107.2 170.4)"/><rect x="128.8" y="607.4" width="1.2" height="1.2" opacity="0.58" transform="rotate(89 128.8 607.4)"/><rect x="280.6" y="164.6" width="0.8" height="0.8" opacity="0.61" transform="rotate(9 280.6 164.6)"/><rect x="313.2" y="705.5" width="0.8" height="0.8" opacity="0.61" transform="rotate(29 313.2 705.5)"/><rect x="259.3" y="607.7" width="0.8" height="0.8" opacity="0.88" transform="rotate(32 259.3 607.7)"/><rect x="356.1" y="607.6" width="1.2" height="1.2" opacity="0.45" transform="rotate(90 356.1 607.6)"/><rect x="359.9" y="115.5" width="0.8" height="0.8" opacity="0.52" transform="rotate(54 359.9 115.5)"/><rect x="291.6" y="98.6" width="0.8" height="0.8" opacity="0.50" transform="rotate(37 291.6 98.6)"/><rect x="142.7" y="148.0" width="1.6" height="1.6" opacity="0.35" transform="rotate(42 142.7 148.0)"/><rect x="174.5" y="653.7" width="1.2" height="1.2" opacity="0.70" transform="rotate(62 174.5 653.7)"/><rect x="50.2" y="255.1" width="1.6" height="1.6" opacity="0.39" transform="rotate(55 50.2 255.1)"/><rect x="175.4" y="142.7" width="1.6" height="1.6" opacity="0.40" transform="rotate(89 175.4 142.7)"/><rect x="271.4" y="643.2" width="2.2" height="2.2" opacity="0.51" transform="rotate(86 271.4 643.2)"/><rect x="42.9" y="695.0" width="1.6" height="1.6" opacity="0.72" transform="rotate(68 42.9 695.0)"/><rect x="266.8" y="140.9" width="0.8" height="0.8" opacity="0.74" transform="rotate(86 266.8 140.9)"/><rect x="258.3" y="603.0" width="1.2" height="1.2" opacity="0.45" transform="rotate(83 258.3 603.0)"/><rect x="49.3" y="745.5" width="1.2" height="1.2" opacity="0.86" transform="rotate(82 49.3 745.5)"/><rect x="222.0" y="518.0" width="2.2" height="2.2" opacity="0.62" transform="rotate(22 222.0 518.0)"/><rect x="43.0" y="108.1" width="2.2" height="2.2" opacity="0.55" transform="rotate(34 43.0 108.1)"/><rect x="153.4" y="688.5" width="0.8" height="0.8" opacity="0.61" transform="rotate(34 153.4 688.5)"/><rect x="278.2" y="581.5" width="1.6" height="1.6" opacity="0.87" transform="rotate(57 278.2 581.5)"/><rect x="141.2" y="174.7" width="0.8" height="0.8" opacity="0.43" transform="rotate(75 141.2 174.7)"/><rect x="272.6" y="146.4" width="0.8" height="0.8" opacity="0.45" transform="rotate(24 272.6 146.4)"/><rect x="268.1" y="312.9" width="1.2" height="1.2" opacity="0.68" transform="rotate(18 268.1 312.9)"/><rect x="319.3" y="435.8" width="1.2" height="1.2" opacity="0.66" transform="rotate(25 319.3 435.8)"/><rect x="147.8" y="636.4" width="2.2" height="2.2" opacity="0.84" transform="rotate(49 147.8 636.4)"/><rect x="221.0" y="662.5" width="2.2" height="2.2" opacity="0.89" transform="rotate(87 221.0 662.5)"/><rect x="358.3" y="670.1" width="0.8" height="0.8" opacity="0.68" transform="rotate(81 358.3 670.1)"/><rect x="43.0" y="165.6" width="1.2" height="1.2" opacity="0.62" transform="rotate(67 43.0 165.6)"/><rect x="79.6" y="625.7" width="1.2" height="1.2" opacity="0.37" transform="rotate(64 79.6 625.7)"/><rect x="44.6" y="226.6" width="1.2" height="1.2" opacity="0.42" transform="rotate(11 44.6 226.6)"/><rect x="10.2" y="151.8" width="0.8" height="0.8" opacity="0.62" transform="rotate(2 10.2 151.8)"/><rect x="129.2" y="688.3" width="1.2" height="1.2" opacity="0.39" transform="rotate(76 129.2 688.3)"/><rect x="286.4" y="164.0" width="1.6" height="1.6" opacity="0.90" transform="rotate(26 286.4 164.0)"/><rect x="344.6" y="133.7" width="1.2" height="1.2" opacity="0.62" transform="rotate(13 344.6 133.7)"/><rect x="163.4" y="174.5" width="1.2" height="1.2" opacity="0.57" transform="rotate(60 163.4 174.5)"/><rect x="215.0" y="132.2" width="2.2" height="2.2" opacity="0.52" transform="rotate(59 215.0 132.2)"/><rect x="302.8" y="321.2" width="1.2" height="1.2" opacity="0.60" transform="rotate(4 302.8 321.2)"/><rect x="146.8" y="643.4" width="1.6" height="1.6" opacity="0.68" transform="rotate(28 146.8 643.4)"/><rect x="321.7" y="115.9" width="1.6" height="1.6" opacity="0.43" transform="rotate(58 321.7 115.9)"/><rect x="63.6" y="532.2" width="2.2" height="2.2" opacity="0.63" transform="rotate(81 63.6 532.2)"/><rect x="55.7" y="150.9" width="2.2" height="2.2" opacity="0.62" transform="rotate(7 55.7 150.9)"/><rect x="161.2" y="121.8" width="0.8" height="0.8" opacity="0.74" transform="rotate(6 161.2 121.8)"/><rect x="161.3" y="569.7" width="0.8" height="0.8" opacity="0.85" transform="rotate(28 161.3 569.7)"/><rect x="37.7" y="577.5" width="1.2" height="1.2" opacity="0.53" transform="rotate(14 37.7 577.5)"/><rect x="365.1" y="663.5" width="1.6" height="1.6" opacity="0.50" transform="rotate(59 365.1 663.5)"/><rect x="195.4" y="660.5" width="0.8" height="0.8" opacity="0.80" transform="rotate(80 195.4 660.5)"/><rect x="126.8" y="615.1" width="2.2" height="2.2" opacity="0.88" transform="rotate(75 126.8 615.1)"/><rect x="41.9" y="158.1" width="0.8" height="0.8" opacity="0.44" transform="rotate(4 41.9 158.1)"/><rect x="21.6" y="523.4" width="1.6" height="1.6" opacity="0.46" transform="rotate(61 21.6 523.4)"/><rect x="321.4" y="692.6" width="0.8" height="0.8" opacity="0.56" transform="rotate(77 321.4 692.6)"/><rect x="35.1" y="234.7" width="2.2" height="2.2" opacity="0.41" transform="rotate(49 35.1 234.7)"/><rect x="214.6" y="680.1" width="2.2" height="2.2" opacity="0.45" transform="rotate(49 214.6 680.1)"/><rect x="369.4" y="642.7" width="2.2" height="2.2" opacity="0.59" transform="rotate(56 369.4 642.7)"/><rect x="138.1" y="656.7" width="2.2" height="2.2" opacity="0.87" transform="rotate(5 138.1 656.7)"/><rect x="68.7" y="605.2" width="2.2" height="2.2" opacity="0.40" transform="rotate(88 68.7 605.2)"/><rect x="128.0" y="150.1" width="0.8" height="0.8" opacity="0.83" transform="rotate(6 128.0 150.1)"/><rect x="186.6" y="695.0" width="1.6" height="1.6" opacity="0.90" transform="rotate(0 186.6 695.0)"/><rect x="77.9" y="168.7" width="0.8" height="0.8" opacity="0.54" transform="rotate(39 77.9 168.7)"/><rect x="180.1" y="172.2" width="1.2" height="1.2" opacity="0.48" transform="rotate(6 180.1 172.2)"/><rect x="374.2" y="544.3" width="0.8" height="0.8" opacity="0.41" transform="rotate(36 374.2 544.3)"/><rect x="88.0" y="586.2" width="2.2" height="2.2" opacity="0.63" transform="rotate(77 88.0 586.2)"/><rect x="315.5" y="658.2" width="1.2" height="1.2" opacity="0.61" transform="rotate(79 315.5 658.2)"/><rect x="16.5" y="170.6" width="0.8" height="0.8" opacity="0.82" transform="rotate(12 16.5 170.6)"/><rect x="377.3" y="555.5" width="0.8" height="0.8" opacity="0.61" transform="rotate(28 377.3 555.5)"/><rect x="256.7" y="166.1" width="1.6" height="1.6" opacity="0.57" transform="rotate(84 256.7 166.1)"/><rect x="311.1" y="233.5" width="2.2" height="2.2" opacity="0.80" transform="rotate(26 311.1 233.5)"/><rect x="215.7" y="136.4" width="0.8" height="0.8" opacity="0.54" transform="rotate(24 215.7 136.4)"/><rect x="301.4" y="739.1" width="1.6" height="1.6" opacity="0.58" transform="rotate(82 301.4 739.1)"/><rect x="242.3" y="111.4" width="1.6" height="1.6" opacity="0.81" transform="rotate(7 242.3 111.4)"/><rect x="94.5" y="649.5" width="1.6" height="1.6" opacity="0.47" transform="rotate(21 94.5 649.5)"/><rect x="290.5" y="617.5" width="2.2" height="2.2" opacity="0.86" transform="rotate(68 290.5 617.5)"/><rect x="147.1" y="152.9" width="2.2" height="2.2" opacity="0.62" transform="rotate(52 147.1 152.9)"/><rect x="398.9" y="736.2" width="1.6" height="1.6" opacity="0.88" transform="rotate(2 398.9 736.2)"/><rect x="357.0" y="532.8" width="1.2" height="1.2" opacity="0.51" transform="rotate(66 357.0 532.8)"/><rect x="255.7" y="94.1" width="1.2" height="1.2" opacity="0.50" transform="rotate(55 255.7 94.1)"/><rect x="137.9" y="164.2" width="1.6" height="1.6" opacity="0.43" transform="rotate(56 137.9 164.2)"/><rect x="363.4" y="649.9" width="1.2" height="1.2" opacity="0.43" transform="rotate(89 363.4 649.9)"/><rect x="390.6" y="698.2" width="1.6" height="1.6" opacity="0.87" transform="rotate(55 390.6 698.2)"/><rect x="376.0" y="652.7" width="1.2" height="1.2" opacity="0.55" transform="rotate(36 376.0 652.7)"/><rect x="11.8" y="643.6" width="1.6" height="1.6" opacity="0.79" transform="rotate(38 11.8 643.6)"/><rect x="372.1" y="582.0" width="0.8" height="0.8" opacity="0.42" transform="rotate(67 372.1 582.0)"/><rect x="214.3" y="546.6" width="0.8" height="0.8" opacity="0.35" transform="rotate(59 214.3 546.6)"/><rect x="391.7" y="680.7" width="0.8" height="0.8" opacity="0.62" transform="rotate(30 391.7 680.7)"/><rect x="110.7" y="180.4" width="0.8" height="0.8" opacity="0.68" transform="rotate(12 110.7 180.4)"/><rect x="124.6" y="197.8" width="2.2" height="2.2" opacity="0.58" transform="rotate(33 124.6 197.8)"/><rect x="17.6" y="648.7" width="1.2" height="1.2" opacity="0.85" transform="rotate(72 17.6 648.7)"/><rect x="381.4" y="604.4" width="2.2" height="2.2" opacity="0.63" transform="rotate(43 381.4 604.4)"/><rect x="111.8" y="546.9" width="0.8" height="0.8" opacity="0.62" transform="rotate(7 111.8 546.9)"/><rect x="187.0" y="532.4" width="2.2" height="2.2" opacity="0.55" transform="rotate(80 187.0 532.4)"/><rect x="117.5" y="537.4" width="1.2" height="1.2" opacity="0.90" transform="rotate(70 117.5 537.4)"/><rect x="163.3" y="125.2" width="2.2" height="2.2" opacity="0.50" transform="rotate(32 163.3 125.2)"/><rect x="113.2" y="423.8" width="1.6" height="1.6" opacity="0.43" transform="rotate(4 113.2 423.8)"/><rect x="194.2" y="184.4" width="2.2" height="2.2" opacity="0.86" transform="rotate(78 194.2 184.4)"/><rect x="12.2" y="661.7" width="0.8" height="0.8" opacity="0.62" transform="rotate(35 12.2 661.7)"/><rect x="41.0" y="670.2" width="1.6" height="1.6" opacity="0.37" transform="rotate(62 41.0 670.2)"/><rect x="78.0" y="736.6" width="1.2" height="1.2" opacity="0.71" transform="rotate(50 78.0 736.6)"/><rect x="19.7" y="629.3" width="0.8" height="0.8" opacity="0.87" transform="rotate(40 19.7 629.3)"/><rect x="222.1" y="28.4" width="2.2" height="2.2" opacity="0.49" transform="rotate(10 222.1 28.4)"/><rect x="91.9" y="160.0" width="0.8" height="0.8" opacity="0.73" transform="rotate(14 91.9 160.0)"/><rect x="252.4" y="171.8" width="0.8" height="0.8" opacity="0.87" transform="rotate(88 252.4 171.8)"/><rect x="172.5" y="188.4" width="2.2" height="2.2" opacity="0.50" transform="rotate(69 172.5 188.4)"/><rect x="69.9" y="138.7" width="1.2" height="1.2" opacity="0.43" transform="rotate(90 69.9 138.7)"/><rect x="276.0" y="576.7" width="2.2" height="2.2" opacity="0.71" transform="rotate(18 276.0 576.7)"/><rect x="21.8" y="607.6" width="1.2" height="1.2" opacity="0.52" transform="rotate(83 21.8 607.6)"/><rect x="349.9" y="534.9" width="1.2" height="1.2" opacity="0.64" transform="rotate(48 349.9 534.9)"/><rect x="173.3" y="108.2" width="0.8" height="0.8" opacity="0.50" transform="rotate(16 173.3 108.2)"/><rect x="58.1" y="102.7" width="1.6" height="1.6" opacity="0.87" transform="rotate(77 58.1 102.7)"/><rect x="373.8" y="90.7" width="1.6" height="1.6" opacity="0.90" transform="rotate(61 373.8 90.7)"/><rect x="25.7" y="584.6" width="2.2" height="2.2" opacity="0.41" transform="rotate(40 25.7 584.6)"/><rect x="8.5" y="276.3" width="2.2" height="2.2" opacity="0.66" transform="rotate(59 8.5 276.3)"/><rect x="176.9" y="658.1" width="2.2" height="2.2" opacity="0.46" transform="rotate(76 176.9 658.1)"/><rect x="373.1" y="686.4" width="1.2" height="1.2" opacity="0.52" transform="rotate(21 373.1 686.4)"/><rect x="106.4" y="628.2" width="0.8" height="0.8" opacity="0.68" transform="rotate(7 106.4 628.2)"/><rect x="245.8" y="142.3" width="0.8" height="0.8" opacity="0.44" transform="rotate(15 245.8 142.3)"/><rect x="396.6" y="548.4" width="1.6" height="1.6" opacity="0.40" transform="rotate(69 396.6 548.4)"/><rect x="130.3" y="472.4" width="1.2" height="1.2" opacity="0.53" transform="rotate(64 130.3 472.4)"/><rect x="254.7" y="663.2" width="1.6" height="1.6" opacity="0.82" transform="rotate(43 254.7 663.2)"/><rect x="390.4" y="636.8" width="1.2" height="1.2" opacity="0.42" transform="rotate(64 390.4 636.8)"/><rect x="292.9" y="564.1" width="1.2" height="1.2" opacity="0.51" transform="rotate(34 292.9 564.1)"/><rect x="51.9" y="267.6" width="1.2" height="1.2" opacity="0.89" transform="rotate(67 51.9 267.6)"/><rect x="397.8" y="41.3" width="2.2" height="2.2" opacity="0.58" transform="rotate(78 397.8 41.3)"/><rect x="23.7" y="686.9" width="2.2" height="2.2" opacity="0.47" transform="rotate(9 23.7 686.9)"/><rect x="205.6" y="615.0" width="2.2" height="2.2" opacity="0.84" transform="rotate(55 205.6 615.0)"/><rect x="284.5" y="289.2" width="1.6" height="1.6" opacity="0.55" transform="rotate(47 284.5 289.2)"/><rect x="175.7" y="726.3" width="0.8" height="0.8" opacity="0.67" transform="rotate(18 175.7 726.3)"/><rect x="88.0" y="643.4" width="0.8" height="0.8" opacity="0.43" transform="rotate(10 88.0 643.4)"/><rect x="128.3" y="558.3" width="0.8" height="0.8" opacity="0.37" transform="rotate(40 128.3 558.3)"/><rect x="295.0" y="662.7" width="1.2" height="1.2" opacity="0.59" transform="rotate(87 295.0 662.7)"/><rect x="203.8" y="182.8" width="1.2" height="1.2" opacity="0.61" transform="rotate(39 203.8 182.8)"/><rect x="221.1" y="620.6" width="1.2" height="1.2" opacity="0.68" transform="rotate(10 221.1 620.6)"/><rect x="11.2" y="281.0" width="0.8" height="0.8" opacity="0.62" transform="rotate(23 11.2 281.0)"/><rect x="109.7" y="311.0" width="2.2" height="2.2" opacity="0.67" transform="rotate(84 109.7 311.0)"/><rect x="174.5" y="618.7" width="0.8" height="0.8" opacity="0.39" transform="rotate(41 174.5 618.7)"/><rect x="340.0" y="122.4" width="2.2" height="2.2" opacity="0.70" transform="rotate(12 340.0 122.4)"/><rect x="257.7" y="689.3" width="1.2" height="1.2" opacity="0.84" transform="rotate(25 257.7 689.3)"/><rect x="383.2" y="41.5" width="0.8" height="0.8" opacity="0.85" transform="rotate(65 383.2 41.5)"/><rect x="229.6" y="538.5" width="1.2" height="1.2" opacity="0.80" transform="rotate(68 229.6 538.5)"/><rect x="113.8" y="785.7" width="1.2" height="1.2" opacity="0.46" transform="rotate(38 113.8 785.7)"/><rect x="359.9" y="622.0" width="1.6" height="1.6" opacity="0.69" transform="rotate(45 359.9 622.0)"/><rect x="307.5" y="691.9" width="1.2" height="1.2" opacity="0.60" transform="rotate(55 307.5 691.9)"/><rect x="251.9" y="654.4" width="1.2" height="1.2" opacity="0.45" transform="rotate(13 251.9 654.4)"/><rect x="47.9" y="730.9" width="2.2" height="2.2" opacity="0.81" transform="rotate(40 47.9 730.9)"/><rect x="301.9" y="562.7" width="1.2" height="1.2" opacity="0.56" transform="rotate(87 301.9 562.7)"/><rect x="94.7" y="126.7" width="1.2" height="1.2" opacity="0.45" transform="rotate(32 94.7 126.7)"/><rect x="105.3" y="672.5" width="1.6" height="1.6" opacity="0.75" transform="rotate(26 105.3 672.5)"/><rect x="121.5" y="547.3" width="1.2" height="1.2" opacity="0.49" transform="rotate(89 121.5 547.3)"/><rect x="86.2" y="597.1" width="1.2" height="1.2" opacity="0.45" transform="rotate(67 86.2 597.1)"/><rect x="239.4" y="339.6" width="1.2" height="1.2" opacity="0.70" transform="rotate(56 239.4 339.6)"/><rect x="22.4" y="680.8" width="2.2" height="2.2" opacity="0.62" transform="rotate(74 22.4 680.8)"/><rect x="107.4" y="619.9" width="2.2" height="2.2" opacity="0.47" transform="rotate(64 107.4 619.9)"/><rect x="138.4" y="796.4" width="2.2" height="2.2" opacity="0.77" transform="rotate(14 138.4 796.4)"/><rect x="135.5" y="585.9" width="1.6" height="1.6" opacity="0.41" transform="rotate(67 135.5 585.9)"/><rect x="340.3" y="577.8" width="1.2" height="1.2" opacity="0.82" transform="rotate(57 340.3 577.8)"/><rect x="197.1" y="662.5" width="1.2" height="1.2" opacity="0.69" transform="rotate(89 197.1 662.5)"/><rect x="233.7" y="671.0" width="1.6" height="1.6" opacity="0.65" transform="rotate(52 233.7 671.0)"/><rect x="369.5" y="648.1" width="1.6" height="1.6" opacity="0.58" transform="rotate(47 369.5 648.1)"/><rect x="99.9" y="599.8" width="2.2" height="2.2" opacity="0.74" transform="rotate(41 99.9 599.8)"/><rect x="127.9" y="602.5" width="1.2" height="1.2" opacity="0.65" transform="rotate(59 127.9 602.5)"/><rect x="363.2" y="585.3" width="1.6" height="1.6" opacity="0.41" transform="rotate(7 363.2 585.3)"/><rect x="280.7" y="132.7" width="1.2" height="1.2" opacity="0.42" transform="rotate(70 280.7 132.7)"/><rect x="369.3" y="176.9" width="1.6" height="1.6" opacity="0.57" transform="rotate(8 369.3 176.9)"/><rect x="110.5" y="251.4" width="1.6" height="1.6" opacity="0.41" transform="rotate(14 110.5 251.4)"/><rect x="148.6" y="118.0" width="1.6" height="1.6" opacity="0.88" transform="rotate(23 148.6 118.0)"/><rect x="228.5" y="656.0" width="1.2" height="1.2" opacity="0.72" transform="rotate(31 228.5 656.0)"/><rect x="316.3" y="676.0" width="0.8" height="0.8" opacity="0.40" transform="rotate(90 316.3 676.0)"/><rect x="300.2" y="552.5" width="2.2" height="2.2" opacity="0.53" transform="rotate(14 300.2 552.5)"/><rect x="331.4" y="622.8" width="0.8" height="0.8" opacity="0.72" transform="rotate(34 331.4 622.8)"/><rect x="149.0" y="617.0" width="2.2" height="2.2" opacity="0.63" transform="rotate(87 149.0 617.0)"/><rect x="391.2" y="344.0" width="1.6" height="1.6" opacity="0.65" transform="rotate(74 391.2 344.0)"/><rect x="61.5" y="25.2" width="2.2" height="2.2" opacity="0.70" transform="rotate(27 61.5 25.2)"/><rect x="202.0" y="625.3" width="1.6" height="1.6" opacity="0.49" transform="rotate(80 202.0 625.3)"/><rect x="81.1" y="624.3" width="0.8" height="0.8" opacity="0.62" transform="rotate(36 81.1 624.3)"/><rect x="46.7" y="563.7" width="1.2" height="1.2" opacity="0.49" transform="rotate(11 46.7 563.7)"/><rect x="353.7" y="103.8" width="0.8" height="0.8" opacity="0.73" transform="rotate(80 353.7 103.8)"/><rect x="283.2" y="442.3" width="2.2" height="2.2" opacity="0.49" transform="rotate(89 283.2 442.3)"/><rect x="28.0" y="158.2" width="2.2" height="2.2" opacity="0.44" transform="rotate(4 28.0 158.2)"/><rect x="207.3" y="639.5" width="1.6" height="1.6" opacity="0.41" transform="rotate(27 207.3 639.5)"/><rect x="4.6" y="428.5" width="1.6" height="1.6" opacity="0.69" transform="rotate(56 4.6 428.5)"/><rect x="94.6" y="4.6" width="1.2" height="1.2" opacity="0.48" transform="rotate(53 94.6 4.6)"/><rect x="38.4" y="252.6" width="0.8" height="0.8" opacity="0.65" transform="rotate(76 38.4 252.6)"/><rect x="116.0" y="532.5" width="0.8" height="0.8" opacity="0.67" transform="rotate(28 116.0 532.5)"/><rect x="181.6" y="581.1" width="2.2" height="2.2" opacity="0.71" transform="rotate(26 181.6 581.1)"/><rect x="254.7" y="640.0" width="1.2" height="1.2" opacity="0.79" transform="rotate(64 254.7 640.0)"/><rect x="113.6" y="183.9" width="1.2" height="1.2" opacity="0.59" transform="rotate(16 113.6 183.9)"/><rect x="399.8" y="625.1" width="1.6" height="1.6" opacity="0.64" transform="rotate(37 399.8 625.1)"/><rect x="29.3" y="96.8" width="1.2" height="1.2" opacity="0.76" transform="rotate(53 29.3 96.8)"/><rect x="4.6" y="137.4" width="0.8" height="0.8" opacity="0.38" transform="rotate(65 4.6 137.4)"/><rect x="362.3" y="38.3" width="1.6" height="1.6" opacity="0.52" transform="rotate(60 362.3 38.3)"/><rect x="120.2" y="244.0" width="1.2" height="1.2" opacity="0.52" transform="rotate(72 120.2 244.0)"/><rect x="162.3" y="155.0" width="0.8" height="0.8" opacity="0.88" transform="rotate(24 162.3 155.0)"/><rect x="33.4" y="604.5" width="1.2" height="1.2" opacity="0.70" transform="rotate(10 33.4 604.5)"/><rect x="205.0" y="696.6" width="0.8" height="0.8" opacity="0.62" transform="rotate(46 205.0 696.6)"/><rect x="370.5" y="337.4" width="1.6" height="1.6" opacity="0.66" transform="rotate(50 370.5 337.4)"/><rect x="186.2" y="481.3" width="0.8" height="0.8" opacity="0.53" transform="rotate(61 186.2 481.3)"/><rect x="314.7" y="677.3" width="1.2" height="1.2" opacity="0.55" transform="rotate(83 314.7 677.3)"/></g></svg><i class="sheen"></i><i class="hk"></i></div></div></div>
+ <div class="seam" id="seam"></div>
+ <div class="seam seam-r" id="seamr"></div>
+ <div class="fr" id="fr"></div>
+ <div class="i-grass" id="igrass"><canvas id="cthx"></canvas></div>
+ <div class="i-green" id="igreen"><canvas id="cmain"></canvas></div>
+ <div class="i-thx" id="ithx"><p><span class="s" role="img" aria-label="本丸3"><img class="ch" src="h3_1.webp" alt="" width="1251" height="972" style="width:2.05em"><img class="ch" src="h3_2.webp" alt="" width="1218" height="861" style="width:2em"><img class="ch" src="h3_3.webp" alt="" width="555" height="1152" style="width:.92em"></span>に</p><p>ご来場いただき</p><p>ありがとうございました</p></div>
+ <div class="i-main" id="imain">
+  <div class="i-title" id="ititle" role="img" aria-label="本丸3"><img class="ch" src="h3_1.webp" alt="" width="1251" height="972" style="width:100%"><img class="ch" src="h3_2.webp" alt="" width="1218" height="861" style="width:97.4%"><img class="ch" src="h3_3.webp" alt="" width="555" height="1152" style="width:44.4%"><span class="i-ink" id="iink"></span><img class="i-mark" id="imark" src="mark.png" alt="" width="400" height="400"></div>
+  <p class="i-when" id="iwhen">2027.1.14<br>早稲田クローバースタジオ</p>
+ </div>
+</div>
+
+<header class="wrap hero">
+ <div class="h-txt">
+  <img class="h-mark" src="mark.png" alt="本丸のしるし" width="400" height="400">
+  <h1><span class="h-thx">本丸3</span><span class="nw">ご来場いただき</span><br><span class="nw">ありがとう</span><br><span class="nw">ございました！！</span></h1>
+  <div class="stampbox">2027.1.14<br>早稲田クローバースタジオ</div>
+ </div>
+ <div class="h-pic"><button class="h-fly" data-src="honmaru3.jpg" data-alt="本丸3 フライヤー" aria-label="本丸3のフライヤーを拡大"><img src="m_honmaru3.jpg" alt="本丸3 フライヤー" width="520" height="735" fetchpriority="high"></button></div>
+</header>
+
+<section class="wrap survey" id="survey" aria-label="アンケート">
+ <h2 class="sec">アンケート</h2>
+ <p class="lead">今日の感想をお聞かせください。このページから、そのまま送れます。</p>
+ <div class="sv" id="sv">
+  <form id="svf" novalidate>
+   <label for="sv-text">感想</label>
+   <textarea id="sv-text" maxlength="2000" placeholder="面白かった組、印象に残ったネタ、次回への期待など、なんでもどうぞ"></textarea>
+   <div class="row"><span>送信すると取り消せません</span><span id="sv-count">0 / 2000</span></div>
+   <button class="send" type="submit" id="sv-send">送信する</button>
+   <p class="msg" id="sv-msg" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<section class="wrap ann" aria-label="ライブ告知">
+ <h2 class="big">ライブ告知</h2>
+ <p class="lead">今日の出演者が次に出るライブを集めました。気になる公演はぜひ予約を。</p>
+</section>
+<section class="feat" id="featured" aria-label="次回の本丸"></section>
+
+<section class="wrap idx" aria-label="日程一覧">
+ <h2 class="sec">日程一覧</h2>
+ <p class="lead">タップするとその公演の詳細へ移動します。</p>
+ <ol id="idx"></ol>
+</section>
+
+<section class="wrap finder" id="finder" aria-label="今日の出演者から探す">
+ <h2 class="sec">今日の出演者から探す</h2>
+ <p class="lead">名前をタップすると、その組が出るライブだけを表示します。</p>
+ <div class="chips" id="chips"></div>
+</section>
+
+<main class="wrap" id="list"></main>
+<footer><div class="wrap"><img src="mark.png" alt="" width="400" height="400"><span>フライヤーはタップで拡大 / 掲載ライブは随時追加</span></div></footer>
+
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="フライヤー拡大">
+<button class="x" id="lbx" aria-label="閉じる">×</button>
+<img id="lbimg" alt="">
+</div>
+
+<script>
+{
+/* ===== ここを書き換えて公演を足す =====
+   画像は 名前.jpg(横720) / m_名前.jpg(横520) / t_名前.jpg(横200) の3枚
+   出演者のサークル分け: cast の代わりに groups:[{name:"…",cast:[…]}]
+   2部制: parts:[{label:"1部",title,open,start,ticket,cast},…]
+   予約リンクなし: ticket:null / 出演者未定: cast:[] / 注意書き: castNote:"…"
+   次回の本丸など目玉: featured:true(特別枠・下のバーに出る) */
+const LIVES=[
+ {id:"honmaru3",title:"本丸",num:"3",date:"2027-01-14",open:"18:45",start:"19:00",end:"",
+  venue:"早稲田クローバースタジオ",price:"無料カンパ制",flyer:"honmaru3.jpg",ticket:null,cast:[],featured:true}
+];
+/* 本丸3の出演者。ここに名前を入れると、その名前が強調され「今日の出演者から探す」に出る(空なら欄ごと隠れる) */
+const TODAY=[];
+/* =================================== */
+const norm=s=>String(s).normalize("NFKC").replace(/[\s☆★!！・]/g,"").toLowerCase();
+const TN=new Set(TODAY.map(norm));
+const isToday=c=>TN.has(norm(c));
+const WD="日月火水木金土";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date(Date.now()+9*3600e3);
+const today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+const rows=LIVES.map(l=>{const [y,m,d]=l.date.split("-").map(Number);const t=Date.UTC(y,m-1,d);
+ const pc=x=>x.groups?x.groups.flatMap(g=>g.cast):(x.cast||[]);const parts=l.parts?l.parts.map(q=>({...q,cast:pc(q)})):null;
+ return {...l,parts,full:l.title+(l.num||""),cast:parts?[...new Set(parts.flatMap(q=>q.cast))]:pc(l),y,m,d,t,wd:WD[new Date(t).getUTCDay()],diff:Math.round((t-today)/864e5)}})
+ .sort((a,b)=>(a.diff<0)-(b.diff<0)||a.t-b.t||a.start.localeCompare(b.start));
+const up=rows.filter(r=>r.diff>=0);
+let pick=null;
+const $=id=>document.getElementById(id);
+const until=n=>n===0?"本日":n===1?"明日":n+"日";
+
+const nm=c=>isToday(c)?`<b class="me">${esc(c)}</b>`:`<b>${esc(c)}</b>`;
+const dl=r=>`<dl class="dl"><dt>開場/開演</dt><dd><span class="nw">${esc(r.open)} / ${esc(r.start)}</span>${r.end?`<small class="nw">終演 ${esc(r.end)}</small>`:""}</dd><dt>会場</dt><dd>${esc(r.venue)}</dd><dt>料金</dt><dd>${esc(r.price)}</dd></dl>`;
+const cta=r=>r.ticket?`<a class="cta" href="${esc(r.ticket.url)}" target="_blank" rel="noopener">${esc(r.ticket.label)}<span>→</span></a>`:`<span class="cta off">予約情報は後日お知らせします</span>`;
+const castBlock=r=>{
+ if(!r.cast.length)return `<p class="tbd">出演者は後日発表</p>`;
+ const hit=r.cast.filter(isToday);
+ const list=r.groups?r.groups.map(g=>`<p class="grp"><span>${esc(g.name)}</span>${g.cast.map(nm).join("<i>/</i>")}</p>`).join(""):r.cast.map(nm).join("<i>/</i>");
+ return `${hit.length?`<p class="today"><span>本日の出演者も出演</span>${hit.map(c=>`<b>${esc(c)}</b>`).join("")}</p>`:""}
+ <details${pick?" open":""}><summary>出演者 ${r.cast.length}組を見る</summary><div class="castlist">${list}${r.castNote?`<p class="note">${esc(r.castNote)}</p>`:""}</div></details>`};
+const partsHTML=r=>`<dl class="dl"><dt>会場</dt><dd>${esc(r.venue)}</dd><dt>料金</dt><dd>${esc(r.price)}</dd></dl>`+r.parts.map(q=>`<section class="part"><h3><span>${esc(q.label)}</span>${esc(q.title)}</h3><p class="pt">開場 ${esc(q.open)} / 開演 ${esc(q.start)}</p>${castBlock(q)}${cta(q)}</section>`).join("");
+
+/* featured */
+const F=rows.find(r=>r.featured&&r.diff>=0);
+const feat=$("featured");
+if(F){feat.innerHTML=`<div class="wrap f-in">
+ <div class="f-stage"><button class="f-fly" data-src="${esc(F.flyer)}" data-alt="${esc(F.full)} フライヤー" aria-label="${esc(F.full)}のフライヤーを拡大"><img src="m_${esc(F.flyer)}" alt="${esc(F.full)} フライヤー" width="520" height="735"></button></div>
+ <div>
+  <p class="f-tag">主催ライブ ― 次回の本丸</p>
+  <h2 class="f-title">${esc(F.full)}</h2>
+  <div class="f-count">${F.diff<=1?until(F.diff)+"開催":`${F.m}/${F.d}(${F.wd}) ― あと<span>${F.diff}</span>日`}</div>
+  ${dl(F)}
+  <dl class="dl" style="border-top:0"><dt>出演</dt><dd>${F.cast.length?F.cast.map(esc).join(" / "):"後日発表"}</dd></dl>
+  <div style="margin-top:18px">${cta(F)}</div>
+ </div></div>`;
+ $("bar").innerHTML=`<a href="#featured"><img src="t_${esc(F.flyer)}" alt="" loading="lazy"><span class="bt"><b>次回の本丸 ― ${esc(F.full)}</b><span>${F.m}/${F.d}(${F.wd}) ${esc(F.venue)}</span></span><span class="bc">${F.diff<=1?until(F.diff):`あと<span>${F.diff}</span>日`}${F.ticket?"<br>TIGETで予約":""}</span></a>`;
+}else{feat.remove();$("bar").remove()}
+
+/* iPhoneのSafariは user-scalable=no を無視するので、ピンチの操作そのものを止める */
+for(const ev of ["gesturestart","gesturechange","gestureend"])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+/* intro */
+const intro=$("intro");
+const stop=e=>e.preventDefault();
+intro.addEventListener("touchmove",stop,{passive:false});
+intro.addEventListener("wheel",stop,{passive:false});
+const keys=e=>{if([" ","ArrowDown","ArrowUp","PageDown","PageUp","Home","End"].includes(e.key))e.preventDefault()};
+addEventListener("keydown",keys);
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+scrollTo(0,0);
+let fxOn=true;
+const endIntro=()=>{if(!intro.isConnected)return;fxOn=false;try{localStorage.setItem("h3op","1")}catch(_){}intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
+intro.addEventListener("click",endIntro);
+setTimeout(endIntro,27000); /* 何があっても27秒で終わる */
+try{
+/* 2回目以降は短縮版(全体を0.6倍の時間で) */
+let K=1;try{if(localStorage.getItem("h3op"))K=.6}catch(_){}
+/* 本丸3を書き終えてから消えるまでの余韻。短縮版でも縮めない(実時間で約2.6秒長く見せる) */
+const HOLD=2600/K;
+/* イージング: 現れる=expo-out、筆のマスク、消える=なめらかなsine */
+const EO="cubic-bezier(.16,1,.3,1)",MK="cubic-bezier(.77,0,.175,1)",SN="cubic-bezier(.45,0,.55,1)";
+const A=(el,k,o)=>{o={fill:"both",easing:EO,...o};if(o.duration)o.duration*=K;if(o.delay)o.delay*=K;try{return el.animate(k,o)}catch(_){const last=k[k.length-1];for(const p in last)if(p!=="offset"&&p!=="easing")el.style[p]=last[p];return null}};
+const at=(ms,f)=>setTimeout(()=>{if(intro.isConnected)try{f()}catch(_){}},ms*K);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* 文字を1字ずつに分ける(子要素はそのまま) */
+const split=el=>{for(const n of [...el.childNodes]){if(n.nodeType===3){const f=document.createDocumentFragment();for(const ch of n.textContent){const s=document.createElement("span");s.className=/[0-9A-Za-z]/.test(ch)?"ch tcy":"ch";s.textContent=ch;f.appendChild(s)}n.replaceWith(f)}else if(n.classList&&n.classList.contains("s"))split(n)}};
+document.querySelectorAll("#ithx p").forEach(split);
+const thx=[...document.querySelectorAll("#ithx .ch")],ttl=[...document.querySelectorAll("#ititle .ch")];
+/* 金の霞: 段のついた丸い雲の形に金をのせ、まわりに大小の金砂子を不規則に散らす */
+document.querySelectorAll("#ikasumi i").forEach((el,n)=>{const H=90,W=Math.max(200,Math.round(H*(el.clientWidth||600)/(el.clientHeight||90))),q=W/600,id="kg"+n,flip=n%2; /* 画面の縦横比で丸い端がつぶれないよう、実寸に合わせて描く */
+ const steps=[[0,38,600,40],[flip?250:90,16,flip?260:230,34],[flip?60:330,52,180,30]].map(([x,y,w,h])=>[x*q,y,w*q,h]);
+ const sh=steps.map(([x,y,w,h])=>`<rect x="${flip?W-x-w:x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/>`).join("");
+ let dust="";for(let i=0;i<140;i++){const x=Math.random()*W,y=rnd(-6,H+6),r=Math.random()<.85?rnd(.5,1.3):rnd(1.6,2.8),c=["#fff4cf","#f0d68f","#c9a24a","#a8822f"][Math.random()*4|0];dust+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${c}" opacity="${rnd(.5,1).toFixed(2)}"/>`}
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}"><stop offset="0" stop-color="#e9cf8a" stop-opacity="0"/><stop offset=".18" stop-color="#e9cf8a" stop-opacity=".85"/><stop offset=".5" stop-color="#f3dea2" stop-opacity=".9"/><stop offset=".82" stop-color="#ddb96c" stop-opacity=".85"/><stop offset="1" stop-color="#ddb96c" stop-opacity="0"/></linearGradient><mask id="${id}m"><rect width="${W}" height="${H}" fill="url(#${id}f)"/></mask><linearGradient id="${id}f"><stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g fill="url(#${id})">${sh}</g><g mask="url(#${id}m)">${dust}</g></svg>`});
+/* ---- canvas: 光の粒・花びら・ミモザ・葉が、ゆっくりだけ漂う ---- */
+const cv=$("fx"),cx=cv.getContext("2d");
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};fit();addEventListener("resize",fit);
+const W=()=>innerWidth,H=()=>innerHeight;
+const soft=rgb=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${rgb},.95)`);g.addColorStop(.35,`rgba(${rgb},.55)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);return c};
+const SPR={warm:soft("255,236,190"),aqua:soft("143,214,211"),pink:soft("243,154,184"),yel:soft("232,223,124")};
+let P=[];
+const add=kind=>{const w=W(),h=H(),z=rnd(0,1);
+ if(kind==="kin"){const n=4+(Math.random()*2|0),pts=[];for(let i=0;i<n;i++){const a=i/n*6.283+rnd(-.3,.3),d=rnd(.6,1);pts.push([Math.cos(a)*d,Math.sin(a)*d])}P.push({kind,x:rnd(.08,.92)*w,y:rnd(-80,h*.35),vx:rnd(-.18,.18),vy:rnd(.8,1.4),r:rnd(3,7.5),life:rnd(480,640),t:0,sw:rnd(0,6),rot:rnd(0,6),vr:rnd(-.015,.015),fl:rnd(14,26),pts,a:.95});return}
+ if(kind==="mote")P.push({kind,x:rnd(.15,.85)*w,y:h*rnd(.55,1.05),vx:0,vy:-rnd(.25,.6),r:rnd(5,13),life:rnd(260,380),t:0,sw:rnd(0,6),spr:Math.random()<.6?"warm":"aqua",a:rnd(.45,.8)});
+ else P.push({kind,x:rnd(-.05,1.05)*w,y:-rnd(10,60),vx:rnd(-.25,.25),vy:rnd(.45,.9)+z*.5,r:(kind==="leaf"?7:5)+z*z*9,blur:z>.82,life:rnd(300,420),t:0,sw:rnd(0,6),rot:rnd(0,6),vr:rnd(-.02,.02),a:kind==="mimosa"?.9:.75})};
+let last=performance.now();
+const frame=now=>{if(!fxOn)return;const k=Math.min(50,Math.max(0,now-last))/16.667;last=now;const w=W(),h=H();
+ cx.clearRect(0,0,w,h);
+ P=P.filter(p=>p.t<p.life&&p.y<h+60&&p.y>-120);
+ for(const p of P){p.t+=k;p.x+=(p.vx+Math.sin(p.t/40+p.sw)*.35)*k;p.y+=p.vy*k;if(p.rot!==undefined)p.rot+=p.vr*k;
+  const al=Math.sin(Math.PI*Math.min(1,p.t/p.life))*p.a;if(al<=0)continue;cx.globalAlpha=al;cx.save();cx.translate(p.x,p.y);
+  if(p.kind==="kin"){cx.rotate(p.rot);const f=Math.cos(p.t/p.fl+p.sw);cx.scale(1,Math.abs(f)<.08?.08:f);cx.fillStyle=f>.55?"#fbeab0":f>0?"#e3c171":f>-.5?"#c49a45":"#9c7632";cx.beginPath();p.pts.forEach(([X,Y],i)=>i?cx.lineTo(X*p.r,Y*p.r):cx.moveTo(X*p.r,Y*p.r));cx.closePath();cx.fill()}
+  else if(p.kind==="mote"){cx.globalCompositeOperation="lighter";cx.drawImage(SPR[p.spr],-p.r,-p.r,p.r*2,p.r*2);cx.globalCompositeOperation="source-over"}
+  else{cx.rotate(p.rot);
+   if(p.blur){const s=p.kind==="leaf"?SPR.aqua:p.kind==="mimosa"?SPR.yel:SPR.pink;cx.drawImage(s,-p.r*1.6,-p.r,p.r*3.2,p.r*2)}
+   else if(p.kind==="petal"){cx.fillStyle="#f39ab8";cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill()}
+   else if(p.kind==="leaf"){cx.fillStyle="#3f9c7c";cx.beginPath();cx.ellipse(0,0,p.r*1.3,p.r*.38,0,0,7);cx.fill()}
+   else{cx.fillStyle="#e8df7c";const q=p.r/7;for(let j=0;j<3;j++){cx.beginPath();cx.arc((j*5-5)*q,(j%2)*4*q,3*q,0,7);cx.fill()}}}
+  cx.restore()}
+ cx.globalAlpha=1;requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+/* ---- 草花: キャンバスで下から生え、葉は少し行き過ぎてから開き、先ほど大きく風にしなる ---- */
+const G=["#1f6e57","#2f8a6c","#3f9c7c","#57b28e"],LG=["#8fd3b0","#a6dcc0","#7cc7a4"];
+const Flora=(cv,build)=>{
+ const x=cv.getContext("2d");let W=0,H=0,P=[],t0=0,on=false;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};
+ const cl=v=>v<0?0:v>1?1:v,eo=v=>1-Math.pow(1-v,3),bk=v=>{v=cl(v);const c=2.2;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)};
+ const leaf=(L,w,c0,c1)=>{const g=x.createLinearGradient(0,0,L,0);g.addColorStop(0,c0);g.addColorStop(1,c1);x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(L*.35,-w,L,0);x.quadraticCurveTo(L*.35,w,0,0);x.fill();x.strokeStyle="#ffffff40";x.lineWidth=Math.max(.6,w*.12);x.beginPath();x.moveTo(L*.05,0);x.lineTo(L*.85,0);x.stroke()};
+ const ball=(r,a)=>{const g=x.createRadialGradient(-r*.3,-r*.3,0,0,0,r);g.addColorStop(0,"#fbf6c0");g.addColorStop(.55,"#e8df7c");g.addColorStop(1,"#c9bd55");const o=x.globalAlpha;x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.globalAlpha=o};
+ const draw=now=>{if(!on||!cv.isConnected)return;const t=(now-t0)/1000;x.clearRect(0,0,W,H);
+  const gust=Math.pow(Math.max(0,Math.sin(t*.9-1)),6)*1.1; /* ときどき吹く強めの風 */
+  for(const p of P){const lt=cl((t*1000-p.dl)/p.du);if(lt<=0)continue;x.globalAlpha=p.al||1;const g=eo(lt),vis=g*p.n;
+   const wind=(Math.sin(t*1.25+p.ph)*.6+Math.sin(t*.53+p.ph*2.3)*.4+gust)*p.amp;
+   let px=p.x,py=H+4,a=p.a;const pts=[[px,py,a]];
+   for(let i=0;i<Math.ceil(vis);i++){const f=Math.min(1,vis-i),k=(i+1)/p.n;
+    a+=p.cv+wind*Math.pow(k,1.5)*.11+Math.sin(lt*9+i*.7)*(1-g)*.06*p.amp; /* 伸びながら先が探るように揺れる */
+    px+=Math.cos(a)*p.sl*f;py+=Math.sin(a)*p.sl*f;pts.push([px,py,a])}
+   if(p.kind==="blade"){/* 草: 根元が太く、先へ細る */
+    const L=[],R=[];pts.forEach(([X,Y,A],i)=>{const w=p.w*Math.pow(1-i/(p.n+1),.8)*(.6+.4*g);L.push([X+Math.cos(A+1.57)*w,Y+Math.sin(A+1.57)*w]);R.push([X-Math.cos(A+1.57)*w,Y-Math.sin(A+1.57)*w])});
+    const [tx,ty]=pts[pts.length-1],gr=x.createLinearGradient(p.x,H,tx,ty);gr.addColorStop(0,p.c0);gr.addColorStop(1,p.c1);x.fillStyle=gr;x.beginPath();x.moveTo(L[0][0],L[0][1]);L.forEach(q=>x.lineTo(q[0],q[1]));x.lineTo(tx,ty);for(let i=R.length-1;i>=0;i--)x.lineTo(R[i][0],R[i][1]);x.fill();continue}
+   /* 茎 */
+   x.lineCap="round";for(let pass=0;pass<2;pass++){for(let i=1;i<pts.length;i++){const w=p.w*(1-i/p.n*.65);x.strokeStyle=pass?"#9fdcbc66":p.c0;x.lineWidth=pass?w*.35:w;x.beginPath();x.moveTo(pts[i-1][0]-(pass?w*.2:0),pts[i-1][1]);x.lineTo(pts[i][0]-(pass?w*.2:0),pts[i][1]);x.stroke()}}
+   /* 葉: 茎がその節を過ぎると、少し行き過ぎてから開く */
+   if(p.lv)for(let i=p.lv0;i<pts.length;i++){const s=bk((vis-i)/2.2);if(s<=0)continue;const [X,Y,A]=pts[i],sz=1-i/p.n*.55;
+    for(const sd of [-1,1]){x.save();x.translate(X,Y);x.rotate(A+sd*(p.la+Math.sin(t*2.6+i+sd)*.09));x.scale(s,s);leaf(p.lv*sz,p.lw*sz,G[(i+sd+4)%4],LG[i%3]);x.restore()}}
+   const [tx,ty,ta]=pts[pts.length-1],bl=bk((lt-.72)/.28);
+   if(p.top==="mimosa"){for(const m of p.mm){const q=pts[Math.min(pts.length-1,m.i)];if(!q||vis<m.i)continue;const s=bk((vis-m.i)/2.5-m.d);if(s<=0)continue;x.save();x.translate(q[0]+Math.cos(q[2]+m.a)*m.r*s,q[1]+Math.sin(q[2]+m.a)*m.r*s);ball(m.s*s,.95*(p.al||1));x.restore()}}
+   if(p.top==="calla"&&bl>0){x.save();x.translate(tx,ty);x.rotate(ta+1.57+Math.sin(t*1.7+p.ph)*.05);x.scale(bl,bl);const s=p.fs,g2=x.createLinearGradient(-s,0,s,-s*2);g2.addColorStop(0,"#b51e57");g2.addColorStop(.6,"#e2477c");g2.addColorStop(1,"#f39ab8");x.fillStyle=g2;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-s*.9,-s*.5,-s*.8,-s*1.6,s*.1,-s*2.3);x.bezierCurveTo(s*.4,-s*1.7,s*.9,-s*1.2,s*.8,-s*.6);x.bezierCurveTo(s*.7,-s*.2,s*.3,0,0,0);x.fill();x.fillStyle="#9a1848aa";x.beginPath();x.moveTo(s*.1,-s*2.3);x.bezierCurveTo(s*.3,-s*1.6,s*.55,-s*1.1,s*.8,-s*.6);x.bezierCurveTo(s*.45,-s*1.05,s*.22,-s*1.6,s*.1,-s*2.3);x.fill();x.restore()}
+   if(p.top==="flower"&&bl>0){x.save();x.translate(tx,ty);x.rotate(t*.15+p.ph);for(let i=0;i<5;i++){x.save();x.rotate(i*1.2566);x.scale(bl,bl);const s=p.fs,g3=x.createRadialGradient(0,-s*.2,0,0,-s*.6,s*.8);g3.addColorStop(0,"#fff6f8");g3.addColorStop(1,p.fc);x.fillStyle=g3;x.beginPath();x.ellipse(0,-s*.6,s*.42,s*.62,0,0,7);x.fill();x.restore()}x.fillStyle="#efd96a";x.beginPath();x.arc(0,0,p.fs*.26*bl,0,7);x.fill();x.restore()}
+  }
+  x.globalAlpha=1;requestAnimationFrame(draw)};
+ return{start(){size();P=build(W,H);t0=performance.now();on=true;requestAnimationFrame(draw)},stop(){on=false}}};
+/* 配置: 左右の足元から。uは画面の大きさの目安 */
+const plant=(o)=>({ph:rnd(0,6.3),amp:1,cv:0,lv:0,lw:0,la:.9,lv0:2,...o});
+const side=(W,H,dir,tall,K)=>{const u=Math.min(W*1.3,H)/800,ps=[],ex=f=>dir>0?f*W:W-f*W,lean=a=>-1.5708+dir*a;
+ /* 奥の草: 薄く大きく、空気の厚み */
+ for(let i=0;i<10;i++){const f=Math.random()*(tall?.3:.4),h=(tall?rnd(220,420):rnd(140,280))*u*(1-f),n=9;ps.push(plant({kind:"blade",al:.38,x:ex(f),a:lean(rnd(-.2,.35)),cv:dir*rnd(-.01,.03),n,sl:h/n,w:rnd(9,15)*u,c0:"#7cc7a4",c1:"#c4ead6",amp:rnd(.8,1.3),dl:rnd(0,500)*K,du:rnd(1600,2200)*K}))}
+ /* 手前の草 */
+ const bladeN=tall?26:32;for(let i=0;i<bladeN;i++){const f=Math.pow(Math.random(),1.5)*(tall?.2:.36),h=(tall?rnd(150,360):rnd(90,250))*u*(1-f*1.5),n=10;
+  ps.push(plant({kind:"blade",x:ex(f),a:lean(rnd(-.15,.38)),cv:dir*rnd(-.015,.04),n,sl:h/n,w:rnd(6,11)*u,c0:G[i%4],c1:LG[i%3],amp:rnd(1.1,2),dl:rnd(0,800)*K,du:rnd(1100,1800)*K}))}
+ const fern=(f,h,a,c,d)=>ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:16,sl:h*u/16,w:7*u,c0:"#2a7f63",lv:62*u,lw:12*u,la:.7,amp:.9,dl:d*K,du:2000*K}));
+ const mimo=(f,h,a,c,d)=>{const mm=[];for(let i=0;i<110;i++){const ni=Math.round(rnd(8,15));mm.push({i:ni,a:(Math.random()<.5?-1:1)*rnd(.5,1.9),r:rnd(6,42)*u*(1-(ni-8)/14),s:rnd(4.5,8.5)*u,d:rnd(0,.5)})}ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:15,sl:h*u/15,w:5*u,c0:"#3f7f5c",lv:30*u,lw:6*u,la:1,lv0:4,amp:1.1,top:"mimosa",mm,dl:d*K,du:1900*K}))};
+ const fl=(f,h,a,c,d,col,s)=>ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:10,sl:h*u/10,w:4*u,c0:"#3f9c7c",lv:26*u,lw:7*u,la:.9,lv0:3,amp:1.3,top:"flower",fc:col,fs:s*u,dl:d*K,du:1500*K}));
+ const ca=(f,h,a,c,d)=>ps.push(plant({kind:"stem",x:ex(f),a:lean(a),cv:dir*c,n:12,sl:h*u/12,w:7*u,c0:"#3f9c7c",lv:70*u,lw:14*u,la:.45,lv0:8,amp:.9,top:"calla",fs:46*u,dl:d*K,du:1800*K}));
+ /* 本丸3の場面: 花はそのまま、文字とぶつからないよう外側に寄せて低めに、真っ直ぐ〜外へ反らせる */
+ if(tall){fern(.02,560,.03,-.007,0);fern(.09,400,.1,-.013,250);mimo(.05,470,.07,-.009,150);dir>0?ca(.12,320,.04,-.009,400):fl(.12,290,.04,-.007,420,"#f39ab8",22);fl(.16,210,.08,-.011,600,"#f7c6d4",15);fl(.01,240,.02,.004,700,"#fff3f0",13)}
+ else{fern(.05,340,.1,-.007,100);mimo(.14,320,.2,-.007,0);dir>0?ca(.23,240,.28,-.01,350):fl(.23,220,.26,-.008,300,"#f39ab8",19);fl(.3,150,.34,-.012,500,"#fff3f0",14);fl(.02,180,.05,.004,550,"#f7b8cc",13)}
+ return ps};
+const floraThx=Flora($("cthx"),(W,H)=>[...side(W,H,1,false,K),...side(W,H,-1,false,K)]);
+const floraMain=Flora($("cmain"),(W,H)=>[...side(W,H,1,true,K),...side(W,H,-1,true,K)]);
+/* ---- 流れ(約13秒)。襖が開いて招き入れ、閉じて間を置き、もう一度開くと灯りの中に本丸3 ---- */
+const FU="cubic-bezier(.65,0,.35,1)"; /* 襖がすべるような、ゆっくり出てゆっくり止まる動き */
+const sheens=[...document.querySelectorAll(".fu .sheen")];
+const door=(open,delay,dur,ez=FU)=>{const Lo={transform:"translateX(-101%)"},Ro={transform:"translateX(101%)"},N={transform:"none"};
+ A($("fuL"),[open?N:Lo,open?Lo:N],{duration:dur,delay,easing:ez,fill:"forwards"});A($("fuR"),[open?N:Ro,open?Ro:N],{duration:dur,delay,easing:ez,fill:"forwards"});
+ /* 動くあいだ、雲母と金に光がすっと流れる */
+ sheens.forEach(s=>A(s,[{transform:"translateX(-120%)"},{transform:"translateX(120%)"}],{duration:dur*1.15,delay,easing:SN,fill:"none"}));
+ if(open){/* 開く直前、合わせ目から灯りが漏れる。開ききったら鴨居と敷居は消える */
+  A($("seam"),[{opacity:0},{opacity:1,offset:.6},{opacity:0}],{duration:900,delay:delay-500,easing:SN,fill:"none"});
+  A($("fr"),[{opacity:1},{opacity:0}],{duration:500,delay:delay+dur-250,easing:SN,fill:"forwards"})}
+ else A($("fr"),[{opacity:0},{opacity:1}],{duration:400,delay:delay-150,easing:SN,fill:"forwards"})};
+/* 0.2〜1.5秒: 襖が開く */
+door(true,700,1400);
+/* 0.9〜2.8秒: 縦書きの言葉が、右の行から1字ずつ墨がにじむように現れる */
+let dl=1500;thx.forEach((c,i)=>{A(c,[{opacity:0,filter:"blur(2px)",transform:"translateY(-.12em)"},{opacity:1,filter:"blur(0)",transform:"none"}],{duration:650,delay:dl,easing:EO});dl+=rnd(95,120)+(c.textContent==="に"||c.textContent==="き"?260:0)});
+for(let i=0;i<16;i++)at(1100+i*700,()=>add("mote"));
+/* 金箔: 前半は少しだけ、本丸3の場面ではひらひらと多めに舞う */
+for(let i=0;i<6;i++)at(1600+i*700,()=>add("kin"));
+for(let i=0;i<26;i++)at(8500+i*150,()=>add("kin"));
+/* 言葉と一緒に、足元から草と花が伸びる */
+at(1300,()=>floraThx.start());at(7000,()=>floraThx.stop());
+/* 3.4秒: 言葉が霞んで消え、襖が静かに閉じる(間) */
+A($("ithx"),[{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(4px)"}],{duration:900,delay:5900,easing:SN,fill:"forwards"});
+A($("igrass"),[{opacity:1},{opacity:0}],{duration:900,delay:5900,easing:SN,fill:"forwards"});
+door(false,6400,1100);
+/* 灯りは、本丸3が書かれ始めるのと同時に点る */
+A($("ilight"),[{opacity:0},{opacity:1}],{duration:1100,delay:8600,easing:SN});
+A($("ikasumi"),[{opacity:0},{opacity:1}],{duration:1400,delay:8600,easing:SN});
+/* 5.3〜6.6秒: もう一度開くと、灯りの中で 本・丸・3 が筆の運びで上から書かれていく */
+door(true,8000,1400);
+ttl.forEach((c,i)=>A(c,[{opacity:1,clipPath:"inset(0 0 100% 0)",filter:"blur(3px)"},{opacity:1,clipPath:"inset(0 0 0 0)",filter:"blur(0)"}],{duration:i===2?1000:800,delay:8600+i*380,easing:MK}));
+/* 左右から葉とミモザが寄り添う */
+at(7900,()=>floraMain.start());
+[["mimosa",8700],["petal",9200],["mimosa",9700],["petal",10200]].forEach(([k,d])=>at(d,()=>add(k)));
+/* 7.4秒: 判子を静かに押す。墨が紙に少しにじむ */
+A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:520,delay:10200});
+A($("iink"),[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"scale(1)",offset:.25},{opacity:0,transform:"scale(1.7)"}],{duration:1300,delay:10350,easing:SN});
+/* 7.8秒: 日時 */
+A($("iwhen"),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:900,delay:10600});
+/* ---- 確変: 終わったと思ったら襖がバンッと閉まり、合わせ目から赤い光。赤く染まった襖が勢いよく開くと、朱と金の光の中で 3 が 4 に書き変わる ---- */
+/* まだ告知前なので、アドレスに ?kaku=1 を付けたときだけ確変を見せる(付けなければ今までどおり本丸3で終わる) */
+const KAKU=false; /* 演者向けサンプル: 本丸4の演出は出さない */
+const T=11700+HOLD,HOLD2=3400/K,ch3=ttl[2];
+if(!KAKU){["imain","ilight","igreen","ikasumi"].forEach(id=>A($(id),[{opacity:1},{opacity:0}],{duration:id==="imain"?900:1000,delay:T,easing:SN,fill:"forwards"}));
+ at(T+900,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});at(T+1900,endIntro)}
+else{
+door(false,T,300,"cubic-bezier(.75,0,1,1)");
+A(intro,[{transform:"none"},{transform:"translate(-7px,3px)"},{transform:"translate(6px,-3px)"},{transform:"translate(-3px,2px)"},{transform:"none"}],{duration:340,delay:T+300,easing:"linear",fill:"none"});
+at(T+320,()=>{/* 閉じている間に、奥を入れ替える */
+ A($("ilight"),[{opacity:0},{opacity:0}],{duration:10});A($("ikaku"),[{opacity:1},{opacity:1}],{duration:10});
+ ch3.src="h4_3.webp";ch3.width=709;ch3.height=817;ch3.style.width="62%";
+ /* ここから先の動きは、入れ替えた後に作る(先に作ると最初から3や日時が隠れてしまう) */
+ A(ch3,[{clipPath:"inset(0 0 100% 0)",filter:"blur(3px)"},{clipPath:"inset(0 0 0 0)",filter:"blur(0)"}],{duration:900,delay:1980,easing:MK});
+ A($("imark"),[{opacity:0,transform:"rotate(-8deg) scale(1.28)"},{opacity:.95,transform:"rotate(-8deg) scale(1)"}],{duration:420,delay:2880});
+ const w=$("iwhen");w.classList.add("kaku");w.innerHTML="<b>本丸4 開催決定</b>日程は近日公開";
+ A(w,[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:700,delay:3180});
+ $("ititle").setAttribute("aria-label","本丸4")});
+document.querySelectorAll(".fu-in").forEach(f=>{const i=document.createElement("i");i.className="fu-red";f.appendChild(i);A(i,[{opacity:0},{opacity:1}],{duration:1200,delay:T+450,easing:SN})});
+A($("seamr"),[{opacity:0},{opacity:1,offset:.2},{opacity:.35,offset:.4},{opacity:1,offset:.6},{opacity:.4,offset:.8},{opacity:1}],{duration:1400,delay:T+500,easing:"linear"});
+A($("seamr"),[{opacity:1},{opacity:0}],{duration:300,delay:T+1950,easing:SN,fill:"forwards"});
+door(true,T+2000,700,"cubic-bezier(.15,.9,.25,1)");
+for(let i=0;i<44;i++)at(T+2050+i*45,()=>add(i%5?"kin":"petal"));
+A(intro,[{transform:"none"},{transform:"translate(0,4px)"},{transform:"none"}],{duration:180,delay:T+3420,easing:"linear",fill:"none"});
+/* 余韻のあと、サイトへ溶ける */
+const T2=T+3500+HOLD2;
+["imain","ikaku","ikasumi","igreen"].forEach(id=>A($(id),[{opacity:1},{opacity:0}],{duration:900,delay:T2,easing:SN,fill:"forwards"}));
+at(T2+900,()=>{const a=A(intro,[{opacity:1},{opacity:0}],{duration:600,easing:SN});if(a)a.onfinish=endIntro;else endIntro()});
+at(T2+1900,endIntro);
+}
+}catch(_){endIntro()}
+
+/* index */
+$("idx").innerHTML=up.length?up.map(r=>`<li${r.featured?' class="hl"':""}><a href="#${esc(r.id)}"><span class="d">${r.m}/${r.d}<small>(${r.wd})</small></span><span class="t">${esc(r.full)}<small>${esc(r.venue)}</small></span><span class="c">${until(r.diff).replace(/日$/,"")}${r.diff>1?"日後":""}</span></a></li>`).join(""):`<li class="empty">掲載中の公演は準備中です</li>`;
+
+/* cards */
+const render=()=>{if(F)feat.hidden=!!pick;
+ const shown=(pick?rows.filter(r=>r.cast.some(c=>norm(c)===norm(pick))):rows).filter(r=>r!==F);
+ $("list").innerHTML=shown.map(r=>`
+<article class="live${r.diff<0?" past":""}" id="${esc(r.id)}">
+ <div class="head">
+  <div class="date"><span class="n">${r.m}/${r.d}</span><b>(${r.wd})</b></div>
+  <div class="left">${r.diff<0?"<span>終了</span>":r.diff<=1?`<span>${until(r.diff)}</span>開催`:`あと<span>${r.diff}日</span>`}</div>
+ </div>
+ <div class="body">
+  <button class="flyer" data-src="${esc(r.flyer)}" data-alt="${esc(r.full)} フライヤー" aria-label="${esc(r.full)}のフライヤーを拡大"><img src="m_${esc(r.flyer)}" alt="${esc(r.full)} フライヤー" loading="lazy" decoding="async"><small>タップで拡大</small></button>
+  <div class="info">
+   <div class="ttl"><button class="thumb flyer-t" data-src="${esc(r.flyer)}" data-alt="${esc(r.full)} フライヤー" aria-label="${esc(r.full)}のフライヤーを拡大"><img src="t_${esc(r.flyer)}" alt="" loading="lazy" decoding="async"><small>拡大</small></button><h2>${esc(r.full)}</h2>${r.sub?`<p>${esc(r.sub)}</p>`:""}</div>
+   ${r.parts?partsHTML(r):dl(r)+castBlock(r)+cta(r)}
+  </div>
+ </div>
+</article>`).join("");};
+
+const counts=TODAY.map(n=>({n,k:up.filter(r=>r.cast.some(c=>norm(c)===norm(n))).length})).filter(o=>o.k>0);
+const chips=$("chips");
+const drawChips=()=>{chips.innerHTML=`<button class="chip" data-n="" aria-pressed="${!pick}">すべて</button>`+counts.map(o=>`<button class="chip" data-n="${esc(o.n)}" aria-pressed="${pick===o.n}">${esc(o.n)}<span>${o.k}</span></button>`).join("")};
+if(counts.length){chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pick=b.dataset.n||null;drawChips();render();$("list").scrollIntoView({behavior:"smooth",block:"start"})});drawChips()}
+else $("finder").remove();
+render();
+/* index links: if the target is filtered out, clear the filter first */
+$("idx").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;e.preventDefault();
+ const id=a.getAttribute("href").slice(1);let el=document.getElementById(id);
+ if(!el||el.hidden||el.offsetParent===null){pick=null;if(counts.length)drawChips();render();el=document.getElementById(id)}
+ if(el){el.scrollIntoView({behavior:"smooth",block:"start"});try{history.replaceState(null,"","#"+id)}catch(_){}}});
+
+/* survey: posts straight into the Google Form (本丸2と同じフォーム) */
+{
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSd-f0B4-SMKUcpu3Z7J8h0ZjipIjN221NZ7bc0cXYTmrR1lTQ/formResponse";
+const ENTRY="entry.1551565200";
+const f=$("svf"),ta=$("sv-text"),btn=$("sv-send"),msg=$("sv-msg"),cnt=$("sv-count");
+const upd=()=>{cnt.textContent=ta.value.length+" / 2000"};
+ta.addEventListener("input",()=>{upd();msg.textContent="";msg.className="msg"});
+f.addEventListener("submit",async e=>{e.preventDefault();
+ const v=ta.value.trim();
+ if(!v){msg.textContent="感想を入力してください";msg.className="msg err";ta.focus();return}
+ btn.disabled=true;btn.textContent="送信中…";msg.textContent="";
+ try{
+  /* サンプルなので本番のアンケートには送らない(送ったように見せるだけ) */
+  await new Promise(r=>setTimeout(r,600));
+  $("sv").innerHTML=`<div class="done"><p>送信しました。ありがとうございます！</p><small>またのご来場をお待ちしています</small><br><button class="again" type="button" id="sv-again">もう一件書く</button></div>`;
+  $("sv-again").addEventListener("click",()=>location.reload());
+ }catch(err){btn.disabled=false;btn.textContent="送信する";msg.textContent="送信できませんでした。電波の良い場所でもう一度お試しください";msg.className="msg err"}
+});
+}
+/* sticky bar: show after the featured block has scrolled away */
+const bar=$("bar");
+if(bar&&F&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{const e=es[0];bar.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0&&!pick)});io.observe(feat)}
+
+const lb=$("lb"),img=$("lbimg");
+document.addEventListener("click",e=>{const b=e.target.closest(".flyer,.f-fly,.flyer-t,.h-fly");if(!b)return;img.src=b.dataset.src;img.alt=b.dataset.alt;lb.classList.add("on");$("lbx").focus()});
+const close=()=>lb.classList.remove("on");
+$("lbx").addEventListener("click",close);
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+/* load only the glyphs this page uses (Japanese webfonts are huge otherwise) */
+const used=[...new Set((document.body.innerText+JSON.stringify(LIVES)+"0123456789()/:・―—本丸次回の出演者見る後日発表開催まであと予約は受付ーお知らせしますご来場いただきありがとうございました！早稲田クローバースタジオ.")
+ .replace(/[\s\u0000-\u001f]/g,""))].sort().join("");
+const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap&text="+encodeURIComponent(used);document.head.appendChild(l);
+}
+</script>
+</body>
+</html>
